@@ -1,0 +1,1 @@
+Wherever possible, everyrhing I do is on a Linux platform (usually at the command line). If I need to manipulate data in some way, I will tend to write a PERL program to do it. The PERL stuff should be portable across other operating systems, but some of the other command-line stuff may not be.
