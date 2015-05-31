@@ -1,6 +1,16 @@
-I decided to port FLEX using the original porting guide provided by the manufacturer. To follow along you will require a 6809 multicomp with external memory, an SD card and the 
+I decided to port FLEX using the original porting guide provided by the manufacturer. To follow along you will require a 6809 multicomp with external memory, an SD card and the [[New I/O device: simple memory mapping unit]]. The ROM should be programmed with the Camelforth image.
 
-Inserting the bootstrap loader into the disk image
+== Resources ==
+
+* FLEX Adaption guide. You can find this at several places on the web, including the FLEX user group, or as part of the FLEX emulator bundle at http://www.evenson-consulting.com/swtpc/
+* as9 assembler. Get it from http://home.hccnet.nl/a.w.m.van.der.horst/m6809.html
+* f9dasm disassembler. Get it from http://www.hermannseib.com/english/opensource.htm
+* a checkout of this github repository
+
+If you want to play along but without hardware you will need a copy of my fork of exec09.
+
+
+== Inserting the bootstrap loader into the disk image ==
 
 The bootstrap loader binary is exactly 256 bytes (I padded it with 00 bytes to keep it tidy). It needs to go in the first 256 bytes of the disk image:
 
