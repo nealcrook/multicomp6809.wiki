@@ -42,7 +42,7 @@ The Adaption Guide places a lot of emphasis on the creation of a utility named N
 
 The loader needs to be inserted at the track=0 sector=1 position of the system disk image. The system disk image and the other binaries need to be put into an image that can be transferred to an SD card.
 
-== Inserting the bootstrap loader into the disk image ==
+=== Inserting the bootstrap loader into the disk image ===
 
 The bootstrap loader binary is exactly 256 bytes (I padded it with 00 bytes to keep it tidy). It needs to go in the first 256 bytes of the disk image:
 
@@ -50,7 +50,7 @@ The bootstrap loader binary is exactly 256 bytes (I padded it with 00 bytes to k
 $ dd if=multicomp09_flex_loader.bin of=multicomp09_flex.dsk conv=notrunc
 }}}
 
-== Creating an SD card image ==
+=== Creating an SD card image ===
 
 I use a single SD card on which co-exist "ROM" BASIC, "CUBIX" and "FLEX" images. The key is to use a fixed offset for each image and to code the driver routines to calculate blocks relative to that offset. I did not write the CUBIX drivers so I have put its files at offset 0. I use a script to build an image file and then I copy the image to the SD card. The image file can also be used by the virtual SD interface of the emulator.
 
@@ -149,6 +149,16 @@ If your hardware matches mine you do not need to make any changes; the .dsk imag
 {{{
 FLEX
 }}}
+
+== Running on the emulator ==
+
+Put the SD image, named multicomp09_sd.img, into your working directory and invoke the emulator thus:
+
+{{{
+/m6809-run -s multicomp09 -d 6809M.HEX
+}}}
+
+6809M.HEX is the Camelforth image and you can find it in the multicomp/ROMS/6809 directory. You may see some error messages but you shoyuld end up at the "(dbg)" prompt. Type c <return> and you should see Camelforth start up. Type FLEX <return> and you should see "FLEX........................" (one dot for each sector loaded). The I/O in the emulator is blocking, so you have to press <return> each time the application scans to look for a key-press (yes, it's on my list of things to fix..). Press <return> three times and you should get the FLEX 9.0 sign-on message and get prompted to enter the date. Enter the date, press <return> three more times and you should get to the FLEX prompt ("+++").
 
 == Known Bugs ==
 
