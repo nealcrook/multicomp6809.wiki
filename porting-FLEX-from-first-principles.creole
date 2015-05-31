@@ -5,3 +5,41 @@ The bootstrap loader binary is exactly 256 bytes (I padded it with 00 bytes to k
 {{{
 $ dd if=multicomp09_flex_loader.bin of=multicomp09_flex.dsk conv=notrunc
 }}}
+
+== The final steps ==
+
+With the sd card loaded up with the binaries of the drivers and of qload and an image of the system disk, the final sequence is straightforward. First, boot FORTH and load the device drivers and qload image in to memory. Each of them is less than one sector in size. Stuff in braces are comments and need not be typed: 
+
+{{{
+HEX SDINIT     ( HEX NUMBERS. INITIALISE SD CONTROLLER)
+2 SDLBA2       ( ALL IMAGES AT AT BLOCK ADDRESSES 20.XXXX)
+1800 C100 SDRD ( LOAD QLOAD INTO MEMORY AT C100)
+1A00 D370 SDRD ( LOAD IO DRIVERS INTO MEMORY AT D370)
+1C00 DE00 SDRD ( LOAD SD DRIVERS INTO MEMORY AT DE00)
+}}}
+
+When the QLOAD image is started it should load the binary image FLEX.COR from the FLEX system disk and start it. That image has no device drivers and requires then to already be in memory at the correct place, which they are. Next, start the QLOAD image:
+
+{{{
+C100 EXECUTE
+}}}
+
+Yuo should be greeted by the FLEX signon message and a request to set the date. Once you have done that, you should be at the FLEX prompt, "+++". From here, the remaining steps follow the instructions in the adaption guide. First, save the device drivers to memory. Second, append the drivers to FLEX.COR to create FLEX.SYS. Finally, patch the primary boot loader with the location on disk of FLEX.SYS. Here we go:
+
+{{{
++++ SAVE SD,DE00,DEF3
++++ SAVE CONS,D370,D3FC,CDOO
++++ APPEND FLEX.COR,SD.BIN,CONS.BIN,FLEX.SYS
++++ LINK FLEX.SYS
+}}}
+
+The third argument to each SAVE is the end address of the driver. You can find this by inspecting the listing files multicomp09_flex_sd.lst and multicomp09_io.lst respectively. The fourth argument to the second SAVE is the entry address for the final image file. Don't omit it!!
+
+Now you should be able to reboot the system (which will return you to FORTH) and start FLEX directly from FORTH:
+
+{{{
+FLEX
+}}}
+
+
+Known bugs: (1) the backspace key doesn't work properly (2) the +++ prompt is set in by 4 characters (a TAB?).
