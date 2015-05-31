@@ -42,4 +42,6 @@ FLEX
 }}}
 
 
-Known bugs: (1) the backspace key doesn't work properly (2) the +++ prompt is set in by 4 characters (a TAB?).
+Known bugs: (1) the backspace key doesn't work properly (2) the +++ prompt is set in by 4 characters
+
+My cirrent theory are that these are related, and due to a bug in the multicomp VDU design. By setting a breakpint on the character output routine I see that, after CR, FLEX prints 4 ASCII NUL (00) characters. On a mechanical terminal these would allow time for the carriage to return to the left. A terminal should ignore these characters. In the exisiting multicomp VDU design, these characters "print" as a space, and then (I think) make the backspacing get thoroughly confused. Needs a VHDL change to fix.
