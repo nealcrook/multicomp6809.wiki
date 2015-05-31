@@ -1,3 +1,5 @@
+I decided to port FLEX using the original porting guide provided by the manufacturer. To follow along you will require a 6809 multicomp with external memory, an SD card and the 
+
 Inserting the bootstrap loader into the disk image
 
 The bootstrap loader binary is exactly 256 bytes (I padded it with 00 bytes to keep it tidy). It needs to go in the first 256 bytes of the disk image:
