@@ -13,24 +13,24 @@ as9 myfile.asm -l s19 now
 
 This generates a listing file myfile.lst and an image file myfile.s19, in srecord format.
 
-I used a linux tool srec_cat to convert from srecord to hex:
+I use a linux tool srec_cat to convert from srecord to hex:
 
 {{{
 srec_cat myfile.s19 -Output myfile.hex -Intel -Data-Only -address-length=2
 }}}
 
-There are numerous other tools around that can do this manipulation, else write your own in Perl (the formats are simple, line-based and described in detail on Wikipedia and elsewhere).
+There are numerous other tools around that can do this manipulation, else write your own in PERL (the formats are simple, line-based and described in detail on Wikipedia and elsewhere).
 
-I used a a Perl script to convert HEX files in absolute format to relative format (this requires changing the address field and recalculating the per-line checksum)
+I use a PERL script to convert HEX files in absolute format to relative format (this requires changing the address field and recalculating the per-line checksum)
 
 {{{
 hex_addr_remap e000 myfile.hex > myfile.hex_remap
 }}}
 
-I used a a Perl script to convert HEX files to binary:
+I use a PERL script to convert HEX files to binary:
 
 {{{
 hex2bin myfile.hex > myfile.bin
 }}}
 
-Both of those Perl scripts are in the bin/ directory of this github repository.
+Both of the PERL scripts are in the bin/ directory of this github repository.
