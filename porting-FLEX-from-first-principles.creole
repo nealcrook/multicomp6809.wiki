@@ -15,13 +15,13 @@ To perform the port there are 4 distinct chunks of code that need to be written.
 
 === Device drivers ===
 
-Review the I/O and SD-card device drivers in the files multicomp09_flex_io.asm and multicomp09_flex_sd.asm respectively. Assemble them and generate a binary (see [[building code]]). In the process of investigating a bug in the sd drivers I discovered a bug in the Adaption Guide: it states that the DRIVE subroutine need not preserve X. That is not true! Examination of the FLEX source code shows that X must be preserved by this routine.
+Review the I/O and SD-card device drivers in the files multicomp09_flex_io.asm and multicomp09_flex_sd.asm respectively. Assemble them and generate a binary for each (see [[building code]]). In the process of investigating a bug in the SD-card drivers I discovered a bug in the Adaption Guide: it states that the DRIVE subroutine need not preserve X. That is not true! Examination of the FLEX source code shows that X must be preserved by this routine.
 
 === QLOAD bootstrap tool ===
 
 The Adaption Guide has sample code for a bootstrap tool named QLOAD. The source code of the multicomp port is in multicomp09_flex_io.asm. Review it and make any changes, then assemble it and generate a binary.
 
-=== bootstrap loader ===
+=== Bootstrap loader ===
 
 The Adaption Guide describes a 2-stage boot process. The first stage is ROM-resident. For multicomp this is coded in FORTH and named FLEX. Its definition looks like this:
 
@@ -36,13 +36,15 @@ The second stage is resident in the first sector of the disk image. Again, the a
 
 === NEWDISK ===
 
-The Adaption Guide places a lot of emphasis on the creation of a utility named NEWDISK, the purpose of which is to format and create FLEX-related data structures on a new floppy. For multicomp this utility is not needed. Create an empty disk by cloning an existing disk and then deleting all the files on it (TODO: create a sample "clean" blank disk and generate a utility for setting the disk name and creation date).
+The Adaption Guide places a lot of emphasis on the creation of a utility named NEWDISK, the purpose of which is to format and create FLEX-related data structures on a new floppy. For multicomp this utility is not needed: it's possible to create an empty disk by cloning an existing disk and then deleting all the files on it (TODO: create a sample "clean" blank disk and generate a utility for setting the disk name and creation date).
 
 == Putting the binaries in place ==
 
 The loader needs to be inserted at the track=0 sector=1 position of the system disk image. The system disk image and the other binaries need to be put into an image that can be transferred to an SD card.
 
 === Inserting the bootstrap loader into the disk image ===
+
+Start with the disk image multicomp09_flex.dsk from the repository.
 
 The bootstrap loader binary is exactly 256 bytes (I padded it with 00 bytes to keep it tidy). It needs to go in the first 256 bytes of the disk image:
 
@@ -99,13 +101,13 @@ dd if=multicomp09_flex_sd.bin    of=multicomp09_sd.img obs=256K seek=270
 dd if=multicomp09_flex.img of=multicomp09_sd.img obs=1M seek=68
 }}}
 
-You can omit any of the non-FLEX images and everything will still work. If you only want to run the disk image that I already created you only need the multicomp09_flex.dsk image.
+You can omit any of the non-FLEX images and everything will still work. If you only want to run the disk image that I already created you only need to include the multicomp09_flex.dsk image.
 
 The step involving "flex_disk_manip" is worth special mention. The SD card uses a block size of 512 bytes. FLEX uses a sector size of 256 bytes. It would be possible to pack 2 sectors per block but that requires additional complexity in the software. It's far simpler to just use the first 256 bytes of each block. With the arguments shown, flex_disk_manip reads in the .dsk file and duplicates each incomimg sector in the output file that it generates. It can also perform the reverse procedure (so if you extract a disk image from an SD card you can crush it back to .dsk format, halving its size in the process.
 
 === Copying the SD card image onto an SD card ===
 
-You can't just mount the card and copy the .img file - that would subsume the .img file within the file system on the SD card. Instead, you need the SD card to hold a literal binary copy of the .img. The traditional way to do this in Linux is to use dd. On Windows, "RAWRITE32" is probably the thing to use. Remember that the multicomp SD controller only (currently) supports standard density cards, which means cards of 2GByte capacity or less. If you don't have one, and can't find one in an old phone or nintendo, they are readily available on ebay.
+You can't just mount the card and copy the .img file - that would subsume the .img file within the file system on the SD card. Instead, you need the SD card to hold a literal binary copy of the .img. The traditional way to do this in Linux is to use dd. On Windows, "RAWRITE32" is probably the thing to use. Remember that the multicomp SD controller only (currently) supports standard density cards, which means cards of 2GByte capacity or less. If you don't have one, and can't find one in an old phone or Nintendo, they are readily available on ebay.
 
 == The final steps ==
 
@@ -113,7 +115,7 @@ With the sd card loaded up with the binaries of the drivers and of qload and an 
 
 {{{
 HEX SDINIT     ( HEX NUMBERS. INITIALISE SD CONTROLLER)
-2 SDLBA2       ( ALL IMAGES AT AT BLOCK ADDRESSES 20.XXXX)
+2 SDLBA2       ( ALL IMAGES ARE AT BLOCK ADDRESSES 20.XXXX)
 1800 C100 SDRD ( LOAD QLOAD INTO MEMORY AT C100)
 1A00 D370 SDRD ( LOAD IO DRIVERS INTO MEMORY AT D370)
 1C00 DE00 SDRD ( LOAD SD DRIVERS INTO MEMORY AT DE00)
@@ -158,7 +160,7 @@ Put the SD image, named multicomp09_sd.img, into your working directory and invo
 /m6809-run -s multicomp09 -d 6809M.HEX
 }}}
 
-6809M.HEX is the Camelforth image and you can find it in the multicomp/ROMS/6809 directory. You may see some error messages but you shoyuld end up at the "(dbg)" prompt. Type c <return> and you should see Camelforth start up. Type FLEX <return> and you should see "FLEX........................" (one dot for each sector loaded). The I/O in the emulator is blocking, so you have to press <return> each time the application scans to look for a key-press (yes, it's on my list of things to fix..). Press <return> three times and you should get the FLEX 9.0 sign-on message and get prompted to enter the date. Enter the date, press <return> three more times and you should get to the FLEX prompt ("+++").
+6809M.HEX is the Camelforth image and you can find it in the multicomp/ROMS/6809 directory. You may see some error messages but you should end up at the "(dbg)" prompt. Type c <return> and you should see Camelforth start up. Type FLEX <return> and you should see "FLEX........................" (one dot for each sector loaded). The I/O in the emulator is blocking, so you have to press <return> each time the application scans to look for a key-press (yes, it's on my list of things to fix..). Press <return> three times and you should get the FLEX 9.0 sign-on message and get prompted to enter the date. Enter the date, press <return> three more times and you should get to the FLEX prompt ("+++").
 
 == Known Bugs ==
 
