@@ -28,7 +28,6 @@ Grab the mem_mapper.vhd file, add it to the files list and edit your top-level t
 			ramWrInhib => ramWrInhib,
 			romInhib => romInhib
 	);
-
 }}}
 
 The chip select for the internal ROM has to be tweaked accordingly:
