@@ -32,7 +32,7 @@ The Adaption Guide describes a 2-stage boot process. The first stage is ROM-resi
     C100 PIVOT ;                  ( entry point of loader)
 }}}
 
-The second stage is resident in the first sector of the disk image. Again, the adaption guide has sample code for this and the source code of the multicomp port is in multicomp_flex_loader.asm. Review it and make any changes, then assemble it and generate a binary. This code needs to fit into 256 bytes (if your version does not, review the advice in the Adaption Guide and make appropriate changes the the following instructions.
+The second stage is resident in the first sector of the disk image. Again, the adaption guide has sample code for this and the source code of the multicomp port is in multicomp_flex_loader.asm. Review it and make any changes, then assemble it and generate a binary. This code needs to fit into 256 bytes (if your version does not, review the advice in the Adaption Guide and make appropriate changes to the instructions that follow).
 
 === NEWDISK ===
 
