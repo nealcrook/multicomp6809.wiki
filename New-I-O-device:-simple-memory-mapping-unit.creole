@@ -1,4 +1,4 @@
-If you add an external SRAM to multicomp the usual part to add is a 128KByte device. It seemed a real shame to tie-off the upper address line.
+If you add an external SRAM to multicomp the usual component to use is a 128KByte device. It seems a real shame to tie-off the upper address line.
 
 The memory mapper provides 3 capabilities:
 
@@ -6,7 +6,7 @@ The memory mapper provides 3 capabilities:
 * Through 1, 8-bit port each of the top two 8Kbyte chunks of the address space can be mapped to any of the 32, 8Kbyte chunks of memory in the external RAM
 * Through 1 bit of an 8-bit port the multicomp internal 8Kbyte ROM can be disabled so that RAM can be accessed in this region.
 
-The memory mapper is decoded in the same address space as the SDCard controller. It uses the same chip-select. In the 8-byte region selected by the chip-select it uses the 3 addresses that the SDCard does not. Its registers are write-only so the hookup is straightforward.
+The memory mapper is decoded in the same address space as the SDCard controller. It uses the same chip-select. In the 8-byte region selected by that chip-select it uses the 3 addresses that the SDCard does not. Its registers are write-only so the hookup is straightforward.
 
 The memory mapper requires 1 wiring change. Connect a new FPGA output to the A16 address line of the SRAM. Change sramAddress output from  (15 downto 0) to (16 downto 0) and associate the correct output pin with the new signal.
 
