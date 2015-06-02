@@ -162,8 +162,14 @@ Put the SD image, named multicomp09_sd.img, into your working directory and invo
 
 6809M.HEX is the Camelforth image and you can find it in the multicomp/ROMS/6809 directory. You may see some error messages but you should end up at the "(dbg)" prompt. Type c <return> and you should see Camelforth start up. Type FLEX <return> and you should see "FLEX........................" (one dot for each sector loaded). The I/O in the emulator is blocking, so you have to press <return> each time the application scans to look for a key-press (yes, it's on my list of things to fix..). Press <return> three times and you should get the FLEX 9.0 sign-on message and get prompted to enter the date. Enter the date, press <return> three more times and you should get to the FLEX prompt ("+++").
 
-== Known Bugs ==
+== Terminal Setup ==
 
-(1) the backspace key doesn't work properly (2) the +++ prompt is set in by 4 characters
+After boot, (1) the backspace key doesn't work properly (2) the +++ prompt is inset by 4 characters
 
-My current theory are that these are related, and due to a bug in the multicomp VDU design. By setting a breakpoint on the character output routine I see that, after CR, FLEX prints 4 ASCII NUL (00) characters. On a mechanical terminal these would allow time for the carriage to return to the left. A terminal should ignore these characters. In the exisiting multicomp VDU design, these characters "print" as a space, and then (I think) make the backspacing get thoroughly confused. Needs a VHDL change to fix.
+Both of these can be fixed by changing the FLEX terminal setup, like so:
+
+{{{
++++ TTYSET,NL=0,BE=8
+}}}
+
+You can put this in a startup file so that it is performed automatically at boot.
