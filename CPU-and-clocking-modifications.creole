@@ -1,0 +1,10 @@
+I made some edits to the VHDL for the 6809 processor to make it more friendly to an FPGA flow:
+
+* Changed reset to active-low, consistently asynchronous
+* Changed clock to rising-edge
+
+The modified version is in multicomp/Components/MC6809p/cpu09p.vhd -- to use it, copy the MC6809p folder to the Components folder of your project tree, and add it to the file list in the Altara tools.
+
+The final clocking change I made was to clock the processor on the input (50MHz) clock rather than a divided clock, and to use the HOLD input to control the clock rate (enable the clock one-in-5 cycles to give an effective clock frequency of 10MHz).
+
+The 6809 does not perform an external (memory) access on every cycle; it spends some clocks performing internal operations. The only reason for slowing the processor down is to allow it to access the external memory device. If there is no external access being performed, there is no reason to slow it down. The VMA output indicates when a memory access is being performed. The state machine that generates HOLD for the clock gating also looks at VMA, and runs a shorter (2, 50MHz cycles) cycle for internal operations. The net speed is therefore somewhat more than 10MHz.
