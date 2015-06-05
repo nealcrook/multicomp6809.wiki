@@ -154,13 +154,21 @@ FLEX
 
 == Running on the emulator ==
 
-Put the SD image, named multicomp09_sd.img, into your working directory and invoke the emulator thus:
+You can also run all of this (though with some rough edges) on my fork of the exec09 emulator. You will need:
+
+* A checkout of my branch of exec09 (which you also need to build from the source code)
+* the 6809M.HEX ROM image from the multcomp6809/multicomp/6809/ROMS directory
+* an SD card image build as described above and named (this is important) multicomp09_sd.img
+
+Put the .HEX and .img files in your working directory and invoke the emulator like this:
 
 {{{
-/m6809-run -s multicomp09 -d 6809M.HEX
+./m6809-run -s multicomp09 6809M.HEX -d
 }}}
 
-6809M.HEX is the Camelforth image and you can find it in the multicomp/ROMS/6809 directory. You may see some error messages but you should end up at the "(dbg)" prompt. Type c <return> and you should see Camelforth start up. Type FLEX <return> and you should see "FLEX........................" (one dot for each sector loaded). The I/O in the emulator is blocking, so you have to press <return> each time the application scans to look for a key-press (yes, it's on my list of things to fix..). Press <return> three times and you should get the FLEX 9.0 sign-on message and get prompted to enter the date. Enter the date, press <return> three more times and you should get to the FLEX prompt ("+++").
+"-s multicomp09" selects the target, 6809M.HEX is the Camelforth image and -d starts up in the debugger. You may see some error messages but you should end up at the "(dbg)" prompt. Type c <return> and you should see Camelforth start up. Type FLEX <return> and you should see "FLEX........................" (one dot for each sector loaded). The I/O in the emulator is blocking, so you have to press <return> each time the application scans to look for a key-press (yes, it's on my list of things to fix..). Press <return> three times and you should get the FLEX 9.0 sign-on message and get prompted to enter the date. Enter the date, press <return> three more times and you should get to the FLEX prompt ("+++").
+
+If you have included Grant's BASIC ROM image in your SD card image you can start it upo from Camelforth by typing BASIC.
 
 == Terminal Setup ==
 
