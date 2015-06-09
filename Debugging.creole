@@ -1,0 +1,16 @@
+Here are a miscellaneous set of tips that may (or may not) help you to debug your system
+
+== Start Simple ==
+
+Start with an exact copy of Grant's design, get that working and then progress to a more complex system. For example, start with the keyboard/VDU and internal RAM. Externally, first wire up the VGA Connector and get video working, then wire up the connections for the keyboard and get that working. Next, wire up the external memory and get that working - then disable the internal memory (which frees up memory for the 80-column video). Finally wire up the SDcard and get that working.
+
+== Hardware Debug ==
+
+==== Video ====
+With the Multicomp (by which I mean the FPGA board and your external connections/components) powered down, plug in the VGA monitor. The monitor should report "no signal" or similar (sometimes an LED changes color to indicate no signal).
+
+When you power-up the Multicomp, it should start to generate video, and the monitor should indicate this. Even if you don't have a "working system" you should be able to see if you're getting video or not. If you're getting video this tells you power is good and the clock is good and your connections are (probably) good. The "clear screen" is done under hardware control so you should never see a screen of junk, unless you have code running and it has gone haywire.
+
+The video sub-system is not reset by the reset switch, so pressing and holding reset will not cause the monitor to lose signal, and will not cause the screen to be cleared again.
+
+====PS/2 Keyboard====
