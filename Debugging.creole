@@ -13,4 +13,20 @@ When you power-up the Multicomp, it should start to generate video, and the moni
 
 The video sub-system is not reset by the reset switch, so pressing and holding reset will not cause the monitor to lose signal, and will not cause the screen to be cleared again.
 
-====PS/2 Keyboard====
+==== PS/2 Keyboard ====
+When you power-up the Multicomp, the Caps-Lock LED on the keyboard should light up. Tapping the Caps-Lock key should toggle the LED. Tapping the Num-Lock key should cause the Num-Lock LED to toggle. All of that is controlled in hardware as a result of signalling between the keyboard and the video sub-system.
+
+If the keyboard LEDs don't behave in this way, there are two things to check. First, check the wiring and the pullup-resistors on the clock and data connections. Second, it's possible that your keyboard is not getting a high enough supply voltage. Grant's design has the keyboard powered at 3.3V which is low. Some keyboards apparently work. Mine did not. The fix is to power the keyboard from 5V (just the keyboard; keep the pullups wired to 3.3V). Unfortunately there doesn't seem to be a 5V connection on the FPGA board main connections (I used a flying lead across to the 5V side of the FPGA regulator).
+
+==== RAM ====
+If the Monitor and Keyboard are working, your boot ROM (BASIC by default) should be producing a sign-on message and all should be working.
+
+When I built my system it worked fine with internal memory, and seemed to work fine with a combination of internal memory and external memory, but failed when I tried to run with just external memory. The problem took several days to track down. I eventually traced it to a short between two adjacent pins on the FPGA board, which caused 2 of the RAM address lines to short, causing an addressing problem. I could not find the short (it might have been under-etching on the PCB) and eventually "fixed" it by reassigning pins for both of the affected address lines. The moral of the story is that you need to check everything and the problem still might not be your fault!
+
+If you build the system using the Camelforth ROM, getting to the sign-on message indicates that you are already running the inner loop of the FORTH interpreter successfully. In the emulator I see 1007 instructions executed to get you to that point, including at least 100 stack (memory) reads and writes. There are also 181 JMP [,Y++] -- change of program flow, based on value read from RAM. All this adds up to suggest that the memory is working fine - and that the processor is working fine.
+
+==== Other things to check ====
+Locate the .pin file (in your altara project's output_files/ directory) and check that all the pin assignments of the FPGA match up with your external connections.
+
+
+
