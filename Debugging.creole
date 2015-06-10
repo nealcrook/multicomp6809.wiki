@@ -74,7 +74,7 @@ If you think this should work but it does not, you can follow it through step by
 
 We can execute it step by step from within Camelforth. Remember, this FORTH is case-sensitive. If you make a mistake you almost certainly can just retype that particular line, no need to reset and start again. The stuff in bold is what you should type.
 
-\ this is a comment that you do not need to type
+\\ **\ this is a comment that you do not need to type**
 
 HEX 76 FFDF C! 0 FFDD C!   \ set up the paging unit
 2 SDLBA2 \ high byte of the SDcard block address
@@ -123,12 +123,13 @@ Observe:
 * The data is 256 bytes repeated (data at $C200 is a repeat of data at $C100). The reason for this is that FLEX sectors are 256 bytes but SDcard blocks are 512 bytes. The easiest thing to do was to waste half of each block. In fact, my PERL script, and the FLEX device driver, saves the same data twice on a write, and reads the first copy on a read (I had some vague idea I could use this later for a data integrity check or error recovery or something).
 * This is 6809 executable code and that you can see where the letters F L E X are coded (this code was generated from multicomp09_flex_loader.asm).
 * The first 2 bytes are a BRA and the next 3 are the block address on the SDCARD where this disk image starts (which we already know was $02.2000) and the next 2 are the track/sector address where FLEX.SYS lives. They should be $27 $39 as shown here.
+* If you **don't** see data like this (for example, you don't see the letters F L E X) you have not transferred the multicomp09_flex.dsk file to the SDcard correctly.
+* If you see F L E X but **don't** see the data duplicated, you failed to run flex_disk_manip on the multicomp09_flex.dsk file before transferring it to the SDcard.
 
 Take a look a few blocks on, where the directory starts:
 
-
-2004 1000 1 SDRDn  \ load 1 block from sdcard at block 02.2004 to memory at 1000
-1000 200 DUMP \ and dump it
+\\**2004 1000 1 SDRDn  \ load 1 block from sdcard at block 02.2004 to memory at 1000**
+\\**1000 200 DUMP \ and dump it**
 {{{
 1000  00 06 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................
 1010  46 4C 45 58 00 00 00 00  43 4F 52 00 00 25 41 26  FLEX....COR..%A&
