@@ -28,5 +28,21 @@ If you build the system using the Camelforth ROM, getting to the sign-on message
 ==== Other things to check ====
 Locate the .pin file (in your altara project's output_files/ directory) and check that all the pin assignments of the FPGA match up with your external connections.
 
+== Software Debug ==
+This is a set of debug tips assuming that you have Camelforth up and running and that you are trying to get FLEX up and running
+
+==== Do it the easy way ====
+If your hardware matches mine (with the simple paging unit and ROM-disable) the .dsk image that is checked in should work without modification.
+
+From within Camelforth you should simply be able to issue the command FLEX and press return. The screen should look like this:
+
+{{{
+6809 CamelForth v1.0  25 Apr 95
+FLEX **FLEX**......................
+
+FLEX 9.0
+
+DATE (MM,DD,YY)?
+}}}
 
 
