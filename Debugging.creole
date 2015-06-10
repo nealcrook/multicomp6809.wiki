@@ -63,19 +63,18 @@ The FLEX.SYS image is 22 sectors long (currently) and so you should see 22 dots 
 If you get the correct number but FLEX does not start, that could also be caused by image corruption.
 
 ==== The command FLEX, step by step ====
-If you think this should work but it does not, you can follow it through step by step. 
+If you think this should work but it does not, you can follow it through step by step. Here is the FORTH definition of FLEX:
 
-Here is the FORTH definition of FLEX:
-
+{{{
 : FLEX
           76 FFDF C! 0 FFDD C! 2 SDLBA2
           2000 C100 1 SDRDn    0 SDLBA2
           C100 PIVOT ;
+}}}
 
+We can execute it step by step from within Camelforth. Remember, this FORTH is case-sensitive. If you make a mistake you almost certainly can just retype that particular line, no need to reset and start again. The stuff in bold is what you should type.
 
-let's try it step by step. This FORTH is case-sensitive. If you make a mistake you almost certainly can just retype that particular line, no need to reset and start again. The stuff in bold is what you should type.
-
- \ this is a comment that you do not need to type
+\ this is a comment that you do not need to type
 
 HEX 76 FFDF C! 0 FFDD C!   \ set up the paging unit
 2 SDLBA2 \ high byte of the SDcard block address
@@ -85,7 +84,7 @@ HEX 76 FFDF C! 0 FFDD C!   \ set up the paging unit
 that pulled the boot sector off the disk image. Let's take a look:
 
 C100 200 DUMP \ dump 512 ($200) bytes starting at address $c100
-
+{{{
 C100  20 0A 02 20 00 27 39 00  C1 00 00 00 10 CE C0 7F   .. .'9.........
 C110  86 46 8D 4D 86 4C 8D 49  86 45 8D 45 86 58 8D 41  .F.M.L.I.E.E.X.A
 C120  FC C1 05 FD C3 00 10 8E  C4 00 8D 44 81 02 27 10  ...........D..'.
@@ -118,16 +117,19 @@ C2C0  D9 81 E0 26 F9 B6 FF D8  A7 80 5A 26 F1 5F B6 FF  ...&......Z&._..
 C2D0  D9 81 E0 26 F9 B6 FF D8  5A 26 F3 86 2E 8D 82 4F  ...&....Z&.....O
 C2E0  39 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  9...............
 C2F0  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................
+}}}
 
+Observe:
+* The data is 256 bytes repeated (data at $C200 is a repeat of data at $C100). The reason for this is that FLEX sectors are 256 bytes but SDcard blocks are 512 bytes. The easiest thing to do was to waste half of each block. In fact, my PERL script, and the FLEX device driver, saves the same data twice on a write, and reads the first copy on a read (I had some vague idea I could use this later for a data integrity check or error recovery or something).
+* This is 6809 executable code and that you can see where the letters F L E X are coded (this code was generated from multicomp09_flex_loader.asm).
+* The first 2 bytes are a BRA and the next 3 are the block address on the SDCARD where this disk image starts (which we already know was $02.2000) and the next 2 are the track/sector address where FLEX.SYS lives. They should be $27 $39 as shown here.
 
-observe 3 things. First, observe that the data is 256 bytes repeated (data at c200 is a repeat of data at c100). Reason is that FLEX sectors are 256 bytes but SDcard blocks are 512 bytes. The easiest thing to do was to waste half of each block. In fact, my PERL script, and the FLEX device driver, saves the same data twice on a write, and reads the first copy on a read (I had some vague idea I could use this later for a data integrity check or error recovery or something). Second, observe that this is 6809 executable code and that you can see where the letters F L E X are coded (this code was generated from multicomp09_flex_loader.asm). Third, the first 2 bytes are a BRA and the next 3 are the block address on the SDCARD where this disk image starts (which we already know was $02.2000) and the next 2 are the track/sector address where  FLEX.SYS lives. They should be $27 $39 as shown here.
-
-lets take a look a few blocks on, where the directory starts
+Take a look a few blocks on, where the directory starts:
 
 
 2004 1000 1 SDRDn  \ load 1 block from sdcard at block 02.2004 to memory at 1000
 1000 200 DUMP \ and dump it
-
+{{{
 1000  00 06 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................
 1010  46 4C 45 58 00 00 00 00  43 4F 52 00 00 25 41 26  FLEX....COR..%A&
 1020  0E 00 16 00 00 06 1B 61  53 44 00 00 00 00 00 00  .......aSD......
@@ -160,18 +162,22 @@ lets take a look a few blocks on, where the directory starts
 11D0  45 52 52 4F 52 53 00 00  53 59 53 00 00 01 27 01  ERRORS..SYS...'.
 11E0  47 00 21 02 00 06 1B 61  54 49 4D 45 00 00 00 00  G.!....aTIME....
 11F0  43 4D 44 00 00 01 48 02  01 00 02 00 00 06 1B 61  CMD...H........a
+}}}
 
+Observe:
+* You should see some file names in the ASCII dump at the right.
+* Everything is duplicated as before.
 
-Just 2 things to observe. First, you should see some file names in the ASCII dump at the right. Second, you should see everything duplicated as before.
+If all that looks good it should be possible to execute the loader that is still in memory at $C100:
 
-If all that looks good we should be able to execute the loader that is still in memory at C100:
-
+{{{
 C100 PIVOT \ pivot goes there via a bit of code in RAM that disables the ROM
+}}}
 
-
-you should see:
-
+You should see:
+{{{
 FLEX........................
 FLEX 9.0
 
 DATE (MM,DD,YY)?
+}}}
