@@ -15,7 +15,7 @@ First, you need to register with http://n8vem-sbc.pbworks.com so that you can ac
 
 Unzip the first one to get the file fpgacubix.img -- this is an image of the disks, to be loaded onto an SD card. Unzip the second one and locate the file s09.hex
 
-Use the PERL script from the bin/ area of this repository to massage that hex file:
+Use the PERL script from the bin/ area of this repository to generate a binary file from s09.hex:
 
 {{{
 hex2bin s09.hex  > r09sase.bin
