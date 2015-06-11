@@ -6,9 +6,9 @@ The source code and an emulator are available for download via the link here:
 
 http://www.classiccmp.org/dunfield/d6809/index.htm
 
-"AG5AT" at the http://n8vem-sbc.pbworks.com  project ported CUBIX to Grant's 6809 Multicomp design. My Camelforth can boot into the n78vem monitor and then to CUBIX.
+"AG5AT" at the http://n8vem-sbc.pbworks.com  project ported CUBIX to Grant's 6809 Multicomp design. My Camelforth can boot into the AG5AT monitor and then to CUBIX.
 
-Here are step-by-step instructions. These instructions assume that you are running Camelforth as your boot ROM.
+Here are step-by-step instructions. These instructions assume that you are running Camelforth as your boot ROM, that the boot ROM can be disabled (leaving 64KByets of RAM) and that you have my simple paging unit.
 
 ==== Get the files ====
 First, you need to register with http://n8vem-sbc.pbworks.com so that you can access their web site. Once you are registered, log in and use the navigator to get to FPGA Emulation, CUBIX FPGA. You should find a file named fpgacubix.zip (it's about 15MBytes) and a file CUBIXfpga.zip (about 1MByte)
@@ -19,7 +19,7 @@ Use the PERL script from the bin/ area of this repository to massage that hex fi
 
 {{{
 hex2bin s09.hex  > r09sase.bin
-}}
+}}}
 
 ==== Creating an SD card image ====
 
@@ -68,7 +68,7 @@ All rights reserved
 *
 }}}
 
-Now type help or read the (well-written) manuals.
+Now type help or read the (well-written) manuals. Note that, despite the message "ROM MONITOR", that code was actually loaded from the SDcard to RAM and executed from RAM.
 
 ==== Debug ====
 If it does not work, the first thing to check is that your SDcard is recognised. Power-cycle the Multicomp then type SDINIT and press return. If the system hangs, your card is not initialising. Either you have an incompatible card (such as an SDHC card, which Multicomp does nto support) or a problem with your wiring or your FPGA image.
