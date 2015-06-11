@@ -4,7 +4,7 @@ I decided to port FLEX using the original porting guide provided by the manufact
 
 * FLEX Adaption guide. You can find this at several places on the web, including the FLEX user group, or as part of the FLEX emulator bundle at http://www.evenson-consulting.com/swtpc/
 * as9 assembler. Get it from http://home.hccnet.nl/a.w.m.van.der.horst/m6809.html
-* f9dasm disassembler. Get it from http://www.hermannseib.com/english/opensource.htm
+* f9dasm disassembler. Get it from http://www.hermannseib.com/english/opensource.htm or get an enhanced version from https://github.com/gordonjcp/f9dasm
 * a checkout of this github repository
 
 If you want to play along but without hardware you will need a copy of exec09 from my github repository.
