@@ -31,6 +31,26 @@ Locate the .pin file (in your altara project's output_files/ directory) and chec
 == Software Debug ==
 This is a set of debug tips assuming that you have Camelforth up and running and that you are trying to get FLEX up and running
 
+
+==== First inspect your system disk ====
+
+Use flex_disk_manip to identify the location of the system files on your disk image:
+
+{{{
+flex_disk_manip multicomp09_flex.dsk -info -dir
+}}}
+
+Locate these two lines:
+
+{{{
+   FLEX.COR      t37,s65 - t38,s14 (  22 sectors) 06-27-97
+   FLEX.SYS      t39,s32 - t39,s55 (  24 sectors) 05-31-79
+}}}
+
+This tells us that FLEX.COR starts at track 37, sector 65 and that FLEX.SYS starts at track 39, sector 55.
+Keep a note of those number as we will be checking them later.
+
+
 ==== Do it the easy way ====
 If your hardware matches mine (with the simple paging unit and ROM-disable) the .dsk image that is checked in should work without modification.
 
@@ -121,9 +141,10 @@ C2F0  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................
 Observe:
 * The data is 256 bytes repeated (data at $C200 is a repeat of data at $C100). The reason for this is that FLEX sectors are 256 bytes but SDcard blocks are 512 bytes. The easiest thing to do was to waste half of each block. In fact, my PERL script, and the FLEX device driver, saves the same data twice on a write, and reads the first copy on a read (I had some vague idea I could use this later for a data integrity check or error recovery or something).
 * This is 6809 executable code and that you can see where the letters F L E X are coded (this code was generated from multicomp09_flex_loader.asm).
-* The first 2 bytes are a BRA and the next 3 are the block address on the SDCARD where this disk image starts (which we already know was $02.2000) and the next 2 are the track/sector address where FLEX.SYS lives. They should be $27 $20 as shown here.
+* The first 2 bytes are a BRA and the next 3 are the block address on the SDCARD where this disk image starts (which we already know was $02.2000) and the next 2 are the track/sector address where FLEX.SYS lives. The values shown, $27 $20 are 39 32 in decimal -- which matches the values we extracted earlier.
 * If you **don't** see data like this (for example, you don't see the letters F L E X) you have not transferred the multicomp09_flex.dsk file to the SDcard correctly.
 * If you see F L E X but **don't** see the data duplicated, you failed to run flex_disk_manip on the multicomp09_flex.dsk file before transferring it to the SDcard.
+* If the track, sector values match the values for FLEX.COR instead of FLEX.SYS, you have not run LINK on your image. You need to bootstrap your system again and run LINK.
 
 Take a look a few blocks on, where the directory starts:
 
