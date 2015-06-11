@@ -71,12 +71,8 @@ All rights reserved
 Now type help or read the (well-written) manuals. Note that, despite the message "ROM MONITOR", that code was actually loaded from the SDcard to RAM and executed from RAM.
 
 ==== Debug ====
-If it does not work, the first thing to check is that your SDcard is recognised. Power-cycle the Multicomp then type SDINIT and press return. If the system hangs, your card is not initialising. Either you have an incompatible card (such as an SDHC card, which Multicomp does nto support) or a problem with your wiring or your FPGA image.
+If it does not work, the first thing to check is that your SDcard is recognised. Power-cycle the Multicomp then type SDINIT and press return. If the system hangs, your card is not initialising. Either you have an incompatible card (such as an SDHC card, which Multicomp does not support) or a problem with your wiring or your FPGA image.
 
 If you get to the ROM MONITOR prompt but cannot start CUBIX (ie, the system hangs after you press 'b'), your SDcard and controller are probably working correctly. You probably have a problem in the way that you generated the image.
 
 If SDINIT completes without hanging but you cannot get to the ROM MONITOR prompt, you may have a problem in the way that you generated the image, or you may have a problem with your wiring or your FPGA image.
-
-
-
-}}}
