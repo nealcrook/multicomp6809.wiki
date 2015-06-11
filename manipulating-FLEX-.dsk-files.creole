@@ -1,0 +1,12 @@
+==== Resources ====
+* Read this http://www.waveguide.se/?article=reading-flex-disk-images and download/compile the two programs that the author wrote
+* The PERL script sd_image2flex_dsk in the bin/ area of this repository
+* The PERL script flex_disk_manip in the flex/ area of this repository
+
+==== Recipes ====
+If you have an SDcard image that contains the image of a FLEX disk, you can extract it using the sd_image2flex_dsk script. This script performs the reverse of the process that was used to insert the file into the SDcard image: first, it extracts an .img file then it processes the file with flex_disk_manip to bisect each 512-byte block into a 256-byte sector, creating a .dsk file
+
+Use flex_disk_manip -help to see what it can do. For example, use -dir -info to get a directory listing of a .dsk file.
+
+Compile the cmd2bin.c and flextract.c programs. Use -h on each of them to get help. Refer to the author's article for more detailed examples.
+
