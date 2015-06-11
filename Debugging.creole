@@ -84,7 +84,7 @@ That pulled the boot sector off the disk image. Let's take a look:
 
 \\**C100 200 DUMP **\ dump 512 ($200) bytes starting at address $c100
 {{{
-C100  20 0A 02 20 00 27 39 00  C1 00 00 00 10 CE C0 7F   .. .'9.........
+C100  20 0A 02 20 00 27 20 00  C1 00 00 00 10 CE C0 7F   .. .'9.........
 C110  86 46 8D 4D 86 4C 8D 49  86 45 8D 45 86 58 8D 41  .F.M.L.I.E.E.X.A
 C120  FC C1 05 FD C3 00 10 8E  C4 00 8D 44 81 02 27 10  ...........D..'.
 C130  81 16 26 F6 8D 3A B7 C1  08 8D 35 B7 C1 09 20 EA  ..&..:....5... .
@@ -121,7 +121,7 @@ C2F0  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................
 Observe:
 * The data is 256 bytes repeated (data at $C200 is a repeat of data at $C100). The reason for this is that FLEX sectors are 256 bytes but SDcard blocks are 512 bytes. The easiest thing to do was to waste half of each block. In fact, my PERL script, and the FLEX device driver, saves the same data twice on a write, and reads the first copy on a read (I had some vague idea I could use this later for a data integrity check or error recovery or something).
 * This is 6809 executable code and that you can see where the letters F L E X are coded (this code was generated from multicomp09_flex_loader.asm).
-* The first 2 bytes are a BRA and the next 3 are the block address on the SDCARD where this disk image starts (which we already know was $02.2000) and the next 2 are the track/sector address where FLEX.SYS lives. They should be $27 $39 as shown here.
+* The first 2 bytes are a BRA and the next 3 are the block address on the SDCARD where this disk image starts (which we already know was $02.2000) and the next 2 are the track/sector address where FLEX.SYS lives. They should be $27 $20 as shown here.
 * If you **don't** see data like this (for example, you don't see the letters F L E X) you have not transferred the multicomp09_flex.dsk file to the SDcard correctly.
 * If you see F L E X but **don't** see the data duplicated, you failed to run flex_disk_manip on the multicomp09_flex.dsk file before transferring it to the SDcard.
 
