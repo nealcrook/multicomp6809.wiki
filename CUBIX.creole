@@ -1,0 +1,26 @@
+CUBIX is a 6809 operating system written by Dave Dunford and described on his website:
+
+http://www.classiccmp.org/dunfield/d6809/cubix.htm
+
+The source code and an emulator are available for download via the link here:
+
+http://www.classiccmp.org/dunfield/d6809/index.htm
+
+"AG5AT" at the [[n8vem-sbc.pbworks.com|n8vem]] project ported CUBIX to Grant's 6809 Multicomp design. My Camelforth can boot into the n78vem monitor and then to CUBIX.
+
+Here are step-by-step instructions.
+
+==== Get the files ====
+
+First, you need to register with [[n8vem-sbc.pbworks.com|n8vem]] so that you can access their web site. Once you are registered, log in and use the navigator to get to FPGA Emulation, CUBIX FPGA. You should find a file named fpgacubix.zip (it's about 15MBytes) and a file CUBIXfpga.zip (about 1MByte)
+
+Unzip the first one to get the file fpgacubix.img -- this is an image of the disks, to be loaded onto an SD card. Unzip the second one and locate the file s09.hex
+
+Use the PERL script from the bin/ area of this repository to massage that hex file:
+
+{{{
+hex2bin s09.hex  > r09sase.bin
+}}
+
+==== Prepare an SD card ====
+
