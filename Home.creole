@@ -15,4 +15,4 @@ I have made a number of hardware and software modifications to a 6809 version of
 * [[camelforth]]
 * [[emulation]]
 * [[CUBIX]]
-* [[porting FLEX from first principles]]
+* [[porting FLEX from first principles]] and [[manipulating FLEX .dsk files]]
