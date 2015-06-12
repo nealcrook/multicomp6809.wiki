@@ -45,7 +45,7 @@ dd if=multicomp09_flex_sd.bin    of=multicomp09_sd.img obs=256K seek=270
 dd if=multicomp09_flex.img of=multicomp09_sd.img obs=1M seek=68
 }}}
 
-You can find this as a script in bin/
+You can find this in the repository as bin/create_sd_image
 
 You can omit any of the non-FLEX images and everything will still work. If you only want to run the disk image that I already created you only need to include the multicomp09_flex.dsk image.
 
