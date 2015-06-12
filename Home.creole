@@ -14,4 +14,4 @@ I have made a number of hardware and software modifications to a 6809 version of
 * New I/O device: [[simple memory mapping unit]]
 * [[camelforth]]
 * [[CUBIX]]
-* FLEX including [[Booting a pre-built FLEX system disk]] [[porting FLEX from first principles]] [[creating an SDcard for FLEX]] [[manipulating FLEX .dsk files]] [[running FLEX on exec09]] and [[FLEX hints and kinks]]
+* FLEX including [[Booting a pre-built FLEX system disk]] [[porting FLEX from first principles]] [[creating an SDcard for FLEX]] [[manipulating FLEX .dsk files]] [[run FLEX on exec09]] and [[FLEX hints and kinks]]
