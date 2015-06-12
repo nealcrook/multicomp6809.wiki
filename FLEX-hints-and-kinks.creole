@@ -1,0 +1,11 @@
+=== Terminal Setup ===
+
+After boot, (1) the backspace key doesn't work properly (2) the +++ prompt is inset by 4 characters
+
+Both of these can be fixed by changing the FLEX terminal setup, like so:
+
+{{{
++++ TTYSET,NL=0,BE=8
+}}}
+
+You can put this in a startup file so that it is performed automatically at boot.
