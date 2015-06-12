@@ -106,16 +106,6 @@ Put the .HEX and .img files in your working directory and invoke the emulator li
 
 "-s multicomp09" selects the target, 6809M.HEX is the Camelforth image and -d starts up in the debugger. You may see some error messages but you should end up at the "(dbg)" prompt. Type c <return> and you should see Camelforth start up. Type FLEX <return> and you should see "FLEX........................" (one dot for each sector loaded). The I/O in the emulator is blocking, so you have to press <return> each time the application scans to look for a key-press (yes, it's on my list of things to fix..). Press <return> three times and you should get the FLEX 9.0 sign-on message and get prompted to enter the date. Enter the date, press <return> three more times and you should get to the FLEX prompt ("+++").
 
-If you have included Grant's BASIC ROM image in your SD card image you can start it upo from Camelforth by typing BASIC.
+If you have included Grant's BASIC ROM image in your SD card image you can start it up from Camelforth by typing BASIC.
 
-== Terminal Setup ==
 
-After boot, (1) the backspace key doesn't work properly (2) the +++ prompt is inset by 4 characters
-
-Both of these can be fixed by changing the FLEX terminal setup, like so:
-
-{{{
-+++ TTYSET,NL=0,BE=8
-}}}
-
-You can put this in a startup file so that it is performed automatically at boot.
