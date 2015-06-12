@@ -13,7 +13,7 @@ If you want to play along but without hardware you can [[run FLEX on exec09]]
 The system disk image multicomp09_flex.dsk in the repository should work with no modification. You need to create an SDcard image and transfer it to an SDcard, using the instructions in [[creating an SDcard for FLEX]].
 
 ==== Boot ====
-Slot the SDcard into your multicomp09 and power-up. You should get the Camelforth start-up banner. Type FLEX and press the return key. The screen should look like this:
+Slot the SDcard into your multicomp09 and power-up. You should get the Camelforth start-up banner. Type FLEX and press <return>. The screen should look like this:
 
 {{{
 6809 CamelForth v1.0  25 Apr 95
@@ -24,9 +24,9 @@ FLEX 9.0
 DATE (MM,DD,YY)?
 }}}
 
-The **only** thing that you typed was the first "FLEX". Even though you pressed return, the computer did not echo it.
+The **only** thing that you typed was the first "FLEX". Even though you pressed <return>, the computer did not echo it.
 
-You should be able to enter a date, press return and get to the FLEX prompt ("+++"). Now read [[FLEX hints and kinks]] to get the terminal settings correct for the VDU.
+You should be able to enter a date, press <return> and get to the FLEX prompt ("+++"). Now read [[FLEX hints and kinks]] to get the terminal settings correct for the VDU.
 
 === It didn't boot ===
 
