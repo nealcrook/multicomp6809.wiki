@@ -5,7 +5,7 @@ I decided to port FLEX using the original porting guide provided by the manufact
 * You have a VGA VDU, PS/2 keyboard and SDcard
 * You have my [[simple memory mapping unit]] - needed so that the boot ROM can be disabled, exposing RAM
 
-If your system **does** match mine, you might want to try [[booting a pre-built FLEX system disk]] first before trying the steps here.
+If your system **does** match mine, you might want to try [[booting a pre-built FLEX system disk]] before trying the steps here.
 
 If you want to play along but without hardware you can [[run FLEX on exec09]]
 
@@ -39,7 +39,7 @@ The Adaption Guide describes a 2-stage boot process. The first stage is ROM-resi
     C100 PIVOT ;                  ( entry point of loader)
 }}}
 
-The second stage is resident in the first sector of the disk image. Again, the adaption guide has sample code for this and the source code of the multicomp port is in multicomp_flex_loader.asm. Review it and make any changes, then assemble it and generate a binary. This code needs to fit into 256 bytes (if your version does not, review the advice in the Adaption Guide and make appropriate changes to the instructions that follow).
+The second stage is resident in the first sector of the disk image. Again, the Adaption Guide has sample code for this and the source code of the multicomp port is in multicomp_flex_loader.asm. Review it and make any changes, then assemble it and generate a binary. This code needs to fit into 256 bytes (if your version does not, review the advice in the Adaption Guide and make appropriate changes to the instructions that follow).
 
 === NEWDISK ===
 
@@ -70,7 +70,7 @@ Locate the line that describes FLEX.COR:
 {{{
    FLEX.COR      t37,s65 - t38,s14 (  22 sectors) 06-27-97
 }}}
-This tells us that FLEX.COR starts at track 37, sector 65. Check the multicomp09_qload.asm to ensure that the start track/sector values there match the location of FLEX.COR.
+This tells us that FLEX.COR starts at track 37, sector 65. Check multicomp09_qload.asm to ensure that the start track/sector values defined at the start of that file match the location of FLEX.COR in the system disk image.
 
 === Creating an SD card image ===
 Follow the instructions for [[creating an SDcard for FLEX]], using the modified multicomp09_flex.dsk image and the binaries for the drivers and for qload.
