@@ -53,7 +53,7 @@ $ dd if=multicomp09_flex_loader.bin of=multicomp09_flex.dsk conv=notrunc
 }}}
 
 === Creating an SD card image ===
-Follow the instructions for [[creating an SD card image for FLEX]]
+Follow the instructions for [[creating an SDcard for FLEX]]
 
 == The final steps ==
 
