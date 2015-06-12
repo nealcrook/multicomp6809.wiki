@@ -8,7 +8,7 @@ http://www.classiccmp.org/dunfield/d6809/index.htm
 
 "AG5AT" at the http://n8vem-sbc.pbworks.com  project ported CUBIX to Grant's 6809 Multicomp design. My Camelforth can boot into the AG5AT monitor and then to CUBIX.
 
-Here are step-by-step instructions. These instructions assume that you are running Camelforth as your boot ROM, that the boot ROM can be disabled (leaving 64KByets of RAM) and that you have my simple paging unit.
+Here are step-by-step instructions. These instructions assume that you are running Camelforth as your boot ROM, and that you have my [[simple memory mapping unit]] so that the boot ROM can be disabled (leaving 64KByets of RAM).
 
 ==== Get the files ====
 First, you need to register with http://n8vem-sbc.pbworks.com so that you can access their web site. Once you are registered, log in and use the navigator to get to FPGA Emulation, CUBIX FPGA. You should find a file named fpgacubix.zip (it's about 15MBytes) and a file CUBIXfpga.zip (about 1MByte)
