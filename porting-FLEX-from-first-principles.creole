@@ -1,4 +1,13 @@
-I decided to port FLEX using the original porting guide provided by the manufacturer. To follow along you will require a 6809 multicomp with external memory, an SD card and the [[simple memory mapping unit]]. The ROM should be programmed with the Camelforth image.
+I decided to port FLEX using the original porting guide provided by the manufacturer. You can use this as a guide to porting FLEX to your own hardware, or you can just follow along for fun with hardware that is exactly the same as mine. If you follow along without making any modifications to the code, the assumption is that your hardware is like this:
+
+* You are using Camelforth as your boot ROM
+* You have at least 64Kbytes of RAM (ie, external RAM)
+* You have a VGA VDU, PS/2 keyboard and SDcard
+* You have my [[simple memory mapping unit]] - needed so that the boot ROM can be disabled, exposing RAM
+
+If your system **does** match mine, you might want to try [[booting a pre-built FLEX system disk]] first before trying the steps here.
+
+If you want to play along but without hardware you can [[run FLEX on exec09]]
 
 == Resources ==
 
@@ -7,7 +16,11 @@ I decided to port FLEX using the original porting guide provided by the manufact
 * f9dasm disassembler. Get it from http://www.hermannseib.com/english/opensource.htm or get an enhanced version from https://github.com/gordonjcp/f9dasm
 * a checkout of this github repository
 
-If you want to play along but without hardware you will need a copy of exec09 from my github repository.
+
+==== Creating an SD card image ====
+We will pretend that the system disk image multicomp09_flex.dsk in the repository is not should work with no modification. You need to create an SDcard image and transfer it to an SDcard, using the instructions in [[creating an SDcard for FLEX]].
+
+
 
 == Generating binaries for the device drivers and loaders ==
 
@@ -90,21 +103,6 @@ Now you should be able to reboot the system (which will return you to FORTH) and
 FLEX
 }}}
 
-== Running on the emulator ==
-
-You can also run all of this (though with some rough edges) on my fork of the exec09 emulator. You will need:
-
-* A checkout of my branch of exec09 (which you also need to build from the source code)
-* the 6809M.HEX ROM image from the multcomp6809/multicomp/6809/ROMS directory
-* an SD card image build as described above and named (this is important) multicomp09_sd.img
-
-Put the .HEX and .img files in your working directory and invoke the emulator like this:
-
-{{{
-./m6809-run -s multicomp09 6809M.HEX -d
-}}}
-
-"-s multicomp09" selects the target, 6809M.HEX is the Camelforth image and -d starts up in the debugger. You may see some error messages but you should end up at the "(dbg)" prompt. Type c <return> and you should see Camelforth start up. Type FLEX <return> and you should see "FLEX........................" (one dot for each sector loaded). The I/O in the emulator is blocking, so you have to press <return> each time the application scans to look for a key-press (yes, it's on my list of things to fix..). Press <return> three times and you should get the FLEX 9.0 sign-on message and get prompted to enter the date. Enter the date, press <return> three more times and you should get to the FLEX prompt ("+++").
 
 If you have included Grant's BASIC ROM image in your SD card image you can start it up from Camelforth by typing BASIC.
 
