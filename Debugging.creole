@@ -32,6 +32,6 @@ Locate the .pin file (in your altara project's output_files/ directory) and chec
 
 If you are having trouble getting CUBIX or FLEX up and running there are some step-by-step debug tips at the end of these pages:
 
-* CUBIX
-* porting FLEX from first principles
-* booting a pre-built FLEX disk
+* [[CUBIX]]
+* [[porting FLEX from first principles]]
+* [[booting a pre-built FLEX disk]]
