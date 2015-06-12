@@ -93,7 +93,13 @@ When the QLOAD image is started it should load the binary image FLEX.COR from th
 C100 EXECUTE
 }}}
 
-Yuo should be greeted by the FLEX signon message and a request to set the date. Once you have done that, you should be at the FLEX prompt, "+++". From here, the remaining steps follow the instructions in the adaption guide. First, save the device drivers to memory. Second, append the drivers to FLEX.COR to create FLEX.SYS. Finally, patch the primary boot loader with the location on disk of FLEX.SYS. Here we go:
+Yuo should be greeted by the FLEX signon message and a request to set the date. Once you have done that, you should be at the FLEX prompt, "+++". From here, the remaining steps follow the instructions in the Adaption Guide:
+
+* Save the device drivers to memory.
+* Append the drivers to FLEX.COR to create FLEX.SYS
+* Patch the primary boot loader with the location on disk of FLEX.SYS
+
+Here we go:
 
 {{{
 +++ SAVE SD,DE00,DEF3
@@ -102,7 +108,7 @@ Yuo should be greeted by the FLEX signon message and a request to set the date. 
 +++ LINK FLEX.SYS
 }}}
 
-The third argument to each SAVE is the end address of the driver. You can find this by inspecting the listing files multicomp09_flex_sd.lst and multicomp09_io.lst respectively. The fourth argument to the second SAVE is the entry address for the final image file. Don't omit it!!
+The third argument to each SAVE command is the end address of the driver. You can find this by inspecting the listing files multicomp09_flex_sd.lst and multicomp09_io.lst respectively. The fourth argument to the second SAVE is the entry address for the final image file. This is always CD00 (the entry point for FLEX). Don't omit it!!
 
 Now you should be able to reboot the system (which will return you to FORTH) and start FLEX directly from FORTH:
 
@@ -111,6 +117,4 @@ FLEX
 }}}
 
 
-If you have included Grant's BASIC ROM image in your SD card image you can start it up from Camelforth by typing BASIC.
-
-
+If you have included Grant's BASIC ROM image in your SDcard image you can start it up from Camelforth by typing BASIC. Likewise, you can start [[CUBIX]] by typing CUBIX.
