@@ -2,7 +2,7 @@ You can run FLEX (though with some rough edges) on my fork of the exec09 emulato
 
 * A checkout of (my branch of) the exec09 github repository (which you also need to build from the source code)
 * the 6809M.HEX ROM image from the multicomp6809/multicomp/6809/ROMS directory
-* an SD card image built as described in [[building an SDcard for FLEX]] and named (this is important) multicomp09_sd.img -- you do //not// need to transfer the image to an actual SDcard. 
+* an SD card image built as described in [[creating an SDcard for FLEX]] and named (this is important) multicomp09_sd.img -- you do //not// need to transfer the image to an actual SDcard. 
 
 Put the .HEX and .img files in your working directory and invoke the emulator like this:
 
