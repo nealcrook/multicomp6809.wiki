@@ -12,6 +12,6 @@ Put the .HEX and .img files in your working directory and invoke the emulator li
 
 "-s multicomp09" selects the target, 6809M.HEX is the Camelforth image and -d starts up in the debugger. You may see some error messages but you should end up at the "(dbg)" prompt. Type c <return> and you should see Camelforth start up. Type FLEX <return> and you should see "FLEX........................" (one dot for each sector loaded). The I/O in the emulator is blocking, so you have to press <return> each time the application scans to look for a key-press (yes, it's on my list of things to fix..). Press <return> three times and you should get the FLEX 9.0 sign-on message and get prompted to enter the date. Enter the date, press <return> three more times and you should get to the FLEX prompt ("+++").
 
-You have effecively followed all the steps in [[booting a pre-built FLEX system disk]] and you can also (if you choose) follow all the debug steps in that section. You can also use the emulator to follow all of the steps in [[booting FLEX from first principles]].
+You have effecively followed all the steps in [[booting a pre-built FLEX system disk]] and you can also (if you choose) follow all the debug steps in that section. You can also use the emulator to follow all of the steps in [[porting FLEX from first principles]].
 
 TODO couple of gotcha's using the emulator (paging unit gets corrupted when you load the .HEX file, need to call SDINIT)
