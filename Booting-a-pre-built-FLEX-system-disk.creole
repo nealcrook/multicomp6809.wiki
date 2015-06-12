@@ -124,7 +124,7 @@ Observe:
 * The first 2 bytes are a BRA and the next 3 are the block address on the SDCARD where this disk image starts (which we already know was $02.2000) and the next 2 are the track/sector address where FLEX.SYS lives. The values shown, $27 $20 are 39 32 in decimal -- which matches the values we extracted earlier.
 * If you **don't** see data like this (for example, you don't see the letters F L E X) you have not transferred the multicomp09_flex.dsk file to the SDcard correctly.
 * If you see F L E X but **don't** see the data duplicated, you failed to run flex_disk_manip on the multicomp09_flex.dsk file before transferring it to the SDcard.
-* If the track, sector values match the values for FLEX.COR instead of FLEX.SYS, the LINK command has not been run on the disk image (in which case you will also have seen the wrong number of dots printed during boot). If this is the case, you need to  Go back to [[https://github.com/nealcrook/multicomp6809/wiki/porting-FLEX-from-first-principles]] and follow the section "The final steps"
+* If the track, sector values match the values for FLEX.COR instead of FLEX.SYS, the LINK command has not been run on the disk image (in which case you will also have seen the wrong number of dots printed during boot). If this is the case, you need to read [[https://github.com/nealcrook/multicomp6809/wiki/porting-FLEX-from-first-principles]] and follow the section "The final steps".
 
 Take a look a few blocks on, where the directory starts:
 
