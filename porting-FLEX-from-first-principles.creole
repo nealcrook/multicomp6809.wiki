@@ -54,61 +54,6 @@ $ dd if=multicomp09_flex_loader.bin of=multicomp09_flex.dsk conv=notrunc
 
 === Creating an SD card image ===
 
-I use a single SD card on which co-exist "ROM" BASIC, "CUBIX" and "FLEX" images. The key is to use a fixed offset for each image and to code the driver routines to calculate blocks relative to that offset. I did not write the CUBIX drivers so I have put its files at offset 0. I use a script to build an image file and then I copy the image to the SD card. The image file can also be used by the virtual SD interface of the emulator.
-
-The script to build the image file looks like this:
-
-{{{
-# Create image file for multicomp
-# SDcard is 2GByte so everything must fit within that footprint.
-#
-# the resultant image can be transferred to and SDcard using dd (Linux) or RAWWRITE (Windows).
-
-# CUBIX file system
-# ~35MByte, at offset 0.
-dd if=fpgacubix.img of=multicomp09_sd.img
-
-# CUBIX boot ROM
-# 2Kbytes at offset 64Mbyte
-# 64MByte is block offset 1048576 * 64/512 = 0x2.0000
-dd if=r09sase.bin of=multicomp09_sd.img obs=1M seek=64
-
-# Copy of CamelForth Chromium source (just to give some text to look at!)
-# 240Kbytes at offset 65MByte
-# 65MByte is block offset 1048576 * 65/512 = 0x2.0800
-dd if=chromium.scr of=multicomp09_sd.img obs=1M seek=65
-
-# BASIC ROM
-# 8KBytes at offset 66MByte
-# 66MByte is block offset 1048576 * 66/512 = 0x2.1000
-dd if=EXT_BASIC_NO_USING.bin of=multicomp09_sd.img obs=1M seek=66
-
-# Binaries for FLEX bootstrap
-# 3 blocks-worth at offset 67MByte
-# Block offset 256*1024 * 268/512 = 0x2.1800
-dd if=multicomp09_flex_qload.bin of=multicomp09_sd.img obs=256K seek=268
-# Block offset 256*1024 * 269/512 = 0x2.1a00
-dd if=multicomp09_flex_io.bin    of=multicomp09_sd.img obs=256K seek=269
-# Block offset 256*1024 * 270/512 = 0x2.1c00
-dd if=multicomp09_flex_sd.bin    of=multicomp09_sd.img obs=256K seek=270
-
-# FLEX system disk
-# 3MBytes at offset 68MByte
-# 66MByte is block offset 1048576 * 68/512 = 0x2.2000
-# The multicomp09_flex.dsk needs to be expanded to
-# 512byte sectors.
-./flex_disk_manip multicomp09_flex.dsk -outsd multicomp09_flex.img
-dd if=multicomp09_flex.img of=multicomp09_sd.img obs=1M seek=68
-}}}
-
-You can omit any of the non-FLEX images and everything will still work. If you only want to run the disk image that I already created you only need to include the multicomp09_flex.dsk image.
-
-The step involving "flex_disk_manip" is worth special mention. The SD card uses a block size of 512 bytes. FLEX uses a sector size of 256 bytes. It would be possible to pack 2 sectors per block but that requires additional complexity in the software. It's far simpler to just use the first 256 bytes of each block. With the arguments shown, flex_disk_manip reads in the .dsk file and duplicates each incomimg sector in the output file that it generates. It can also perform the reverse procedure (so if you extract a disk image from an SD card you can crush it back to .dsk format, halving its size in the process.
-
-=== Copying the SD card image onto an SD card ===
-
-You can't just mount the card and copy the .img file - that would subsume the .img file within the file system on the SD card. Instead, you need the SD card to hold a literal binary copy of the .img. The traditional way to do this in Linux is to use dd. On Windows, "RAWRITE32" is probably the thing to use. Remember that the multicomp SD controller only (currently) supports standard density cards, which means cards of 2GByte capacity or less. If you don't have one, and can't find one in an old phone or Nintendo, they are readily available on ebay.
-
 == The final steps ==
 
 With the sd card loaded up with the binaries of the drivers and of qload and an image of the system disk, the final sequence is straightforward. First, boot FORTH and load the device drivers and qload image in to memory. Each of them is less than one sector in size. Stuff in braces are comments and need not be typed: 
