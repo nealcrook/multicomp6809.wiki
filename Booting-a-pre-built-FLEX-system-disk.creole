@@ -7,18 +7,28 @@ This page describes how to get FLEX working on a 6809 multicomp design. It assum
 
 If any of these assumptions are false, you should follow [[porting FLEX from first principles]] instead. 
 
-== Cheating ==
+==== Creating an SD card image ====
+The system disk image multicomp09_flex.dsk in the repository should work with no modification. You need to create an SDcard image and transfer it to an SDcard, using the instructions in [[creating an SDcard for FLEX]].
 
-If your hardware matches mine you do not need to make any changes; the .dsk image will work fine exactly as-is. You can simply boot the system (which will take you to FORTH) and start FLEX directly from FORTH:
+==== Boot ====
+Slot the SDcard into your multicomp09 and power-up. You should get the Camelforth start-up banner. Type FLEX and press the return key. The screen should look like this:
 
 {{{
-FLEX
+6809 CamelForth v1.0  25 Apr 95
+FLEX FLEX......................
+
+FLEX 9.0
+
+DATE (MM,DD,YY)?
 }}}
 
+The **only** thing that you typed was the first "FLEX". Even though you pressed return, the computer did not echo it.
 
+You should be able to enter a date, press return and get to the FLEX prompt ("+++").
 
-This is a set of debug tips assuming that you have Camelforth up and running and that you are trying to get FLEX up and running
+=== It didn't boot ===
 
+If things didn't go so smoothly, here are some tips to inspect the system and fault-find the problem. Even if it did all work, you might want to read on just to learn about the FLEX boot process.
 
 ==== First inspect your system disk ====
 
@@ -42,7 +52,7 @@ Keep a note of those number as we will be checking them later.
 ==== Do it the easy way ====
 If your hardware matches mine (with the simple paging unit and ROM-disable) the .dsk image that is checked in should work without modification.
 
-From within Camelforth you should simply be able to issue the command FLEX (Camelforth is case-sensitive) and press return. The screen should look like this:
+From within Camelforth you should simply be able to issue the command FLEX (Camelforth is case-sensitive) and press the return key. The screen should look like this:
 
 {{{
 6809 CamelForth v1.0  25 Apr 95
