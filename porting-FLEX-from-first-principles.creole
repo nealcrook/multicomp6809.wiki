@@ -16,12 +16,6 @@ If you want to play along but without hardware you can [[run FLEX on exec09]]
 * f9dasm disassembler. Get it from http://www.hermannseib.com/english/opensource.htm or get an enhanced version from https://github.com/gordonjcp/f9dasm
 * a checkout of this github repository
 
-
-==== Creating an SD card image ====
-We will pretend that the system disk image multicomp09_flex.dsk in the repository is not should work with no modification. You need to create an SDcard image and transfer it to an SDcard, using the instructions in [[creating an SDcard for FLEX]].
-
-
-
 == Generating binaries for the device drivers and loaders ==
 
 To perform the port there are 4 distinct chunks of code that need to be written. The versions here can be used exactly as-is or modified to suit your requirements.
@@ -32,7 +26,7 @@ Review the I/O and SD-card device drivers in the files multicomp09_flex_io.asm a
 
 === QLOAD bootstrap tool ===
 
-The Adaption Guide has sample code for a bootstrap tool named QLOAD. The source code of the multicomp port is in multicomp09_flex_io.asm. Review it and make any changes, then assemble it and generate a binary.
+The Adaption Guide has sample code for a bootstrap tool named QLOAD. The source code of the multicomp port is in multicomp09_flex_qload.asm. Review it and make any changes, then assemble it and generate a binary.
 
 === Bootstrap loader ===
 
@@ -66,11 +60,11 @@ $ dd if=multicomp09_flex_loader.bin of=multicomp09_flex.dsk conv=notrunc
 }}}
 
 === Creating an SD card image ===
-Follow the instructions for [[creating an SDcard for FLEX]]
+Follow the instructions for [[creating an SDcard for FLEX]], using the modified multicomp09_flex.dsk image and the binaries for the drivers and for qload.
 
 == The final steps ==
 
-With the sd card loaded up with the binaries of the drivers and of qload and an image of the system disk, the final sequence is straightforward. First, boot FORTH and load the device drivers and qload image in to memory. Each of them is less than one sector in size. Stuff in braces are comments and need not be typed: 
+With the SDcard loaded up with the binaries of the drivers and of qload and an image of the system disk, the final sequence is straightforward. First, boot FORTH and load the device drivers and qload image in to memory. Each of them is less than one sector in size. The text in braces is comments and need not be typed: 
 
 {{{
 HEX SDINIT     ( HEX NUMBERS. INITIALISE SD CONTROLLER)
