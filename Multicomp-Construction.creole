@@ -1,5 +1,5 @@
 Obviously there are lots of ways of constructing this design.. upto and including designing a PCB
 
-Or, you could buy a PCB for $16: http://www.smarthome.jigsy.com/fpga
+Or, you could buy a PCB for $16: http://www.smarthome.jigsy.com/fpga -- I already have a 6809 build for this design; contact me for details.
 
 TODO more, photos.
