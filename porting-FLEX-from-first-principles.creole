@@ -59,6 +59,19 @@ The bootstrap loader binary is exactly 256 bytes (I padded it with 00 bytes to k
 $ dd if=multicomp09_flex_loader.bin of=multicomp09_flex.dsk conv=notrunc
 }}}
 
+=== Check that FLEX.COR is where you expect ===
+
+Use the PERL script flex_disk_manip to identify the location of FLEX.COR on the system disk image:
+
+{{{
+flex_disk_manip multicomp09_flex.dsk -info -dir
+}}}
+Locate the line that describes FLEX.COR:
+{{{
+   FLEX.COR      t37,s65 - t38,s14 (  22 sectors) 06-27-97
+}}}
+This tells us that FLEX.COR starts at track 37, sector 65. Check the multicomp09_qload.asm to ensure that the start track/sector values there match the location of FLEX.COR.
+
 === Creating an SD card image ===
 Follow the instructions for [[creating an SDcard for FLEX]], using the modified multicomp09_flex.dsk image and the binaries for the drivers and for qload.
 
