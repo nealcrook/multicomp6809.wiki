@@ -15,4 +15,4 @@ I have made a number of hardware and software modifications to a 6809 version of
 * [[camelforth]]
 * [[emulation]]
 * [[CUBIX]]
-* FLEX including [[Booting a pre-build FLEX system disk]] [[porting FLEX from first principles]] [[creating an SDcard for FLEX]] and [[manipulating FLEX .dsk files]]
+* FLEX including [[Booting a pre-built FLEX system disk]] [[porting FLEX from first principles]] [[creating an SDcard for FLEX]] and [[manipulating FLEX .dsk files]]
