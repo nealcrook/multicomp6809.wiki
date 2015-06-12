@@ -24,7 +24,7 @@ DATE (MM,DD,YY)?
 
 The **only** thing that you typed was the first "FLEX". Even though you pressed return, the computer did not echo it.
 
-You should be able to enter a date, press return and get to the FLEX prompt ("+++").
+You should be able to enter a date, press return and get to the FLEX prompt ("+++"). Now read [[FLEX hints and kinks]] to get the terminal settings correct for the VDU.
 
 === It didn't boot ===
 
@@ -54,16 +54,16 @@ The first thing that the boot sector code does is to print the word FLEX. Theref
 
 Encoded into a data area in the boot sector code is a link: a track/sector value identifying the start sector for the file FLEX.SYS, which contains the whole OS. This is a clever shortcut that saves the boot sector code from having to deal with the complexity of reading the directory on the disk. In every 256-byte sector, the first two bytes hold a link (track/sector value) for the next sector. Both bytes are 0 for the last sector.
 
-That link (2 bytes in the boot sector) was initialised from within FLEX by issuing the LINK command. What the LINK command does is to look up (in the disk directory) the start *****
+That link (2 bytes in the boot sector) was initialised from within FLEX by issuing the LINK command. The LINK command looks up (in the disk's directory) the file FLEX.SYS and find it's start track/sector, and then patches those values into the boot sector. This is a one-time operation that you need to perform each time you create a new system disk. Also, if you re-generate your FLEX.SYS you must run LINK again otherwise the next time you boot the disk it will attempt to load from the first sector of the **old*** FLEX.SYS (which will probably be part of the list of deleted sectors!).
 
-The boot sector code reads sectors in turn, following the links in turn until it reaches the end (0,0). First, a sector is read into a 256-byte buffer starting at address $C300. Then a dot (.) is printed to show progress, then the buffer is parsed (binary files are made up of multiple records that can contain address, data and execution information) and data is copied from the buffer into memory.
+When the code in the boot sector executes, it reads sectors in turn, following the links in turn until it reaches the end (0,0). First, a sector is read into a 256-byte buffer starting at address $C300. Then a dot (.) is printed to show progress, then the buffer is parsed (binary files are made up of multiple records that can contain address, data and execution information) and data is copied from the buffer into memory.
 
-The FLEX.SYS image is 22 sectors long (currently) and so you should see 22 dots printed. If you see the wrong number that suggests the load process has gone wrong. Perhaps your disk image is corrupt or has not been prepared correctly.
+Ealier, we inspected FLEX.SYS and saw how many sectors it occupied. When it is loaded, you should see one dot printed for each sector of the image -- 24 for the example shown above. If you see the wrong number that suggests the load process has gone wrong. Perhaps your disk image is corrupt or has not been prepared correctly.
 
 If you get the correct number but FLEX does not start, that could also be caused by image corruption.
 
 ==== The command FLEX, step by step ====
-If you think this should work but it does not, you can follow it through step by step. Here is the FORTH definition of FLEX:
+Now we will follow the boot process in detail. Here is the FORTH definition of FLEX:
 
 {{{
 : FLEX
@@ -80,7 +80,7 @@ We can execute it step by step from within Camelforth. Remember, this FORTH is c
 \\**2 SDLBA2 ** \ high byte of the SDcard block address
 \\**2000 C100 1 SDRDn ** \ load 1 block from sdcard at block 02.2000 to memory at C100
 
-That pulled the boot sector off the disk image. Let's take a look:
+That read the boot sector off the disk image and into memory. Let's take a look:
 
 \\**C100 200 DUMP **\ dump 512 ($200) bytes starting at address $c100
 {{{
@@ -119,12 +119,12 @@ C2F0  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................
 }}}
 
 Observe:
-* The data is 256 bytes repeated (data at $C200 is a repeat of data at $C100). The reason for this is that FLEX sectors are 256 bytes but SDcard blocks are 512 bytes. The easiest thing to do was to waste half of each block. In fact, my PERL script, and the FLEX device driver, saves the same data twice on a write, and reads the first copy on a read (I had some vague idea I could use this later for a data integrity check or error recovery or something).
-* This is 6809 executable code and that you can see where the letters F L E X are coded (this code was generated from multicomp09_flex_loader.asm).
+* The 256 bytes of data at $C200 is a repeat of the 256 bytes of data at $C100). The reason for this is that FLEX sectors are 256 bytes but SDcard blocks are 512 bytes. The easiest thing to do was to waste half of each block. In fact, the flex_disk_manip program, and the FLEX device driver, saves the same data twice on a write, and reads the first copy on a read (I had some vague idea I could use this later for a data integrity check or error recovery or something).
+* This is 6809 executable code. You can see where the letters F L E X are coded (this code was generated from multicomp09_flex_loader.asm).
 * The first 2 bytes are a BRA and the next 3 are the block address on the SDCARD where this disk image starts (which we already know was $02.2000) and the next 2 are the track/sector address where FLEX.SYS lives. The values shown, $27 $20 are 39 32 in decimal -- which matches the values we extracted earlier.
 * If you **don't** see data like this (for example, you don't see the letters F L E X) you have not transferred the multicomp09_flex.dsk file to the SDcard correctly.
 * If you see F L E X but **don't** see the data duplicated, you failed to run flex_disk_manip on the multicomp09_flex.dsk file before transferring it to the SDcard.
-* If the track, sector values match the values for FLEX.COR instead of FLEX.SYS, you have not run LINK on your image. Go back to [[https://github.com/nealcrook/multicomp6809/wiki/porting-FLEX-from-first-principles]] and follow the section "The final steps"
+* If the track, sector values match the values for FLEX.COR instead of FLEX.SYS, the LINK command has not been run on the disk image (in which case you will also have seen the wrong number of dots printed during boot). If this is the case, you need to  Go back to [[https://github.com/nealcrook/multicomp6809/wiki/porting-FLEX-from-first-principles]] and follow the section "The final steps"
 
 Take a look a few blocks on, where the directory starts:
 
