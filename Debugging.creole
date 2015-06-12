@@ -34,4 +34,4 @@ If you are having trouble getting CUBIX or FLEX up and running there are some st
 
 * [[CUBIX]]
 * [[porting FLEX from first principles]]
-* [[booting a pre-built FLEX disk]]
+* [[booting a pre-built FLEX system disk]]
