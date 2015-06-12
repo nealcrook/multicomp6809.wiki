@@ -1,0 +1,16 @@
+This page describes how to get FLEX working on a 6809 multicomp design. It assumes that:
+
+* You are using Camelforth as your boot ROM
+* You have at least 64Kbytes of RAM (ie, external RAM)
+* You have a VGA VDU, PS/2 keyboard and SDcard
+* You have my [[simple memory mapper]] - needed so that the boot ROM can be disabled, exposing RAM
+
+If your design is different from mine, you should follow [[porting FLEX from first principles]] instead. 
+
+== Cheating ==
+
+If your hardware matches mine you do not need to make any changes; the .dsk image will work fine exactly as-is. You can simply boot the system (which will take you to FORTH) and start FLEX directly from FORTH:
+
+{{{
+FLEX
+}}}
