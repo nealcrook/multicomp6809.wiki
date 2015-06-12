@@ -45,34 +45,16 @@ Locate these two lines:
    FLEX.SYS      t39,s32 - t39,s55 (  24 sectors) 05-31-79
 }}}
 
-This tells us that FLEX.COR starts at track 37, sector 65 and that FLEX.SYS starts at track 39, sector 55.
-Keep a note of those number as we will be checking them later.
+This tells us that FLEX.COR is 22 sectors in size and starts at track 37, sector 65 and that FLEX.SYS is 24 sectors in size and starts at track 39, sector 55. Keep a note of those numbers as we will be checking them later.
 
-
-==== Do it the easy way ====
-If your hardware matches mine (with the simple paging unit and ROM-disable) the .dsk image that is checked in should work without modification.
-
-From within Camelforth you should simply be able to issue the command FLEX (Camelforth is case-sensitive) and press the return key. The screen should look like this:
-
-{{{
-6809 CamelForth v1.0  25 Apr 95
-FLEX FLEX......................
-
-FLEX 9.0
-
-DATE (MM,DD,YY)?
-}}}
-
-The **only** thing that you typed was the first "FLEX". Even though you pressed return, the computer did not echo it.
-
-==== What the command FLEX does ====
-If this command doesn't work as expected, you need to understand what it does in order to guess where the problem might be.
-
+==== How the boot process works ====
 When you issue the command FLEX from Camelforth, it loads the boot sector from the FLEX system disk (which is part of your SDcard image) into memory, and jumps to it. The boot sector is the first 256 bytes of the first block of the system disk image. It is loaded to memory at address $C800 and then FORTH branches to $C800 and never comes back. The source code for this is in multicomp09_flex_loader.asm.
 
 The first thing that the boot sector code does is to print the word FLEX. Therefore, if you see this output, you can be certain that the FLEX system disk image at least //starts// at the right place on the SDcard and that the SDcard interface is working well enough to allow a read.
 
 Encoded into a data area in the boot sector code is a link: a track/sector value identifying the start sector for the file FLEX.SYS, which contains the whole OS. This is a clever shortcut that saves the boot sector code from having to deal with the complexity of reading the directory on the disk. In every 256-byte sector, the first two bytes hold a link (track/sector value) for the next sector. Both bytes are 0 for the last sector.
+
+That link (2 bytes in the boot sector) was initialised from within FLEX by issuing the LINK command. What the LINK command does is to look up (in the disk directory) the start *****
 
 The boot sector code reads sectors in turn, following the links in turn until it reaches the end (0,0). First, a sector is read into a 256-byte buffer starting at address $C300. Then a dot (.) is printed to show progress, then the buffer is parsed (binary files are made up of multiple records that can contain address, data and execution information) and data is copied from the buffer into memory.
 
