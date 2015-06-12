@@ -90,14 +90,6 @@ Now you should be able to reboot the system (which will return you to FORTH) and
 FLEX
 }}}
 
-== Cheating ==
-
-If your hardware matches mine you do not need to make any changes; the .dsk image will work fine exactly as-is. You can simply boot the system (which will take you to FORTH) and start FLEX directly from FORTH:
-
-{{{
-FLEX
-}}}
-
 == Running on the emulator ==
 
 You can also run all of this (though with some rough edges) on my fork of the exec09 emulator. You will need:
