@@ -1,4 +1,4 @@
-I decided to port FLEX using the original porting guide provided by the manufacturer. To follow along you will require a 6809 multicomp with external memory, an SD card and the [[New I/O device: simple memory mapping unit]]. The ROM should be programmed with the Camelforth image.
+I decided to port FLEX using the original porting guide provided by the manufacturer. To follow along you will require a 6809 multicomp with external memory, an SD card and the [[simple memory mapping unit]]. The ROM should be programmed with the Camelforth image.
 
 == Resources ==
 
