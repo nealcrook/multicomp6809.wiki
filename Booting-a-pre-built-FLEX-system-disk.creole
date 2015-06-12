@@ -7,6 +7,8 @@ This page describes how to get FLEX working on a 6809 multicomp design. It assum
 
 If any of these assumptions are false, you should follow [[porting FLEX from first principles]] instead. 
 
+If you want to play along but without hardware you can [[run FLEX on exec09]]
+
 ==== Creating an SD card image ====
 The system disk image multicomp09_flex.dsk in the repository should work with no modification. You need to create an SDcard image and transfer it to an SDcard, using the instructions in [[creating an SDcard for FLEX]].
 
