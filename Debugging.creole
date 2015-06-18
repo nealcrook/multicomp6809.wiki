@@ -25,6 +25,42 @@ When I built my system it worked fine with internal memory, and seemed to work f
 
 If you build the system using the Camelforth ROM, getting to the sign-on message indicates that you are already running the inner loop of the FORTH interpreter successfully. In the emulator I see 1007 instructions executed to get you to that point, including at least 100 stack (memory) reads and writes. There are also 181 JMP [,Y++] -- change of program flow, based on value read from RAM. All this adds up to suggest that the memory is working fine - and that the processor is working fine.
 
+There is a simple ascending/descending memory test in Camelforth. Invoke it like this:
+
+{{{
+HEX
+800 E000 100 PASSES
+}}}
+
+800 is the start address, E000 is end address, 100 (256 decimal) is the number of passes. It prints "." after each pass. Don't test below 800 because the FORTH stack etc. live there. The ROM starts at E000 (if you did 800 E001 2 PASSES you will see errors from attempts to access E001). It should take about 2s per pass.
+
+==== SDcard ====
+
+It seems that not every SDcard works correctly with the multicomp SDcard controller (even if the card seems to work perfectly on your PC). First, remember that the multicomp does not support SDHC cards, just the older style - if it's bigger than 2GBytes, it won't work. Here is a simple test from Camelforth. It will overwrite data on the card so //don't do it on a card that contains data you want to keep.//
+
+Power-cycle so you get the Camelforth start-up banner. The SDcard needs to be inserted //before// you power-up (there is no hot-swap). There is no need to type the comments -- which start "\".
+
+{{{
+HEX SDINIT
+2 SDLBA2
+1900 E000 SDWR \ FIRST WRITE TO BLOCK FROM ROM AT E000
+1900 3000 SDRD \ READ BACK THE DATA WE WROTE, TO 3000
+1900 E000 SDWR \ SECOND WRITE TO BLOCK FROM ROM AT E000
+1900 3000 SDRD \ READ BACK THE DATA WE WROTE, TO 4000
+
+E000 3000 100 S= .  \ COMPARE 100 BYTES. "." PRINTS THE RESULT: 0 MEANS MATCH
+E000 4000 100 S= .
+3000 4000 100 S= .
+}}
+
+The last three lines do comparisons between memory regions.
+
+First one is 0 if the first write read back the same data as was written
+Second one is 0 if the second write read back the same data as was written
+Third one is 0 if the first write read back the same data as the second write
+
+What you should see is three "0". 
+
 ==== Other things to check ====
 Locate the .pin file (in your altara project's output_files/ directory) and check that all the pin assignments of the FPGA match up with your external connections.
 
