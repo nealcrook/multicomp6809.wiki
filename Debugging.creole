@@ -51,7 +51,7 @@ HEX SDINIT
 E000 3000 100 S= .  \ COMPARE 100 BYTES. "." PRINTS THE RESULT: 0 MEANS MATCH
 E000 4000 100 S= .
 3000 4000 100 S= .
-}}
+}}}
 
 The last three lines do comparisons between memory regions.
 
@@ -59,7 +59,7 @@ First one is 0 if the first write read back the same data as was written
 Second one is 0 if the second write read back the same data as was written
 Third one is 0 if the first write read back the same data as the second write
 
-What you should see is three "0". 
+You should see three "0". 
 
 ==== Other things to check ====
 Locate the .pin file (in your altara project's output_files/ directory) and check that all the pin assignments of the FPGA match up with your external connections.
