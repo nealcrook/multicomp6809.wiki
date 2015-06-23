@@ -105,7 +105,7 @@ Here are the words for SDCARD access and for booting the different images from S
 }}}
 
 == Interfacting to code and interrupts from camelforth ==
-camelforth implementes a forth on a virtual machine (VM). You can interface between the VM and raw machine code and you can run interrupt service routines (written in machine code) without interfering with the VM. A simple example is shown in [[camelforth interrupts]]
+camelforth implementes a forth on a virtual machine (VM). You can interface between the VM and raw machine code and you can run interrupt service routines (written in machine code) without interfering with the VM. A simple example is shown here: [[camelforth interrupts in camelforth]].
 
 == More on camelforth ==
 
