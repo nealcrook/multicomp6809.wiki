@@ -149,7 +149,9 @@ In an ISR the timer can be serviced by performing an INC on its address. The pos
 }}}
 
 TODO: write of $80 should always result in read-back of 0. If the interrupt asserts on the same edge as a write of $80 is detected, the clear-down effect of b7 should override so that the interrupt never asserts. Test in simulation?
+
 TODO: is this timer interface efficient for sw dealing with xple interrupts?
+
 TODO: MMUEN shaves ~1MHz off fmax. Consider removing it!
 
 
