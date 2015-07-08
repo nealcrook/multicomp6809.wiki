@@ -21,87 +21,130 @@ In order to build camelforth for the original target, follow the code from scree
 Here are the words for SDCARD access and for booting the different images from SDcard:
 
 {{{
-        +----------------------------------------------------------------+
-051:00  |\ Multicomp extras: SDCARD access                     29apr15nac|
-051:01  |HEX                                                             |
-051:02  |: SDLBA2  ( n -- ) FFDC C! ;                                    |
-051:03  |: SDLBA10 ( n -- ) DUP FF AND FFDA C! 8 RSHIFT FFDB C! ;        |
-051:04  |                                                                |
-051:05  |: SDINIT 0 SDLBA2 FFD9 BEGIN DUP C@ 80 = UNTIL DROP ;           |
-051:06  |                                                                |
-051:07  |: SDRD ( block c-addr-dest -- )                                 |
-051:08  |  SWAP SDLBA10 0 FFD9 C! ( read)  DUP 200 + SWAP DO ( 512 bytes)|
-051:09  |    FFD9 BEGIN DUP C@ E0 = UNTIL DROP ( byte available)         |
-051:10  |    FFD8 C@ I C! LOOP ;                                         |
-051:11  |                                                                |
-051:12  |: SDWR ( block c-addr-src -- )                                  |
-051:13  |  SWAP SDLBA10 1 FFD9 C! ( write) DUP 200 + SWAP DO ( 512 bytes)|
-051:14  |    FFD9 BEGIN DUP C@ A0 = UNTIL DROP ( space available)        |
-051:15  |    I C@ FFD8 C! LOOP ;                                         |
-        +----------------------------------------------------------------+
+          +----------------------------------------------------------------+
+  051:00  |\ Multicomp extras: SDCARD access                     29apr15nac|
+  051:01  |HEX                                                             |
+  051:02  |: SDLBA2  ( n -- ) FFDC C! ;                                    |
+  051:03  |: SDLBA10 ( n -- ) DUP FF AND FFDA C! 8 RSHIFT FFDB C! ;        |
+  051:04  |                                                                |
+  051:05  |: SDINIT 0 SDLBA2 FFD9 BEGIN DUP C@ 80 = UNTIL DROP ;           |
+  051:06  |                                                                |
+  051:07  |: SDRD ( block c-addr-dest -- )                                 |
+  051:08  |  SWAP SDLBA10 0 FFD9 C! ( read)  DUP 200 + SWAP DO ( 512 bytes)|
+  051:09  |    FFD9 BEGIN DUP C@ E0 = UNTIL DROP ( byte available)         |
+  051:10  |    FFD8 C@ I C! LOOP ;                                         |
+  051:11  |                                                                |
+  051:12  |: SDWR ( block c-addr-src -- )                                  |
+  051:13  |  SWAP SDLBA10 1 FFD9 C! ( write) DUP 200 + SWAP DO ( 512 bytes)|
+  051:14  |    FFD9 BEGIN DUP C@ A0 = UNTIL DROP ( space available)        |
+  051:15  |    I C@ FFD8 C! LOOP ;                                         |
+          +----------------------------------------------------------------+
 }}}
 
 {{{
-        +----------------------------------------------------------------+
-052:00  |\ Multicomp extras: helpers for bootloader            04may15nac|
-052:01  |: SDRDn ( block c-addr-dest #blocks --)                         |
-052:02  |  0 DO 2DUP SDRD 200 + SWAP 1+ SWAP                             |
-052:03  |    LOOP 2DROP ;                                                |
-052:04  |                                                                |
-052:05  |: PIVOT ( addr --) \ copy to RAM, init DP, disable ROM, jmp     |
-052:06  |  4F   1000 C!                     ( CLRA)                      |
-052:07  |  1F8B 1001 !                      ( TFR A,DP)                  |
-052:08  |  8601 1003 !                      ( LDA #1)                    |
-052:09  |  B7   1005 C! FFDE 1006 !         ( STA FFDE ; page ROM out)   |
-052:10  |  7E   1008 C!      1009 !         ( JMP addr ; go there)       |
-052:11  |  1000 EXECUTE                                                  |
-052:12  |;                                                               |
-052:13  |                                                                |
-052:14  |                                                                |
-052:15  |                                                                |
-        +----------------------------------------------------------------+
+          +----------------------------------------------------------------+
+  052:00  |\ Multicomp extras: helpers for bootloaders           22jun15nac|
+  052:01  |: SDRDn ( block c-addr-dest #blocks --)                         |
+  052:02  |  0 DO 2DUP SDRD 200 + SWAP 1+ SWAP                             |
+  052:03  |    LOOP 2DROP ;                                                |
+  052:04  |                                                                |
+  052:05  |: SDRD256 ( block c-addr-dest -- ) \ first 256bytes of block    |
+  052:06  |  SWAP SDLBA10 0 FFD9 C! ( read)  DUP 100 + SWAP DO ( 256 bytes)|
+  052:07  |    FFD9 BEGIN DUP C@ E0 = UNTIL DROP ( byte available)         |
+  052:08  |    FFD8 C@ I C! LOOP                                           |
+  052:09  |  100 0 DO ( 256 bytes)                                         |
+  052:10  |    FFD9 BEGIN DUP C@ E0 = UNTIL DROP ( byte available)         |
+  052:11  |    FFD8 C@ DROP LOOP ;                                         |
+  052:12  |                                                                |
+  052:13  |: SDRD256n ( block c-addr-dest #blocks --)                      |
+  052:14  |  0 DO 2DUP SDRD256 100 + SWAP 1+ SWAP                          |
+  052:15  |    LOOP 2DROP ;                                                |
+          +----------------------------------------------------------------+
 }}}
 
 {{{
-        +----------------------------------------------------------------+
-053:00  |\ Multicomp extras: start CUBIX or BASIC              01may15nac|
-053:01  |: CUBIX \ 4KB from SD at 0x2.0000                               |
-053:02  |  77 FFDF C! ( remap) 2 SDLBA2    0 FFDD C!                     |
-053:03  |  0 D800 4 SDRDn      0 SDLBA2 ( load bootloader to F800)       |
-053:04  |  76 FFDF C!                   ( alias)                         |
-053:05  |  F800 PIVOT ;                                                  |
-053:06  |                                                                |
-053:07  |                                                                |
-053:08  |: BASIC \ 8KB from SD at 0x2.1000                               |
-053:09  |  77 FFDF C! ( remap) 2 SDLBA2    0 FFDD C!                     |
-053:10  |  1000 C000 10 SDRDn  0 SDLBA2 ( load basic ROM to E000)        |
-053:11  |  76 FFDF C! 80 FFDD C!        ( alias and protect)             |
-053:12  |  E046 PIVOT ;                 ( entry point, by inspection)    |
-053:13  |                                                                |
-053:14  |                                                                |
-053:15  |                                                                |
-        +----------------------------------------------------------------+
+          +----------------------------------------------------------------+
+  053:00  |\ Multicomp extras: helpers for bootloaders           22jun15nac|
+  053:01  |: piv ( --) \ helper for PIVOT, PIVOTRST                        |
+  053:02  |  4F   1000 C!                     ( CLRA)                      |
+  053:03  |  1F8B 1001 !                      ( TFR A,DP)                  |
+  053:04  |  86A0 1003 !                      ( LDA #A0)                   |
+  053:05  |  B7   1005 C! FFDE 1006 !         ( STA FFDE ; page ROM out)   |
+  053:06  |  1000 EXECUTE                                                  |
+  053:07  |;                                                               |
+  053:08  |                                                                |
+  053:09  |: PIVOT ( addr --) \ copy to RAM, init DP, disable ROM, jump    |
+  053:10  |  7E   1008 C!      1009 !         ( JMP addr ; go there)       |
+  053:11  |  piv ;                                                         |
+  053:12  |                                                                |
+  053:13  |: PIVOTRST ( - ) \ copy to RAM, init DP, disable ROM, jump rst  |
+  053:14  |  6E9F 1008  ! FFFE 100A !         ( JMP [FFFE] ; go there)     |
+  053:15  |  piv ;                                                         |
+          +----------------------------------------------------------------+
 }}}
 
 {{{
-        +----------------------------------------------------------------+
-054:00  |\ Multicomp extras: start FLEX                        23may15nac|
-054:01  |: FLEX \ 512 bytes (256 used) from SD at 0x2.2000               |
-054:02  |  76 FFDF C! 0 FFDD C! 2 SDLBA2 ( no remapping, no protection)  |
-054:03  |  2000 C100 1 SDRDn    0 SDLBA2                                 |
-054:04  |  C100 PIVOT ;                  ( entry point of loader)        |
-054:05  |                                                                |
-054:06  |                                                                |
-054:07  |                                                                |
-054:08  |                                                                |
-054:09  |                                                                |
-054:10  |                                                                |
-054:11  |                                                                |
-054:12  |                                                                |
-054:13  |                                                                |
-054:14  |                                                                |
-054:15  |                                                                |
-        +----------------------------------------------------------------+
+          +----------------------------------------------------------------+
+  054:00  |\ Multicomp extras: MMU control                       22jun15nac|
+  054:01  |: MMUMAP \ enable MMU with 1-1 mapping                          |
+  054:02  |  10 0 DO I DUP 8 LSHIFT OR FFDE ! LOOP 20 FFDE C! ;            |
+  054:03  |                                                                |
+  054:04  |: EFTOCD ( --) \ map top 8K to C000-DFFF so it can be loaded    |
+  054:05  |  2607 FFDE ! ;                                                 |
+  054:06  |                                                                |
+  054:07  |: CDTOCD ( --) \ restore 1-1 map                                |
+  054:08  |  2606 FFDE ! ;                                                 |
+  054:09  |                                                                |
+  054:10  |                                                                |
+  054:11  |                                                                |
+  054:12  |                                                                |
+  054:13  |                                                                |
+  054:14  |                                                                |
+  054:15  |                                                                |
+          +----------------------------------------------------------------+
+}}}
+
+{{{
+          +----------------------------------------------------------------+
+  055:00  |\ Multicomp extras: start CUBIX or BASIC              21jun15nac|
+  055:01  |: CUBIX \ 4KB from SD at 0x2.0000                               |
+  055:02  |  MMUMAP EFTOCD                                                 |
+  055:03  |  2 SDLBA2 0 D800 4 SDRDn 0 SDLBA2 ( load bootloader to F800)   |
+  055:04  |  CDTOCD PIVOTRST ;                ( restore map, go thru RST)  |
+  055:05  |                                                                |
+  055:06  |: BASIC \ 8KB from SD at 0x2.1000                               |
+  055:07  |  MMUMAP EFTOCD                                                 |
+  055:08  |  2 SDLBA2 1000 C000 10 SDRDn 0 SDLBA2 ( load basic ROM to E000)|
+  055:09  |  CDTOCD 2787 FFDE !           ( restore map, protect E000)     |
+  055:10  |  PIVOTRST ;                   ( go thru RST vector)            |
+  055:11  |                                                                |
+  055:12  |                                                                |
+  055:13  |                                                                |
+  055:14  |                                                                |
+  055:15  |                                                                |
+          +----------------------------------------------------------------+
+}}}
+
+
+{{{
+          +----------------------------------------------------------------+
+  056:00  |\ Multicomp extras: start FLEX or NITROS9             21jun15nac|
+  056:01  |: FLEX \ 512 bytes (256 used) from SD at 0x2.2000               |
+  056:02  |  MMUMAP                                                        |
+  056:03  |  2 SDLBA2 2000 C100 1 SDRDn 0 SDLBA2                           |
+  056:04  |  C100 PIVOT ;                  ( entry point of loader)        |
+  056:05  |                                                                |
+  056:06  |: NITROS9 \ load track34 and start it                           |
+  056:07  |  \ disk is on SD at 0x2.8000 so track34 is at 0x2.84C8         |
+  056:08  |  \ load 18 (hex 12) 256-byte sectors to 2600, go at 2602       |
+  056:09  |  2 SDLBA2 84C8 2600 12 SDRD256n 0 SDLBA2                       |
+  056:10  |  2602 PIVOT ;                                                  |
+  056:11  |                                                                |
+  056:12  |                                                                |
+  056:13  |                                                                |
+  056:14  |                                                                |
+  056:15  |                                                                |
+          +----------------------------------------------------------------+
 }}}
 
 == Interfacing to code and interrupts from camelforth ==
