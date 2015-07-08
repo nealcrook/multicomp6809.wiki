@@ -9,3 +9,13 @@ Both of these can be fixed by changing the FLEX terminal setup, like so:
 }}}
 
 You can put this in a startup file so that it is performed automatically at boot.
+
+Better, Ian May suggested that you can edit FLEX.SYS to change the defaults. The NL count is at $CC05, the BE code is at $CC07. Use FIX to edit FLEX.SYS and then LINK the revised version:
+{{{
++++FIX FLEX.SYS
+M: CC05 00
+M: CC06 08
+E
++++LINK FLEX.SYS
+}}}
+If you omit the LINK step, you will end up booting your system from the deleted sectors of the old FLEX.SYS - in case it's not obvious, that would be _bad_ (and I mean bad in a _bad_ way!)
