@@ -3,7 +3,7 @@ I decided to port FLEX using the original porting guide provided by the manufact
 * You are using Camelforth as your boot ROM
 * You have at least 64Kbytes of RAM (ie, external RAM)
 * You have a VGA VDU, PS/2 keyboard and SDcard
-* You have my [[simple memory mapping unit]] - needed so that the boot ROM can be disabled, exposing RAM
+* You have my [[mk2 memory mapping unit]] - though strictly speaking, none of its capabilities are needed
 
 If your system **does** match mine, you might want to try [[booting a pre-built FLEX system disk]] before trying the steps here.
 
