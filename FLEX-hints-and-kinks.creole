@@ -18,4 +18,4 @@ M: CC06 08
 E
 +++LINK FLEX.SYS
 }}}
-If you omit the LINK step, you will end up booting your system from the deleted sectors of the old FLEX.SYS - in case it's not obvious, that would be _bad_ (and I mean bad in a _bad_ way!)
+If you omit the LINK step, you will end up booting your system from the deleted sectors of the old FLEX.SYS - in case it's not obvious, that would be //bad// (and I mean bad in a //bad// way!)
