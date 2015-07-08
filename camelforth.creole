@@ -20,7 +20,8 @@ In order to build camelforth for the original target, follow the code from scree
 
 Here are the words for SDCARD access and for booting the different images from SDcard:
 
-{{{          +----------------------------------------------------------------+
+{{{
+          +----------------------------------------------------------------+
   051:00  |\ Multicomp extras: SDCARD access                     29apr15nac|
   051:01  |HEX                                                             |
   051:02  |: SDLBA2  ( n -- ) FFDC C! ;                                    |
@@ -147,7 +148,7 @@ Here are the words for SDCARD access and for booting the different images from S
 }}}
 
 == Interfacing to code and interrupts from camelforth ==
-camelforth implementes a forth on a virtual machine (VM). You can interface between the VM and raw machine code and you can run interrupt service routines (written in machine code) without interfering with the VM. A simple example is shown here: [[interrupts in camelforth]].
+camelforth implements forth on a virtual machine (VM). You can interface between the VM and raw machine code and you can run interrupt service routines (written in machine code) without interfering with the VM. A simple example is shown here: [[interrupts in camelforth]].
 
 == More on camelforth ==
 
