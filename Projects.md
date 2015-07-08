@@ -17,3 +17,6 @@ This is really a to-do list of little hardware and software projects
 * Write PERL code for binary file random read/write so that it can present a .dsk file as a virtual filesystem with delete/create/edit/check capability, and a "repack" command
 * Try FLEX 9.1
 * Carve unused sectors off existing FLEX.COR and get it to the "correct" place on the disk as though it was a proper distribution disk
+* Fix maths error in camelforth documented by Brad
+* Instructions for FIXing FLEX.SYS to give correct terminal settings
+
