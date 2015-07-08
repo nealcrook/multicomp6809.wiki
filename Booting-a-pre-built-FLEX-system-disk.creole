@@ -3,7 +3,7 @@ This page describes how to get FLEX working on a 6809 multicomp design. It assum
 * You are using Camelforth as your boot ROM
 * You have at least 64Kbytes of RAM (ie, external RAM)
 * You have a VGA VDU, PS/2 keyboard and SDcard
-* You have my [[simple memory mapping unit]] - needed so that the boot ROM can be disabled, exposing RAM
+* You have my [[mk2 memory mapping unit]] (though strictly speaking this is not needed for running FLEX nor is it necessary to use it to disable the boot ROM)
 
 If any of these assumptions are false, you should follow [[porting FLEX from first principles]] instead. 
 
@@ -60,7 +60,7 @@ That link (2 bytes in the boot sector) was initialised from within FLEX by issui
 
 When the code in the boot sector executes, it reads sectors in turn, following the links in turn until it reaches the end (0,0). First, a sector is read into a 256-byte buffer starting at address $C300. Then a dot (.) is printed to show progress, then the buffer is parsed (binary files are made up of multiple records that can contain address, data and execution information) and data is copied from the buffer into memory.
 
-Ealier, we inspected FLEX.SYS and saw how many sectors it occupied. When it is loaded, you should see one dot printed for each sector of the image -- 24 for the example shown above. If you see the wrong number that suggests the load process has gone wrong. Perhaps your disk image is corrupt or has not been prepared correctly.
+Earlier, we inspected FLEX.SYS and saw how many sectors it occupied. When it is loaded, you should see one dot printed for each sector of the image -- 24 for the example shown above. If you see the wrong number that suggests the load process has gone wrong. Perhaps your disk image is corrupt or has not been prepared correctly.
 
 If you get the correct number but FLEX does not start, that could also be caused by image corruption.
 
@@ -68,17 +68,17 @@ If you get the correct number but FLEX does not start, that could also be caused
 Now we will follow the boot process in detail. Here is the FORTH definition of FLEX:
 
 {{{
-: FLEX
-          76 FFDF C! 0 FFDD C! 2 SDLBA2
-          2000 C100 1 SDRDn    0 SDLBA2
-          C100 PIVOT ;
+: FLEX \ 512 bytes (256 used) from SD at 0x2.2000
+          MMUMAP
+          2 SDLBA2 2000 C100 1 SDRDn 0 SDLBA2
+          C100 PIVOT ;                  ( entry point of loader)
 }}}
 
 We can execute it step by step from within Camelforth. Remember, this FORTH is case-sensitive. If you make a mistake you almost certainly can just retype that particular line, no need to reset and start again. The stuff in bold is what you should type.
 
 \\\ this is a comment that you do not need to type
 
-\\**HEX 76 FFDF C! 0 FFDD C! **  \ set up the paging unit
+\\**HEX MMUMAP **  \ set up the paging unit
 \\**2 SDLBA2 ** \ high byte of the SDcard block address
 \\**2000 C100 1 SDRDn ** \ load 1 block from sdcard at block 02.2000 to memory at C100
 
@@ -130,7 +130,7 @@ Observe:
 
 Take a look a few blocks on, where the directory starts:
 
-\\**2004 1000 1 SDRDn** \ load 1 block from sdcard at block 02.2004 to memory at 1000
+\\**2004 1000 1 SDRDn** \ load 1 block from SDcard at block 02.2004 to memory at 1000
 \\**1000 200 DUMP** \ and dump it
 {{{
 1000  00 06 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................
