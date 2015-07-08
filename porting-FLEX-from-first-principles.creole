@@ -34,9 +34,9 @@ The Adaption Guide describes a 2-stage boot process. The first stage is ROM-resi
 
 {{{
 : FLEX \ 512 bytes (256 used) from SD at 0x2.2000
-    76 FFDF C! 0 FFDD C! 2 SDLBA2 ( no remapping, no protection)
-    2000 C100 1 SDRDn    0 SDLBA2
-    C100 PIVOT ;                  ( entry point of loader)
+          MMUMAP
+          2 SDLBA2 2000 C100 1 SDRDn 0 SDLBA2
+          C100 PIVOT ;                  ( entry point of loader)
 }}}
 
 The second stage is resident in the first sector of the disk image. Again, the Adaption Guide has sample code for this and the source code of the multicomp port is in multicomp_flex_loader.asm. Review it and make any changes, then assemble it and generate a binary. This code needs to fit into 256 bytes (if your version does not, review the advice in the Adaption Guide and make appropriate changes to the instructions that follow).
@@ -93,7 +93,7 @@ When the QLOAD image is started it should load the binary image FLEX.COR from th
 C100 EXECUTE
 }}}
 
-Yuo should be greeted by the FLEX signon message and a request to set the date. Once you have done that, you should be at the FLEX prompt, "+++". From here, the remaining steps follow the instructions in the Adaption Guide:
+You should be greeted by the FLEX start-up message and a request to set the date. Once you have done that, you should be at the FLEX prompt, "+++". From here, the remaining steps follow the instructions in the Adaption Guide:
 
 * Save the device drivers to memory.
 * Append the drivers to FLEX.COR to create FLEX.SYS
@@ -102,7 +102,7 @@ Yuo should be greeted by the FLEX signon message and a request to set the date. 
 Here we go:
 
 {{{
-+++ SAVE SD,DE00,DEF3
++++ SAVE SD,DE00,DEF2
 +++ SAVE CONS,D370,D3FC,CDOO
 +++ APPEND FLEX.COR,SD.BIN,CONS.BIN,FLEX.SYS
 +++ LINK FLEX.SYS
