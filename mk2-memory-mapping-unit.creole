@@ -1,0 +1,161 @@
+If you add an external SRAM to multicomp the usual component to use is a 128KByte device. It seems a real shame to tie-off the upper address line.
+
+I designed 2 simple memory-mappers. The first design is described in [[simple memory mapper]] and works fine. However, after I got it working I read how the COCO mapper worked and decided to do a mk2 design that was a functional superset of that design. This should facilitate a Level 2 NITROS9 port One Day.
+
+The (mk2) memory mapper provides these capabilities:
+
+* Through a pair of registers it allows any 8Kbyte block of RAM to be mapped to any 8KByte region of the processor address space
+* Each 8KByte region can be R/W or can be set RO
+* The ROM can be disabled (underlying paged RAM can then appear)
+* Supports 1 or 2 SRAM devices, upto 127 blocks of RAM (1MByte)
+* Provides 2 independent sets of mapping registers, as per the COCO design
+* Through a third register it provides a controllable timer interrupt @50Hz with a highly efficient register interface.
+* The protection, mapping and ROM disable does not interfere with the I/O devices in the high address space
+
+The memory mapper is decoded in the same address space as the SDCard controller. It uses the same chip-select. In the 8-byte region selected by that chip-select it uses the 3 addresses that the SDCard does not. The mapper registers are write-only, the timer register is read/write.
+
+===VHDL Changes===
+
+The memory mapper requires external wiring changes to connect extra SRAM address lines to FPGA pins (and a second chip-select, if appropriate). For a 128KByte device, connect a new FPGA output to the A16 address line of the SRAM. Change sramAddress output from  (15 downto 0) to (16 downto 0) and associate the correct output pin with the new signal.
+
+Grab the mem_mapper2.vhd file, add it to the files list and edit your top-level to include an entity declaration like this:
+
+{{{
+mm1 : entity work.mem_mapper2
+    port map(
+            n_reset => n_reset,
+            clk => clk,
+            hold => hold,
+            n_wr => n_WR_sd,
+            n_rd => n_RD_sd,
+
+            dataIn => cpuDataOut,
+            dataOut => mmDataOut,
+            regAddr => cpuAddress(2 downto 0),
+
+            cpuAddr => cpuAddress(15 downto 13),
+            ramAddr => sRamAddress_i(18 downto 13),
+            ramWrInhib => ramWrInhib,
+            romInhib => romInhib,
+
+            n_ramCSHi => n_sRamCSHi_i,
+            n_ramCSLo => n_sRamCSLo_i,
+
+            n_tint => n_tint
+    );
+}}}
+
+The chip select for the internal ROM has to be tweaked accordingly:
+
+{{{
+	n_basRomCS <= '0' when cpuAddress(15 downto 13) = "111" and romInhib='0' else '1'; --8K at top of memory
+}}}
+
+
+
+===Overview of MMU Operation===
+The 6809 can address 64KBytes of memory directly, through a 16-bit address
+-- bus. This will be referred to as the "logical address space". The MMU
+-- considers the logical address space as 8, 8KByte blocks. Address bits
+-- [15:13] identify a logical block number (0-7, 8 in total).
+--
+-- Up to 1MByte of RAM is supported, referred to as the "physical
+-- address space" and needing 20-bit address bus. Address bits [19:13]
+-- identify a physical block number (0-127, 128 in total).
+--
+-- Within the MMU, 6809 address lines [15:13] are used to index a
+-- programmable look-up table. Each entry in the table holds a physical
+-- block number, which is driven out as address lines/chip selects to RAM.
+--
+-- There are 16 entries in the table, arranged in two groups of 8. A register
+-- bit "TR" is used to select which group is used. This allows software to
+-- switch rapidly between two sets of mappings.
+--
+-- To program the table you select the entry by a write to one register
+-- then write the physical block number for that entry to another register.
+--
+-- Each physical block can be write-protected so that it acts like ROM.
+--
+-- Logical block 7 ($D000-FFFF) acts differently in two ways:
+-- 1. The boot ROM sits in this block, overlaying any RAM that is mapped
+--    there. The ROM is enabled after reset but can be disabled by a
+--    register write
+-- 2. The multicomp I/O is decoded in this block, in address range
+--    $FFD0-$FFDF. The I/O is always present. If you map ROM to this
+--    block, accesses to ROM are ignored and I/O is accessed instead.
+--    If you map RAM to this block, write accesses go to I/O and to
+--    RAM (ie, the RAM locations at $FFD0-$FFDF are corrupted).
+--
+-- The MMU is disabled by reset
+--
+-- TODO: change mappings at reset or leave them unchanged? Currently
+-- they are unchanged, reset just clears MMUEN to give a 1-1 mapping.
+
+===MMU Programming Interface===
+-- The software interface is through 2 write-only registers that
+-- occupy unused addresses in the SDCARD address space:
+-- $FFDE MMUADR
+-- $FFDF MMUDAT
+--
+-- MMUADR
+-- b7       ROMDIS Disable ROM. 0 after reset.
+-- b6       TR     Select upper group of mapping regs
+-- b5       MMUEN  Enable MMU. 0 after reset.
+-- b4
+-- b3       } MAPSEL Select mapping register to
+-- b2       } write through MMUDAT. MAPSEL values 0-7 control
+-- b1       } the address translation when TR=0, MAPSEL values
+-- b0       } 8-15 control the address translation when TR=1.
+--
+-- MMUDAT
+-- b7       WRPROT When 1 the physical block is read-only
+-- b6       } Physical block number associated with the logical
+-- b5       } block selected by the current value of MAPSEL.
+-- b4       }
+-- b3       }
+-- b2       }
+-- b1       }
+-- b0       }
+--
+-- If you select a physical block that is outside the actual size
+-- of your RAM, the behaviour is undefined (it will probably alias).
+--
+-- When MMUEN=0, logical block 0-7 selects physical block 0-7.
+--
+-- You can write MMUDAT, MMUADR as separate 8-bit stores or as a 16-bit
+-- store.
+--
+-- Remember, these two registers are WRITE-ONLY!
+--
+
+===Timer programming interface===
+The timer provides a regular interrupt 50 times a second by dividing
+-- down the 50MHz master input clock.
+--
+-- The programming interface is a single r/w register:
+-- $FFDD TIMER
+--
+-- The behaviour of this register is designed to allow simple and efficient
+-- software handling of the interrupt.
+-- At reset, the timer is disabled and the interrupt is deasserted.
+-- bit[1] is read/write, timer enable.
+-- bit[7] is read/write-1-to-clear, interrupt.
+--
+-- In an ISR the timer can be serviced by performing an INC on its address
+--
+-- Read  Write  Comment
+--  n/a   $02   Enable timer
+--  $00   $01   Timer was and remains disabled. N=0.
+--  $02   $03   Timer was and remains enabled, no interrupt. N=0.
+--  $80   $81   Timer was and remains disabled, old pending interrupt cleared.
+--              N=1.
+--  $82   $83   Timer was and remains disabled, old pending interrupt cleared.
+--              N=1.
+--
+-- TODO: write of $80 should always result in read-back of 0. If the interrupt
+-- asserts on the same edge as a write of $80 is detected, the clear-down effect
+-- of b7 should override so that the interrupt never asserts. Test in simulation?
+-- TODO: is this timer interface efficient for sw dealing with xple interrupts?
+-- TODO: MMUEN shaves ~1MHz off fmax. Consider removing it!
+
+
