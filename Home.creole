@@ -4,6 +4,7 @@ I have made a number of hardware and software modifications to a 6809 version of
 * [[Operating system]]
 * [[Caveat Emptor]]
 * [[Stuck?]]
+* [[Projects]]
 
 * [[Multicomp Construction]]
 * [[Debugging]]
