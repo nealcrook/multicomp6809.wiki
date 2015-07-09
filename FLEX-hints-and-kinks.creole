@@ -14,7 +14,7 @@ Better, Ian May suggested that you can edit FLEX.SYS to change the defaults. The
 {{{
 +++FIX FLEX.SYS <return>
 M: CC05 00 <return>
-M: CC07 09 <return>
+M: CC07 08 <return>
 E <return>
 +++LINK FLEX.SYS <return>
 }}}
