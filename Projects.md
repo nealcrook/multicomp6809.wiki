@@ -2,8 +2,9 @@ This is really a to-do list of little hardware and software projects
 * Make the VDU ignore NUL
 * Make the VDU beep on BEL
 * Make the VDU generate ESC keycode
-* Make the VDU generate cursor keycodes
+* Make the VDU generate cursor and ESC keycodes
 * Add a control sequence to the VDU that allows a simple X/Y position so that CED can be ported
+* Add an NMI output (and ack handshake) to the VDU, linked to (eg) "SysRq" key
 * Work out why the SDcard needs a delay between command and status checking
 * Create a NEWDISK or PERL equivalent
 * Get ADVENTURE compiled and working
