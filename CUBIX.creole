@@ -1,4 +1,4 @@
-CUBIX is a 6809 operating system written by Dave Dunford and described on his website:
+CUBIX is a 6809 operating system written by Dave Dunfield and described on his website:
 
 http://www.classiccmp.org/dunfield/d6809/cubix.htm
 
