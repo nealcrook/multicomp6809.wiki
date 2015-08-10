@@ -1,12 +1,65 @@
 ==== Resources ====
+* The PERL script flex_vfs in the bin/ area of this repository
 * Read this http://www.waveguide.se/?article=reading-flex-disk-images and download/compile the two programs that the author wrote
 * The PERL script sd_image2flex_dsk in the bin/ area of this repository
 * The PERL script flex_disk_manip in the flex/ area of this repository
 
 ==== Recipes ====
-If you have an SDcard image that contains the image of a FLEX disk, you can extract it using the sd_image2flex_dsk script. This script performs the reverse of the process that was used to insert the file into the SDcard image: first, it extracts an .img file then it processes the file with flex_disk_manip to bisect each 512-byte block into a 256-byte sector, creating a .dsk file
+The script flex_vfs provides a command-line environment within which you can manipulate FLEX .dsk files of arbitrary geometries; it should superceed all of the functionality of the other tools mentioned here. It is currently in "beta" (not so well-tested) as the others. More on this tool below.
+
+If you have an SDcard image that contains the image of a FLEX disk, you can extract it using the sd_image2flex_dsk script. This script performs the reverse of the process that was used to insert the file into the SDcard image: first, it extracts an .img file then it processes the file with flex_disk_manip to bisect each 512-byte block into a 256-byte sector, creating a .dsk file.
 
 Use flex_disk_manip -help to see what it can do. For example, use -dir -info to get a directory listing of a .dsk file.
 
 Compile the cmd2bin.c and flextract.c programs. Use -h on each of them to get help. Refer to the author's article for more detailed examples.
 
+==== flex_vfs ====
+
+From within flex_vfs, you can move files between disks of any geometry, copy, delete, etc. This means (eg)  that you can copy files from any disk image to the 1474560-byte images expected by my 6809 multicomp FLEX port. Here is an example session. Note the extensive build-in help text.
+{{{
+./flex_vfs
+flex_vfs: mount 1 sys.dsk
+flex_vfs: mount 2 ADVENT.DSK dsk
+flex_vfs: clone 1 new.dsk
+flex_vfs: mount 3 new.dsk
+flex_vfs: delete 3:*.*
+flex_vfs: copy 2.*.CMD 3
+flex_vfs: help
+
+flex_vfs allows manipulation of up to 4 virtual drives, numbered 0 through 3.
+Each drive can be associated with a file on the host filesystem. Files
+can be copied between virtual drives or transferred between virtual drives
+and the host filesystem. Virtual drives can be inspected and manipulated.
+Commands are:
+
+    mount      - associate disk image with virtual drive number
+    clone      - make copy of virtual drive (optional format conversion)
+    info       - report virtual drives currently mounted
+    umount     - disconnect disk image from drive number
+    new        - create new empty disk image (optional geometry specification)
+    copy       - copy file(s) from one virtual drive to another
+    label      - change disk label
+    export     - copy file from virtual drive to local file system (optional format conversion)
+    import     - copy file from local file system to virtual drive (optional format conversion)
+    dir        - directory of virtual drive
+    delete     - delete file(s) from virtual drive
+    link       - patch boot sector on virtual drive
+    fix        - perform low-level edit on virtual drive
+    rdboot     - copy boot sector from virtual drive
+    wrboot     - write boot sector to virtual drive
+    rdbootfile - read boot sector from file on local file system
+    check      - check integrity of virtual drive
+    scrub      - null out deleted file names and unused sectors
+    repair     - repair virtual drive
+    exit       - unmount all mounted drives and leave flex_vfs
+    quit       - synonym for exit
+    help       - this is it.
+
+Other help topics: comments formats scripts
+
+Type help <command name> or help <topic> for more help.
+
+flex_vfs: exit
+}}}
+
+Please keep a backup of any file!! This is in beta-test. Let me know if you find any errors. Some of the commands are not implemented yet, but the essential stuff is there.
