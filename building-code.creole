@@ -41,3 +41,8 @@ I use a PERL script to convert HEX files to binary:
 hex2bin myfile.hex > myfile.bin
 }}}
 
+The disassembler has a number of lovely features including:
+
+* It can disassemble files in FLEX binary format (aw well as Intel HEX, Motorola, binary)
+* It "knows" the FLEX labels and can annotate them in to source without further assistable
+* It can take an "infofile" and use this to annotate labels, defines etc. into the source that it generates
