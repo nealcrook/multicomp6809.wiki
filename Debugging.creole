@@ -18,6 +18,8 @@ When you power-up the Multicomp, the Caps-Lock LED on the keyboard should light 
 
 If the keyboard LEDs don't behave in this way, there are two things to check. First, check the wiring and the pullup-resistors on the clock and data connections. Second, it's possible that your keyboard is not getting a high enough supply voltage. Grant's design has the keyboard powered at 3.3V which is low. Some keyboards apparently work. Mine did not. The fix is to power the keyboard from 5V (just the keyboard; keep the pullups wired to 3.3V). Unfortunately there doesn't seem to be a 5V connection on the FPGA board main connections (I used a flying lead across to the 5V side of the FPGA regulator).
 
+A potential problem with powering the keyboard at 5V is that the keyboard might overdrive the SCLK/SDATA signals relative to the 3.3V supply (and 3.3V-tolerant inputs of the FPGA). If you have a multimeter you can measure the voltage on the pullup relative to 0V. If you find it is 5V (or 4 point something) you should consider putting a 3.3V zener diode to ground on each of the SCLK/SDATA signals to avoid stressing the FPGA inputs (this could lead to premature part failure). The Zener should be reverse-biased so that it breaks down at 3.3V and acts as a clamp.
+
 ==== RAM ====
 If the Monitor and Keyboard are working, your boot ROM (BASIC by default) should be producing a sign-on message and all should be working.
 
