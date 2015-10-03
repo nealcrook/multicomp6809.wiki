@@ -26,7 +26,7 @@ nuisance and can make timing closure (particularly meeting hold) difficult.
 
 Set the sdSCLK like this:
 
-1. 
+{{{
     sd1 : entity work.sd_controller
     generic map(
         CLKEDGE_DIVIDER => 25      -- clk=50MHz / 25 gives edges at 2MHz and therefore
@@ -46,5 +46,5 @@ Set the sdSCLK like this:
             driveLED => driveLED,
             clk => clk
     );
-
+}}}
 7. Merged in changes from RHKoolap which add support for SDHC cards.
