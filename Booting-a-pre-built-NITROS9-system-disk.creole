@@ -14,43 +14,100 @@ TODO: Complete the updates on this page. Expand link above to cover NITROS9
 Slot the SDcard into your multicomp09 and power-up. You should get the Camelforth start-up banner. Type NITROS9 and press <return>. The screen should look like this:
 
 {{{
-6809 CamelForth v1.0  25 Apr 95
-FLEX FLEX......................
+NITROS9 Boot NitrOS-9/6809 Level 1 V3.3.0
+Multicomp09
+(C) 2014 The NitrOS-9 Project
+**   DEVELOPMENT BUILD   **
+** NOT FOR DISTRIBUTION! **
+Tue Nov 24 22:30:56 2015
+http://www.nitros9.org
 
-FLEX 9.0
+* Welcome to NitrOS-9 Level 1 on the Multicomp09 *
 
-DATE (MM,DD,YY)?
+       yyyy/mm/dd hh:mm:ss
+Time ? 
 }}}
 
-The **only** thing that you typed was the first "NITROS9". Even though you pressed <return>, the computer did not echo it.
+The **only** thing that you typed was the first "NITROS9". Even though you pressed <return>, the computer did not echo it. You should be able to enter a date, press <return> and get to the NITROS9 prompt ("OS9:"):
 
-You should be able to enter a date, press <return> and get to the NITROS9 prompt ("+++").
+{{{
+2015/10/03 20:45:00
+October 03, 2015  20:45:00
+
+Shell
+
+OS9:
+}}}
 
 === It didn't boot ===
 
-If things didn't go so smoothly, here are some tips to inspect the system and fault-find the problem. Even if it did all work, you might want to read on just to learn about the FLEX boot process.
+If things didn't go so smoothly, here are some tips to inspect the system and fault-find the problem. Even if it did all work, you might want to read on just to learn about the NITROS boot process.
 
 ==== First inspect your system disk ====
 
-Use flex_disk_manip to identify the location of the system files on your disk image:
+From CamelForth take a look at the kernelfile (track34). Reset the system and type this:
 
 {{{
-flex_disk_manip multicomp09_flex.dsk -info -dir
+MMUMAP EFTOCD
+HEX
+2 SDLBA2 84C8 2600 12 SDRD256n 0 SDLBA2
 }}}
 
-Locate these two lines:
+This should load the kernelfile (track34) into memory at $2600 so take a look:
 
 {{{
-   FLEX.COR      t37,s65 - t38,s14 (  22 sectors) 06-27-97
-   FLEX.SYS      t39,s32 - t39,s55 (  24 sectors) 05-31-79
+2600 180 DUMP
 }}}
 
-This tells us that FLEX.COR is 22 sectors in size and starts at track 37, sector 65 and that FLEX.SYS is 24 sectors in size and starts at track 39, sector 55. Keep a note of those numbers as we will be checking them later.
+You should see something like this:
+
+{{{
+2600  4F 53 20 13 12 05 87 CD  00 5D 00 0D C1 85 A1 00  OS ......]......
+2610  11 00 00 52 45 CC 05 30  8C 10 B6 FF D0 85 02 27  ...RE..0.......'
+2620  F9 A6 80 27 12 B7 FF D1  20 F0 4E 49 54 52 4F 53  ...'.... .NITROS
+2630  39 20 42 4F 4F 54 00 33  8D FF C5 8E 10 80 10 8E  9 BOOT.3........
+2640  EE 00 A6 C0 A7 A0 30 1F  26 F8 7E EE 4D 30 8C 13  ......0.&.~.M0..
+2650  EC 09 6E 8B 4E 49 54 52  4F 53 79 60 42 4F 4F 54  ..n.NITROSy`BOOT
+2660  9D A0 18 87 CD 07 ED 00  0D C1 80 13 00 11 00 00  ................
+2670  4B 72 EE 10 8E 00 00 10  8E 04 00 4F 5F ED 81 31  Kr.........O_..1
+2680  3E 26 FA 4C 4C DD 20 CB  20 DD 22 CB 02 DD 46 CB  >&.LL. . ."...F.
+2690  70 DD 44 5F 4C DD 26 9F  28 32 89 01 00 8E EE 00  p.D_L.&.(2......
+26A0  9F 24 34 10 30 8D 07 42  10 8E 01 00 C6 29 A6 80  .$4.0..B.....)..
+26B0  A7 A0 5A 26 F9 35 10 10  8E FE 80 17 07 13 31 8D  ..Z&.5........1.
+26C0  07 8E 30 8D FF 9D 34 10  8E 00 2C EC A1 E3 E4 ED  ..0...4...,.....
+26D0  81 8C 00 36 23 F5 32 62  30 8D 00 8F 9F 84 30 8D  ...6#.2b0.....0.
+26E0  00 86 9F 3C 30 8D 01 31  9F 40 30 8D 00 A5 9F 3E  ...<0..1.@0....>
+26F0  9F 38 30 8D 01 4A 9F 42  9F 2E 30 8D 00 A5 9F 3A  .80..J.B..0....:
+2700  30 8D 00 A1 9F 81 9F 6B  31 8D 07 07 17 06 BB 86  0......k1.......
+2710  C0 30 8D 07 2F 10 3F 00  10 25 FF 58 DF 2A A6 C8  .0../.?..%.X.*..
+2720  1B 85 01 27 02 0C 89 9E  20 C6 F8 E7 84 4F D6 24  ...'.... ....O.$
+2730  50 1F 02 50 17 04 FC 30  8D 07 0D 86 C1 10 3F 00  P..P...0......?.
+2740  10 25 FF 30 6E A4 34 94  C6 18 20 13 34 94 C6 16  .%.0n.4... .4...
+2750  20 0D 6E 9F 00 36 3B 6E  9F 00 38 34 94 C6 14 BE   .n..6;n..84....
+2760  00 4B AE 85 AF 63 35 94  31 8C 19 4F 1F 8B 9E 4B  .K...c5.1..O...K
+2770  DC 42 DD 2E DC 3E DD 38  33 E4 EF 04 A6 0D 8A 80  .B...>.83.......
+}}}
+
+The exact values may be different, but the first two bytes should be $4F $53 ("OS"). If they are not, your SDcard image is incorrect.
+
+Finally, with the kernelfile in memory, this should boot it:
+
+{{{
+0100 DFF2 ! 0103 DFF4 ! 010F DFF6 ! 010C DFF8 ! 0106 DFFA ! 0109 DFFC !
+CDTOCD 2602 PIVOT
+}}}
+
+You should see:
+{{{
+Boot NitrOS-9/6809 Level 1 V3.3.0
+Multicomp09
+...
+}}}
 
 ==== How the boot process works ====
-When you issue the command FLEX from Camelforth, it loads the boot sector from the FLEX system disk (which is part of your SDcard image) into memory, and jumps to it. The boot sector is the first 256 bytes of the first block of the system disk image. It is loaded to memory at address $C800 and then FORTH branches to $C800 and never comes back. The source code for this is in multicomp09_flex_loader.asm.
+When you issue the command NITROS9 from Camelforth, it loads "track34" from the system disk (which is part of your SDcard image) into memory at XXX, sets up some vectors at XXX and then jumps to address XXX. The "track34" code is the concatenation of a number of NITROS9 modules and this concatenation is called the "XXX".
 
-The first thing that the boot sector code does is to print the word FLEX. Therefore, if you see this output, you can be certain that the FLEX system disk image at least //starts// at the right place on the SDcard and that the SDcard interface is working well enough to allow a read.
+The first thing that the XXX code does is to copy itself to high memory at XXX. The 
 
 Encoded into a data area in the boot sector code is a link: a track/sector value identifying the start sector for the file FLEX.SYS, which contains the whole OS. This is a clever shortcut that saves the boot sector code from having to deal with the complexity of reading the directory on the disk. In every 256-byte sector, the first two bytes hold a link (track/sector value) for the next sector. Both bytes are 0 for the last sector.
 
@@ -66,6 +123,122 @@ If you get the correct number but FLEX does not start, that could also be caused
 Now we will follow the boot process in detail. Here is the FORTH definition of FLEX:
 
 {{{
+                  +----------------------------------------------------------------+
+          051:00  |\ Multicomp extras: SDCARD access                     29aug15nac|
+          051:01  |HEX                                                             |
+          051:02  |: SDLBA2  ( n -- ) FFDC C! ;                                    |
+          051:03  |: SDLBA10 ( n -- ) DUP FF AND FFDA C! 8 RSHIFT FFDB C! ;        |
+          051:04  |                                                                |
+          051:05  |: SDIDLE FFD9 BEGIN DUP C@ 80 = UNTIL DROP ;                    |
+          051:06  |                                                                |
+          051:07  |: SDRD ( block c-addr-dest -- ) \ read 512 bytes                |
+          051:08  |  SWAP SDLBA10 SDIDLE 0 FFD9 C! ( read)  DUP 200 + SWAP DO      |
+          051:09  |    FFD9 BEGIN DUP C@ E0 = UNTIL DROP ( byte available)         |
+          051:10  |    FFD8 C@ I C! LOOP ;                                         |
+          051:11  |                                                                |
+          051:12  |: SDWR ( block c-addr-src -- ) \ write 512 bytes                |
+          051:13  |  SWAP SDLBA10 SDIDLE 1 FFD9 C! ( write) DUP 200 + SWAP DO      |
+          051:14  |    FFD9 BEGIN DUP C@ A0 = UNTIL DROP ( space available)        |
+          051:15  |    I C@ FFD8 C! LOOP ;                                         |
+                  +----------------------------------------------------------------+
+
+                  +----------------------------------------------------------------+
+          052:00  |\ Multicomp extras: helpers for bootloaders           29aug15nac|
+          052:01  |: SDRDn ( block c-addr-dest #blocks --)                         |
+          052:02  |  0 DO 2DUP SDRD 200 + SWAP 1+ SWAP                             |
+          052:03  |    LOOP 2DROP ;                                                |
+          052:04  |                                                                |
+          052:05  |: SDRD256 ( block c-addr-dest -- ) \ first 256bytes of block    |
+          052:06  |  SWAP SDLBA10 SDIDLE 0 FFD9 C! ( read)  DUP 100 + SWAP DO      |
+          052:07  |    FFD9 BEGIN DUP C@ E0 = UNTIL DROP ( byte available)         |
+          052:08  |    FFD8 C@ I C! LOOP                                           |
+          052:09  |  100 0 DO ( 256 bytes)                                         |
+          052:10  |    FFD9 BEGIN DUP C@ E0 = UNTIL DROP ( byte available)         |
+          052:11  |    FFD8 C@ DROP LOOP ;                                         |
+          052:12  |                                                                |
+          052:13  |: SDRD256n ( block c-addr-dest #blocks --)                      |
+          052:14  |  0 DO 2DUP SDRD256 100 + SWAP 1+ SWAP                          |
+          052:15  |    LOOP 2DROP ;                                                |
+                  +----------------------------------------------------------------+
+
+                  +----------------------------------------------------------------+
+          053:00  |\ Multicomp extras: helpers for bootloaders           22jun15nac|
+          053:01  |: piv ( --) \ helper for PIVOT, PIVOTRST                        |
+          053:02  |  4F   1000 C!                     ( CLRA)                      |
+          053:03  |  1F8B 1001 !                      ( TFR A,DP)                  |
+          053:04  |  86A0 1003 !                      ( LDA #A0)                   |
+          053:05  |  B7   1005 C! FFDE 1006 !         ( STA FFDE ; page ROM out)   |
+          053:06  |  1000 EXECUTE                                                  |
+          053:07  |;                                                               |
+          053:08  |                                                                |
+          053:09  |: PIVOT ( addr --) \ copy to RAM, init DP, disable ROM, jump    |
+          053:10  |  7E   1008 C!      1009 !         ( JMP addr ; go there)       |
+          053:11  |  piv ;                                                         |
+          053:12  |                                                                |
+          053:13  |: PIVOTRST ( - ) \ copy to RAM, init DP, disable ROM, jump rst  |
+          053:14  |  6E9F 1008  ! FFFE 100A !         ( JMP [FFFE] ; go there)     |
+          053:15  |  piv ;                                                         |
+                  +----------------------------------------------------------------+
+
+                  +----------------------------------------------------------------+
+          054:00  |: MMUMAP \ enable MMU with 1-1 mapping                29aug15nac|
+          054:01  |  10 0 DO I DUP 8 LSHIFT OR FFDE ! LOOP 20 FFDE C! ;            |
+          054:02  |                                                                |
+          054:03  |: EFTOCD ( --) \ map top 8K to C000-DFFF so it can be loaded    |
+          054:04  |  2607 FFDE ! ;                                                 |
+          054:05  |                                                                |
+          054:06  |: CDTOCD ( --) \ restore 1-1 map                                |
+          054:07  |  2606 FFDE ! ;                                                 |
+          054:08  |                                                                |
+          054:09  |                                                                |
+          054:10  |                                                                |
+          054:11  |                                                                |
+          054:12  |                                                                |
+          054:13  |                                                                |
+          054:14  |                                                                |
+          054:15  |                                                                |
+                  +----------------------------------------------------------------+
+
+                  +----------------------------------------------------------------+
+          055:00  |\ Multicomp extras: start CUBIX or BASIC or BUGGY     29aug15nac|
+          055:01  |: CUBIX \ 4KB from SD at 0x2.0000                               |
+          055:02  |  MMUMAP EFTOCD                                                 |
+          055:03  |  2 SDLBA2 0 D800 4 SDRDn 0 SDLBA2 ( load bootloader to F800)   |
+          055:04  |  CDTOCD PIVOTRST ;                ( restore map, go thru RST)  |
+          055:05  |                                                                |
+          055:06  |: BASIC \ 8KB from SD at 0x2.1000                               |
+          055:07  |  MMUMAP EFTOCD                                                 |
+          055:08  |  2 SDLBA2 1000 C000 10 SDRDn 0 SDLBA2 ( load basic ROM to E000)|
+          055:09  |  CDTOCD 2787 FFDE !           ( restore map, protect E000)     |
+          055:10  |  PIVOTRST ;                   ( go thru RST vector)            |
+          055:11  |                                                                |
+          055:12  |: BUGGY \ 7KB from SD at 0x2.1E00                               |
+          055:13  |  MMUMAP EFTOCD                                                 |
+          055:14  |  2 SDLBA2 1E00 C400 E SDRDn 0 SDLBA2 ( load to E400)           |
+          055:15  |  CDTOCD PIVOTRST ; ( restore map, go thru RST vector)          |
+                  +----------------------------------------------------------------+
+
+                  +----------------------------------------------------------------+
+          056:00  |\ Multicomp extras: start FLEX or NITROS9             30aug15nac|
+          056:01  |: FLEX \ 512 bytes (256 used) from SD at 0x2.2000               |
+          056:02  |  MMUMAP                                                        |
+          056:03  |  2 SDLBA2 2000 C100 1 SDRDn 0 SDLBA2                           |
+          056:04  |  C100 PIVOT ;                  ( entry point of loader)        |
+          056:05  |                                                                |
+          056:06  |: NITROS9 \ load track34 and start it                           |
+          056:07  |  \ disk is on SD at 0x2.8000 so track34 is at 0x2.84C8         |
+          056:08  |  MMUMAP EFTOCD                                                 |
+          056:09  |  2 SDLBA2 84C8 2600   \ load from 0x2.84C8 to 2600             |
+          056:10  |  12 SDRD256n 0 SDLBA2 \ 18 (hex 12) 256-byte sectors           |
+          056:11  |  \ vectors to RAM expected by krn                              |
+          056:12  |  0100 DFF2 ! 0103 DFF4 ! 010F DFF6 ! \ SWI3 SWI2 FIRQ          |
+          056:13  |  010C DFF8 ! 0106 DFFA ! 0109 DFFC ! \ IRQ  SWI  NMI           |
+          056:14  |  CDTOCD 2602 PIVOT ;  \ restore map, start at 2602             |
+          056:15  |                                                                |
+                  +----------------------------------------------------------------+
+
+
+
 : FLEX \ 512 bytes (256 used) from SD at 0x2.2000
           MMUMAP
           2 SDLBA2 2000 C100 1 SDRDn 0 SDLBA2
