@@ -115,7 +115,7 @@ and the installation name string:
 {{{
 Multicomp09
 }}}
-both of these are referenced through entries in os9.d (refer to the section 'Configuration Module Entry Offsets'.
+both of these are referenced through entries in os9.d (refer to the section 'Configuration Module Entry Offsets').
 
 The next step is to load the bootfile into memory. The bootfile is a concatenation of modules, in this case the minimum set of additional modules needed to get the system to the shell prompt.
 
@@ -136,3 +136,5 @@ Finally, SYSGO runs the 'startup' file through a shell. The (default) 'startup' 
 * Welcome to NitrOS-9 Level 1 on the Multicomp09 *
 }}}
 and for invoking the 'setime' command.
+
+In conclusion, if you get the 'Boot' message and nothing more it means that your 'kernelfile' loaded and started up correctly, but it does not give you any useful diagnostic about where things went wrong.
