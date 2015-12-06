@@ -6,7 +6,7 @@ This page describes how to get NITROS9 working on a 6809 multicomp design. It as
 * You have my [[mk2 memory mapping unit]] (though strictly speaking this is not needed yet, except to use it to disable the boot ROM)
 
 ==== Creating an SD card image ====
-The system disk image nos96809l1v030300mc09_80d.dsk in the nitros/ directory of the repository should work with no modification. You need to create an SDcard image and transfer it to an SDcard, using the instructions in [[creating an SDcard for FLEX]] -- those instructions cover all of the bootable images supported by multicomp09.
+The system disk image nos96809l1v030300mc09_80d.dsk in the nitros9/ directory of the repository should work with no modification. You need to create an SDcard image and transfer it to an SDcard, using the instructions in [[creating an SDcard for FLEX]] -- those instructions cover all of the bootable images supported by multicomp09.
 
 ==== Boot ====
 Slot the SDcard into your multicomp09 and power-up. You should get the Camelforth start-up banner. Type NITROS9 and press <return>. The screen should look like this:
@@ -103,11 +103,19 @@ Multicomp09
 }}}
 
 ==== How the boot process works ====
-When you issue the command NITROS9 from Camelforth, it loads "track34" from the system disk (which is part of your SDcard image) into memory at $2600, sets up some vectors in RAM at $100 and then jumps to address $2602. The "track34" code is the concatenation of a number of NITROS9 modules and this concatenation is called the "kernelfile".
+When you issue the command NITROS9 from Camelforth, it loads "track34" from the system disk (which is part of your SDcard image) into memory at $2600, sets up some vectors in RAM at $100 and then jumps to address $2602. The 'track34' code is the concatenation of a number of NITROS9 modules and this concatenation is called the 'kernelfile'.
 
-The first module in the concatenation is REL. REL copies the kernelfile ($2600 to $3800) to address $EE00 -- only the first $1080 bytes of it -- then jumps to code at the new address.
+The first module in the concatenation is REL. REL displays the message 'Boot', using direct access to the UART (ie, it is not using a device driver at this point). Next, REL copies the kernelfile ($2600 to $3800) to address $EE00 -- only the first $1080 bytes of it -- then jumps to code (still in REL) at the new address.
 
-REL then jumps to KRN which sets up system variables, the system memory map, system call tables, IRQ & SWI setup. KRN uses the OS9 F$Link call to locate modules KRNP2 and INIT by name (they must be included as part of the bootfile). INIT names the boot file ("Boot") and the program to be run as the first process ("SysGo"). It also names the boot storage and I/O devices ("/DD" and "/Term", respectively).
+REL then jumps to KRN which sets up system variables, the system memory map, system call tables, IRQ & SWI setup. KRN uses the OS9 F$Link call to locate modules KRNP2 and INIT by name (they must be included as part of the bootfile). INIT names the boot file ('Boot') and the program to fork (to be run as the first process) ('SysGo'). It also names the boot storage and I/O devices ("/DD" and "/Term", respectively). INIT also defines the OS revision name string:
+{{{
+NITROS9 Boot NitrOS-9/6809 Level 1 V3.3.0
+}}}
+and the installation name string:
+{{{
+Multicomp09
+}}}
+both of these are referenced through entries in os9.d (refer to the section 'Configuration Module Entry Offsets'.
 
 The next step is to load the bootfile into memory. The bootfile is a concatenation of modules, in this case the minimum set of additional modules needed to get the system to the shell prompt.
 
@@ -115,5 +123,16 @@ The start sector and size of the bootfile are stored in the first sector (LSN0) 
 
 Finally, BOOT sets up pointers in low memory to reference the bootfile and then returns to KRN2. JmpBoot walks through the module that make up the bootfile and validates them.
 
-KRNP2 sets up more system calls, links to the CLOCK module, and calls it. CLOCK sets up some more system calls, starts multitasking, and returns to KRNP2. KRNP2 then does F$Chain of SYSGO. This prints a start up banner, and runs the 'startup' file through a shell.
-
+KRNP2 sets up more system calls, links to the CLOCK module, and calls it. CLOCK sets up some more system calls, starts multitasking, and returns to KRNP2. KRNP2 then does F$Chain of SYSGO. SYSGO used the device driver for the console boot device to display the OS revision name string and the installation name string (both of which were defined in INIT) and then displays the startup banner:
+{{{
+(C) 2014 The NitrOS-9 Project
+**   DEVELOPMENT BUILD   **
+** NOT FOR DISTRIBUTION! **
+Tue Nov 24 22:30:56 2015
+http://www.nitros9.org
+}}}
+Finally, SYSGO runs the 'startup' file through a shell. The (default) 'startup' file (level1/mc09/startup in the source tree) is responsible for displaying the message:
+{{{
+* Welcome to NitrOS-9 Level 1 on the Multicomp09 *
+}}}
+and for invoking the 'setime' command.
