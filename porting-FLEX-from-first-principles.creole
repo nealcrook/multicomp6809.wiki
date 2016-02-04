@@ -36,7 +36,7 @@ The second stage is resident in the first sector of the disk image. Again, the A
 
 === NEWDISK ===
 
-The Adaption Guide places a lot of emphasis on the creation of a utility named NEWDISK, the purpose of which is to format and create FLEX-related data structures on a new floppy. For multicomp this utility is not needed: it's possible to create an empty disk by cloning an existing disk and then deleting all the files on it. Alternatively, you can use the flex_vfs script described [[manipulating-FLEX-.dsk-files]].
+The Adaption Guide places a lot of emphasis on the creation of a utility named NEWDISK, the purpose of which is to format and create FLEX-related data structures on a new floppy. For multicomp this utility is not needed: it's possible to create an empty disk by cloning an existing disk and then deleting all the files on it. Alternatively, you can use the flex_vfs script described [[manipulating-FLEX-.dsk-files|here]].
 
 == Putting the binaries in place ==
 
