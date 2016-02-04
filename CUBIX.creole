@@ -6,9 +6,9 @@ The source code and an emulator are available for download via the link here:
 
 http://www.classiccmp.org/dunfield/d6809/index.htm
 
-"AG5AT" at the http://n8vem-sbc.pbworks.com  project ported CUBIX to Grant's 6809 Multicomp design. My Camelforth can boot into the AG5AT monitor and then to CUBIX.
+"AG5AT" at the http://n8vem-sbc.pbworks.com  project ported CUBIX to Grant's 6809 Multicomp design. My CamelForth can boot into the AG5AT monitor and then to CUBIX.
 
-Here are step-by-step instructions. These instructions assume that you are running Camelforth as your boot ROM, and that you have my [[mk2 memory mapping unit]] so that the boot ROM can be disabled (leaving 64KByets of RAM).
+Here are step-by-step instructions. These instructions assume that you are running CamelForth as your boot ROM, and that you have my [[mk2 memory mapping unit]] so that the boot ROM can be disabled (leaving 64KByets of RAM).
 
 ==== Get the files ====
 First, you need to register with http://n8vem-sbc.pbworks.com so that you can access their web site. Once you are registered, log in and use the navigator to get to FPGA Emulation, CUBIX FPGA. You should find a file named fpgacubix.zip (it's about 15MBytes) and a file CUBIXfpga.zip (about 1MByte)
@@ -47,7 +47,7 @@ dd if=r09sase.bin of=multicomp09_sd.img obs=1M seek=64
 Remember, the Multicomp SD controller only supports standard density cards (cards upto 2GByte in size). Use dd (Linux) or RAWWRITE (Windows) to transfer the multicomp09_sd.img file to the SDcard.
 
 ==== And go! ====
-Insert the SDcard and power-cycle your Multicomp. You should get the Camelforth banner. Remember that Camelforth is case-sensitive. Type CUBIX and press return. Now press b (no return needed). You should see the CUBIX prompt, an asterisk. It should all look something like this:
+Insert the SDcard and power-cycle your Multicomp. You should get the CamelForth banner. Remember that CamelForth is case-sensitive. Type CUBIX and press return. Now press b (no return needed). You should see the CUBIX prompt, an asterisk. It should all look something like this:
 
 {{{
 6809 CamelForth v1.0  25 Apr 95
