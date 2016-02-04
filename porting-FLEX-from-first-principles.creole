@@ -54,7 +54,7 @@ $ dd if=multicomp09_flex_loader.bin of=multicomp09_flex.dsk conv=notrunc
 
 === Check that FLEX.COR is where you expect ===
 
-Use the PERL script flex_disk_manip to identify the location of FLEX.COR on the system disk image:
+Use the PERL script flex_disk_manip to identify the location of FLEX.COR on the system disk image like this:
 
 {{{
 flex_disk_manip multicomp09_flex.dsk -info -dir
@@ -63,7 +63,19 @@ Locate the line that describes FLEX.COR:
 {{{
    FLEX.COR      t37,s65 - t38,s14 (  22 sectors) 06-27-97
 }}}
-This tells us that FLEX.COR starts at track 37, sector 65. Check multicomp09_qload.asm to ensure that the start track/sector values defined at the start of that file match the location of FLEX.COR in the system disk image.
+
+Alternatively, use the PERL script [[flex_vfs|manipulating-FLEX-.dsk-files]] like this:
+
+{{{
+$ flex_vfs
+flex_vfs: mount 0 ../../multicomp09_flex.dsk
+flex_vfs: dir 0.FLEX.COR
+               NAME  ATTR START     END          SIZE    DATE
+           FLEX.COR       t37,s65 - t38,s14   22 sectors 06-27-97
+flex_vfs: exit
+}}}
+
+Whichever method you use, the result is the same: we see the the file FLEX.COR starts at track 37, sector 65. Check multicomp09_qload.asm to ensure that the start track/sector values defined at the start of that file match the location of FLEX.COR in the system disk image.
 
 === Creating an SD card image ===
 Follow the instructions for [[creating an SDcard for FLEX]], using the modified multicomp09_flex.dsk image and the binaries for the drivers and for qload.
@@ -73,20 +85,25 @@ Follow the instructions for [[creating an SDcard for FLEX]], using the modified 
 With the SDcard loaded up with the binaries of the drivers and of qload and an image of the system disk, the final sequence is straightforward. First, boot FORTH and load the device drivers and qload image in to memory. Each of them is less than one sector in size. The text in braces is comments and need not be typed: 
 
 {{{
-HEX SDINIT     ( HEX NUMBERS. INITIALISE SD CONTROLLER)
-2 SDLBA2       ( ALL IMAGES ARE AT BLOCK ADDRESSES 20.XXXX)
+HEX            ( ALL NUMBERS ARE IN HEX.)
+2 SDLBA2       ( ALL IMAGES ARE AT BLOCK ADDRESSES 20.XXXX ON THE SD CARD)
 1800 C100 SDRD ( LOAD QLOAD INTO MEMORY AT C100)
 1A00 D370 SDRD ( LOAD IO DRIVERS INTO MEMORY AT D370)
 1C00 DE00 SDRD ( LOAD SD DRIVERS INTO MEMORY AT DE00)
 }}}
 
-When the QLOAD image is started it should load the binary image FLEX.COR from the FLEX system disk and start it. That image has no device drivers and requires then to already be in memory at the correct place, which they are. Next, start the QLOAD image:
+When the QLOAD image is started it should load the binary image FLEX.COR from the FLEX system disk and start it. That image has no device drivers and requires them to already be in memory at the correct place, which they are. Next, start the QLOAD image:
 
 {{{
 C100 EXECUTE
 }}}
 
-You should be greeted by the FLEX start-up message and a request to set the date. Once you have done that, you should be at the FLEX prompt, "+++". From here, the remaining steps follow the instructions in the Adaption Guide:
+You should be greeted by the FLEX start-up message and a request to set the date. Once you have done that, you should be at the FLEX prompt, "+++". There are a couple of problems:
+
+* The backspace key doesn't echo on the screen
+* Each line is indented by 4 characters.
+
+We'll fix both of those in a moment. First, we will create a system image by performing the following instructions from the Adaption Guide:
 
 * Save the device drivers to memory.
 * Append the drivers to FLEX.COR to create FLEX.SYS
@@ -103,24 +120,44 @@ Here we go:
 
 The third argument to each SAVE command is the end address of the driver. You can find this by inspecting the listing files multicomp09_flex_sd.lst and multicomp09_io.lst respectively. The fourth argument to the second SAVE is the entry address for the final image file. This is always CD00 (the entry point for FLEX). Don't omit it!!
 
-Now you should be able to reboot the system (which will return you to FORTH) and start FLEX directly from FORTH:
+Now we will used FIX to patch the FLEX.SYS file to fix the backspace and indent problem (the details are described [[here|FLEX-hints-and-kinks]]). Finally, we need to LINK the patched image:
+
+{{{
++++FIX FLEX.SYS <return>
+M: CC05 00 <return>
+M: CC07 08 <return>
+E <return>
++++LINK FLEX.SYS <return>
+}}}
+
+* You need to type both digits of the data values (00 and 08) - if you simply type 0 and 8 the values get ignored.
+* If you omit the LINK step, you will end up booting your system from the deleted sectors of the old FLEX.SYS - in case it's not obvious, that would be bad (and I mean bad in a bad way!)
+
+That's it! Now you should be able to reboot the system (which will return you to CamelForth). Now, to start FLEX we simply need to load the primary boot loader from the disk and execute it. We can do that directly from Camelforth using the command FLEX:
 
 {{{
 FLEX
 }}}
 
-bootstrap the creation of a system image. Once the system image is in place, 
+The screen should look like this (the first FLEX is what you typed, the second is printed by the primary boot loader):
 
-this is coded in FORTH and named FLEX. Its definition looks like this:
+{{{
+FLEX FLEX......................
+
+FLEX 9.0
+
+DATE (MM,DD,YY)?
+}}}
+
+The command to start FLEX from Camelforth is coded in FORTH and looks like this:
 
 {{{
 : FLEX \ 512 bytes (256 used) from SD at 0x2.2000
           MMUMAP
-          2 SDLBA2 2000 C100 1 SDRDn 0 SDLBA2
+          2 SDLBA2 2000 C100 SDRD 0 SDLBA2
           C100 PIVOT ;                  ( entry point of loader)
 }}}
 
+If something went wrong, re-read the instructions carefully to see if you missed a step. Also, check the debugging notes [[here|Booting-a-pre-built-FLEX-system-disk#it-didnt-boot]]
 
-
-
-If you have included Grant's BASIC ROM image in your SDcard image you can start it up from Camelforth by typing BASIC. Likewise, you can start [[CUBIX]] by typing CUBIX.
+If you have included Grant's BASIC ROM image in your SDcard image you can start it up from Camelforth by typing BASIC. Likewise, you can type CUBIX or NITROS9 or BUGGY to load and start up those images from the SDcard.
