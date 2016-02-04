@@ -18,3 +18,5 @@ I have made a number of hardware and software modifications to a 6809 version of
 * [[CUBIX]]
 * FLEX including [[Booting a pre-built FLEX system disk]], [[porting FLEX from first principles]], [[creating an SDcard for FLEX]], [[manipulating FLEX .dsk files]], [[run FLEX on exec09]] and [[FLEX hints and kinks]]
 * NITROS9 including [[links]], [[Booting a pre-built NITROS9 system disk]], [[porting NITROS9]], [[NITROS9 hints and kinks]]
+
+You can also find detailed construction details for a Multicomp PCB, and pre-built FPGA and SDcard images [[here|http://www.retrobrewcomputers.org/doku.php?id=boards:sbc:multicomp:cycloneii-c:start]].
