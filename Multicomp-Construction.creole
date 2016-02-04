@@ -2,8 +2,10 @@ Obviously there are lots of ways of constructing this design.. you could build i
 
 {{https://github.com/nealcrook/multicomp6809/blob/master/photos/re_20150429_multicomp.jpg|perf board construction}}
 
- upto and including designing a PCB
+or you could design a PCB, or you could buy a PCB that someone has already designed.
 
-Or, you could buy a PCB for $16: http://www.smarthome.jigsy.com/fpga -- I already have a 6809 build for this design; contact me for details.
+User Dr Acula on http://www.retrobrewcomputers.org has designed several PCBs, described [[here|http://www.retrobrewcomputers.org/doku.php?id=boards:sbc:multicomp:start]]. The cheapest of these costs less than £3.00 and looks like this:
 
-TODO more, photos.
+{{https://github.com/nealcrook/multicomp6809/blob/master/photos/20160106_cyclone_ii_c_built.jpg}}
+
+Also, check out Dr Acula's other designs at http://www.smarthome.jigsy.com/fpga
