@@ -1,6 +1,6 @@
 I decided to port FLEX using the original porting guide provided by the manufacturer. You can use this as a guide to porting FLEX to your own hardware, or you can just follow along for fun with hardware that is exactly the same as mine. If you follow along without making any modifications to the code, the assumption is that your hardware is like this:
 
-* You are using Camelforth as your boot ROM
+* You are using CamelForth as your boot ROM
 * You have at least 64Kbytes of RAM (ie, external RAM)
 * You have a VGA VDU, PS/2 keyboard and SDcard
 * You have my [[mk2 memory mapping unit]] - though strictly speaking, none of its capabilities are needed
@@ -30,7 +30,7 @@ The Adaption Guide has sample code for a bootstrap tool named QLOAD. The source 
 
 === Bootstrap loader ===
 
-The Adaption Guide describes a 2-stage boot process. The first stage is ROM-resident. For multicomp we will use low-level commands in Camelforth to perform all the actions of the first stage.
+The Adaption Guide describes a 2-stage boot process. The first stage is ROM-resident. For multicomp we will use low-level commands in CamelForth to perform all the actions of the first stage.
 
 The second stage is resident in the first sector of the disk image. Again, the Adaption Guide has sample code for this and the source code of the multicomp port is in multicomp_flex_loader.asm. Review it and make any changes, then assemble it and generate a binary. This code needs to fit into 256 bytes (if your version does not, review the advice in the Adaption Guide and make appropriate changes to the instructions that follow).
 
@@ -73,6 +73,7 @@ flex_vfs: dir 0.FLEX.COR
                NAME  ATTR START     END          SIZE    DATE
            FLEX.COR       t37,s65 - t38,s14   22 sectors 06-27-97
 flex_vfs: exit
+$
 }}}
 
 Whichever method you use, the result is the same: we see the the file FLEX.COR starts at track 37, sector 65. Check multicomp09_qload.asm to ensure that the start track/sector values defined at the start of that file match the location of FLEX.COR in the system disk image.
@@ -133,7 +134,7 @@ E <return>
 * You need to type both digits of the data values (00 and 08) - if you simply type 0 and 8 the values get ignored.
 * If you omit the LINK step, you will end up booting your system from the deleted sectors of the old FLEX.SYS - in case it's not obvious, that would be bad (and I mean bad in a bad way!)
 
-That's it! Now you should be able to reboot the system (which will return you to CamelForth). Now, to start FLEX we simply need to load the primary boot loader from the disk and execute it. We can do that directly from Camelforth using the command FLEX:
+That's it! Now you should be able to reboot the system (which will return you to CamelForth). Now, to start FLEX we simply need to load the primary boot loader from the disk and execute it. We can do that directly from CamelForth using the command FLEX:
 
 {{{
 FLEX
@@ -149,7 +150,7 @@ FLEX 9.0
 DATE (MM,DD,YY)?
 }}}
 
-The command to start FLEX from Camelforth is coded in FORTH and looks like this:
+The command to start FLEX from CamelForth is coded in FORTH and looks like this:
 
 {{{
 : FLEX \ 512 bytes (256 used) from SD at 0x2.2000
@@ -160,4 +161,4 @@ The command to start FLEX from Camelforth is coded in FORTH and looks like this:
 
 If something went wrong, re-read the instructions carefully to see if you missed a step. Also, check the debugging notes [[here|Booting-a-pre-built-FLEX-system-disk#it-didnt-boot]]
 
-If you have included Grant's BASIC ROM image in your SDcard image you can start it up from Camelforth by typing BASIC. Likewise, you can type CUBIX or NITROS9 or BUGGY to load and start up those images from the SDcard.
+If you have included Grant's BASIC ROM image in your SDcard image you can start it up from CamelForth by typing BASIC. Likewise, you can type CUBIX or NITROS9 or BUGGY to load and start up those images from the SDcard.
