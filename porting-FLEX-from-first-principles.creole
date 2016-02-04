@@ -30,20 +30,13 @@ The Adaption Guide has sample code for a bootstrap tool named QLOAD. The source 
 
 === Bootstrap loader ===
 
-The Adaption Guide describes a 2-stage boot process. The first stage is ROM-resident. For multicomp this is coded in FORTH and named FLEX. Its definition looks like this:
-
-{{{
-: FLEX \ 512 bytes (256 used) from SD at 0x2.2000
-          MMUMAP
-          2 SDLBA2 2000 C100 1 SDRDn 0 SDLBA2
-          C100 PIVOT ;                  ( entry point of loader)
-}}}
+The Adaption Guide describes a 2-stage boot process. The first stage is ROM-resident. For multicomp we will use low-level commands in Camelforth to perform all the actions of the first stage.
 
 The second stage is resident in the first sector of the disk image. Again, the Adaption Guide has sample code for this and the source code of the multicomp port is in multicomp_flex_loader.asm. Review it and make any changes, then assemble it and generate a binary. This code needs to fit into 256 bytes (if your version does not, review the advice in the Adaption Guide and make appropriate changes to the instructions that follow).
 
 === NEWDISK ===
 
-The Adaption Guide places a lot of emphasis on the creation of a utility named NEWDISK, the purpose of which is to format and create FLEX-related data structures on a new floppy. For multicomp this utility is not needed: it's possible to create an empty disk by cloning an existing disk and then deleting all the files on it (TODO: create a sample "clean" blank disk and generate a utility for setting the disk name and creation date).
+The Adaption Guide places a lot of emphasis on the creation of a utility named NEWDISK, the purpose of which is to format and create FLEX-related data structures on a new floppy. For multicomp this utility is not needed: it's possible to create an empty disk by cloning an existing disk and then deleting all the files on it. Alternatively, you can use the flex_vfs script described [[manipulating-FLEX-.dsk-files|here]].
 
 == Putting the binaries in place ==
 
@@ -115,6 +108,19 @@ Now you should be able to reboot the system (which will return you to FORTH) and
 {{{
 FLEX
 }}}
+
+bootstrap the creation of a system image. Once the system image is in place, 
+
+this is coded in FORTH and named FLEX. Its definition looks like this:
+
+{{{
+: FLEX \ 512 bytes (256 used) from SD at 0x2.2000
+          MMUMAP
+          2 SDLBA2 2000 C100 1 SDRDn 0 SDLBA2
+          C100 PIVOT ;                  ( entry point of loader)
+}}}
+
+
 
 
 If you have included Grant's BASIC ROM image in your SDcard image you can start it up from Camelforth by typing BASIC. Likewise, you can start [[CUBIX]] by typing CUBIX.
