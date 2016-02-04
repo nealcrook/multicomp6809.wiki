@@ -1,4 +1,8 @@
-Obviously there are lots of ways of constructing this design.. upto and including designing a PCB
+Obviously there are lots of ways of constructing this design.. you could build it on perf board:
+
+{{https://github.com/nealcrook/multicomp6809/blob/master/photos/re_20150429_multicomp.jpg|perf board construction}}
+
+ upto and including designing a PCB
 
 Or, you could buy a PCB for $16: http://www.smarthome.jigsy.com/fpga -- I already have a 6809 build for this design; contact me for details.
 
