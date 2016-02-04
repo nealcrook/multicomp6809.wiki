@@ -23,7 +23,7 @@ hex2bin s09.hex  > r09sase.bin
 
 ==== Creating an SD card image ====
 
-I use a single SD card on which co-exist "ROM" BASIC, "CUBIX" and "FLEX" images. The key is to use a fixed offset for each image and to code the driver routines to calculate blocks relative to that offset. I did not write the CUBIX drivers so I have put its files at offset 0. I use a script to build an image file and then I copy the image to the SD card. The image file can also be used by the virtual SD interface of the emulator.
+I use a single SD card on which co-exist boot images/virtual drives for "ROM BASIC", "CUBIX", "FLEX", "NITROS9" and "BUGGY". The key is to use a fixed offset for each image and to code the driver routines to calculate blocks relative to that offset. I did not write the CUBIX drivers so I have put its files at offset 0. I use a script to build an image file and then I copy the image to the SD card. The image file can also be used by the virtual SD interface of the exec09 emulator.
 
 If you only want CUBIX the script to build the image file looks like this:
 
