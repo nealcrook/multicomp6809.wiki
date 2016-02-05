@@ -15,7 +15,7 @@ First, you need to register with http://n8vem-sbc.pbworks.com so that you can ac
 
 Unzip the first one to get the file fpgacubix.img -- this is an image of the disks, to be loaded onto an SD card.
 
-From the multicomp6809/cubix area use the build_all_bin script to build r09sase.bin and cubix_autoboot.bin from the .asm files there.
+From the multicomp6809/cubix area of this github repository use the build_all_bin script to build r09sase.bin and cubix_autoboot.bin from the .asm files there.
 
 ==== Creating an SD card image ====
 
