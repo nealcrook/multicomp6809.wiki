@@ -11,15 +11,11 @@ http://www.classiccmp.org/dunfield/d6809/index.htm
 Here are step-by-step instructions. These instructions assume that you are running CamelForth as your boot ROM, and that you have my [[mk2 memory mapping unit]] so that the boot ROM can be disabled (leaving 64KByets of RAM).
 
 ==== Get the files ====
-First, you need to register with http://n8vem-sbc.pbworks.com so that you can access their web site. Once you are registered, log in and use the navigator to get to FPGA Emulation, CUBIX FPGA. You should find a file named fpgacubix.zip (it's about 15MBytes) and a file CUBIXfpga.zip (about 1MByte)
+First, you need to register with http://n8vem-sbc.pbworks.com so that you can access their web site. Once you are registered, log in and use the navigator to get to FPGA Emulation, CUBIX FPGA. You should find a file named fpgacubix.zip (it's about 15MBytes) and a file CUBIXfpga.zip (about 1MByte).
 
-Unzip the first one to get the file fpgacubix.img -- this is an image of the disks, to be loaded onto an SD card. Unzip the second one and locate the file s09.hex
+Unzip the first one to get the file fpgacubix.img -- this is an image of the disks, to be loaded onto an SD card.
 
-Use the PERL script from the bin/ area of this repository to generate a binary file from s09.hex:
-
-{{{
-hex2bin s09.hex  > r09sase.bin
-}}}
+From the multicomp6809/cubix area use the build_all_bin script to build r09sase.bin and cubix_autoboot.bin from the .asm files there.
 
 ==== Creating an SD card image ====
 
@@ -40,7 +36,7 @@ dd if=fpgacubix.img of=multicomp09_sd.img
 # CUBIX boot ROM
 # 2Kbytes at offset 64Mbyte
 # 64MByte is block offset 1048576 * 64/512 = 0x2.0000
-dd if=r09sase.bin of=multicomp09_sd.img obs=1M seek=64
+dd if=cubix_autoboot.bin of=multicomp09_sd.img obs=1M seek=64
 }}}
 
 ==== Transfer the image to an SDcard ====
@@ -48,6 +44,22 @@ Remember, the Multicomp SD controller only supports standard density cards (card
 
 ==== And go! ====
 Insert the SDcard and power-cycle your Multicomp. You should get the CamelForth banner. Remember that CamelForth is case-sensitive. Type CUBIX and press return. Now press b (no return needed). You should see the CUBIX prompt, an asterisk. It should all look something like this:
+
+{{{
+6809 CamelForth v1.0  25 Apr 95
+CUBIX
+
+RAM... passed
+
+CUBIX version 1.3  
+
+Copyright 1983-2005 Dave Dunfield
+All rights reserved
+
+*
+}}}
+
+An alternative (the old way of doing things, still helpful for debug) is to put r09sase.bin on the SDcard _instead of_ cubix_autoboot.bin. With this setup, typing CUBIX and pressing return takes you into a simple ROM monitor. From there, press b (no return needed) to start CUBIX. It should all look something like this:
 
 {{{
 6809 CamelForth v1.0  25 Apr 95
@@ -68,11 +80,18 @@ All rights reserved
 *
 }}}
 
+
 Now type help or read the (well-written) manuals. Note that, despite the message "ROM MONITOR", that code was actually loaded from the SDcard to RAM and executed from RAM.
 
 ==== Debug ====
-If it does not work, the first thing to check is that your SDcard is recognised. Power-cycle the Multicomp then type SDINIT and press return. If the system hangs, your card is not initialising. Either you have an incompatible card (such as an SDHC card, which Multicomp does not support) or a problem with your wiring or your FPGA image.
+If it does not work, the first thing to check is that your SDcard is recognised. Power-cycle the Multicomp (with the SDcard inserted) then type:
 
-If you get to the ROM MONITOR prompt but cannot start CUBIX (ie, the system hangs after you press 'b'), your SDcard and controller are probably working correctly. You probably have a problem in the way that you generated the image.
+{{{
+0 0 SDRD
+}}}
+
+and press return. If the system hangs, your card is not initialising. Either you have an incompatible card (such as an SDXC card, which Multicomp does not support or you are using a very old sd_controller.vhd version and an SDHC card, which used not to be supported) or a problem with your wiring or your FPGA image.
+
+If you are using the cubix_autoboot.bin image, try regenerating the SD card with the r09sase.bin image instead. With this image, if you get to the ROM MONITOR prompt but cannot start CUBIX (ie, the system hangs after you press 'b'), your SDcard and controller are probably working correctly. You probably have a problem in the way that you generated the image.
 
 If SDINIT completes without hanging but you cannot get to the ROM MONITOR prompt, you may have a problem in the way that you generated the image, or you may have a problem with your wiring or your FPGA image.
