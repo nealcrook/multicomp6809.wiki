@@ -11,10 +11,10 @@ http://www.classiccmp.org/dunfield/d6809/index.htm
 Here are step-by-step instructions. These instructions assume that you are running CamelForth as your boot ROM, and that you have my [[mk2 memory mapping unit]] so that the boot ROM can be disabled (leaving 64KByets of RAM).
 
 ==== Get the files ====
-First, you need to download some files from [[http://retrobrewcomputers.org/n8vem-pbwiki-archive/0/38291117/82425577/82645504/index.htm|the n8vem archive]]:
+First, you need to download some files from [[the n8vem archive|http://retrobrewcomputers.org/n8vem-pbwiki-archive/0/38291117/82425577/82645504/index.htm]]:
 
-* [[http://retrobrewcomputers.org/n8vem-pbwiki-archive/0/38291117/82425577/82645504/fpgacubix.zip|fpgacubix.zip]] (about 15MBytes)
-* [[http://retrobrewcomputers.org/n8vem-pbwiki-archive/0/38291117/82425577/82645504/CUBIXfpga.zip|CUBIXfpga.zip]] (about 1MByte)
+* [[fpgacubix.zip|http://retrobrewcomputers.org/n8vem-pbwiki-archive/0/38291117/82425577/82645504/fpgacubix.zip]] (about 15MBytes)
+* [[CUBIXfpga.zip|http://retrobrewcomputers.org/n8vem-pbwiki-archive/0/38291117/82425577/82645504/CUBIXfpga.zip]] (about 1MByte)
 
 Unzip the first one to get the file fpgacubix.img -- this is an image of the disks, to be loaded onto an SD card.
 
