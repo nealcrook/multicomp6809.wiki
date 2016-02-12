@@ -6,12 +6,13 @@ I modified CamelForth to run on a 6809 multicomp. It acts as the boot ROM and ca
 
 Historically, there have been many dialects of Forth, with subtle differences between them. CamelForth aims to comply with the 1994 ANS standard, also known as dpANS99a. The proper standards document is expensive, but the final draft is freely available online, for example [[here|http://lars.nocrew.org/dpans/dpans.htm]].
 
-The standard is not a good place to learn Forth. The traditional recommendation is Leo Brodie's "Starting FORTH" and an online version is available that has been updated to use ANS Forth. You can find it [[here|http://www.forth.com/starting-forth/]].
+The ANS standard is a good reference but is not a good place to learn Forth. The traditional recommendation is Leo Brodie's "Starting FORTH" and an online version is available that has been updated to use ANS Forth. You can find it [[here|http://www.forth.com/starting-forth/]]. My preferred book is FORTH: a text and reference (Kelly & Spies, 1986) which is detailed, comprehensive and technical -- but covers FORTH 79 and FORTH 83 (earlier standards) rather than ANS FORTH.
 
 There are also a few tutorials on-line, including two in the GNU Forth (gforth) documentation [[here|https://www.complang.tuwien.ac.at/forth/gforth/Docs-html/]]
 
-
 == Saving and loading code to SDcard ==
+
+I added some definitions to CamelForth to support save to and load from SDcard. They are described [[here|CamelForthSaveLoad]]
 
 == Inspecting the source code ==
 
