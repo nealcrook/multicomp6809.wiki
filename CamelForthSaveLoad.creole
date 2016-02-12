@@ -8,7 +8,8 @@ In order to run correctly on even the smallest Multicomp09 system, CamelForth is
 
 Most Multicomp09 systems (once debugged) have loads of memory. There's a very simple trick to avoid the memory restriction just described. Simply go:
 
-{code}
+{{{
 HEX 1000 ALLOT
-{code}
+}}}
 
+12Feb2016 to be continued.
