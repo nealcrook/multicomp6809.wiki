@@ -2,6 +2,17 @@ CamelForth was written by Brad Rodriguez back in 1995, and was the basis for a s
 
 I modified CamelForth to run on a 6809 multicomp. It acts as the boot ROM and can provide some of the capability of a debug aid as well as being a full programming environment in its own right.
 
+== Learning FORTH ==
+
+Historically, there have been many dialects of Forth, with subtle differences between them. CamelForth aims to comply with the 1994 ANS standard, also known as dpANS99a. The proper standards document is expensive, but the final draft is freely available online, for example [[here|http://lars.nocrew.org/dpans/dpans.htm]].
+
+The standard is not a good place to learn Forth. The traditional recommendation is Leo Brodie's "Starting FORTH" and an online version is available that has been updated to use ANS Forth. You can find it [[here|http://www.forth.com/starting-forth/]].
+
+There are also a few tutorials on-line, including two in the GNU Forth (gforth) documentation [[here|https://www.complang.tuwien.ac.at/forth/gforth/Docs-html/]]
+
+
+== Saving and loading code to SDcard ==
+
 == Inspecting the source code ==
 
 CamelForth is built through a near-magical process called meta-compilation, in which a Forth program running on one Forth compiler is used to generate a binary image -- maybe of a different Forth compiler, maybe of a different variant of the same Forth compiler. Maybe for the same architecture as the original, maybe not.
