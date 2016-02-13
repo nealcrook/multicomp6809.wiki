@@ -12,7 +12,7 @@ I have made a number of hardware and software modifications to a 6809 version of
 * [[VDU modifications]]
 * [[SD Controller modifications]]
 * [[CPU and clocking modifications]]
-* New I/O device: [[GPIO unit]] including [[Adding a RTC]
+* New I/O device: [[GPIO unit]] including [[Adding a RTC]]
 * New I/O devices: [[simple memory mapping unit]] and [[mk2 memory mapping unit]] - the latter also includes a [[Timer]] and a [[SingleStep]] unit.
 * [[camelforth]] including CamelForthSaveLoad
 * Lennart Benschop's 6809 debug monitor, [[BUGGY]]
