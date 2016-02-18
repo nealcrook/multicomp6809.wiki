@@ -112,102 +112,15 @@ MARKER ( "BAR" --) Not needed for this but handy to add now.
 
 * The parameter field of FRED holds: 
 ** 2 bytes store start-addr -- the first address used by FRED. Set once. Used in the save and also as a check during the load.
- * 2 bytes store end-addr -- the first free address when FRED was sealed. Set by the run-time effect of FRED.
- * 2 bytes link field for the newest definition -- copied from @ LATEST when FRED was sealed. Set by the run-time effect of FRED.
- * 4 bytes hold the "magic value" of "CF09" (CamelForth6809) as a sanity check.
+** 2 bytes store end-addr -- the first free address when FRED was sealed. Set by the run-time effect of FRED.
+** 2 bytes link field for the newest definition -- copied from @ LATEST when FRED was sealed. Set by the run-time effect of FRED.
+** 4 bytes hold the "magic value" of "CF09" (CamelForth6809) as a sanity check.
 
+=== FORTH Code for blob save/load ===
 
-
-12Feb2016 to be continued:
-
-* What the ALLOT does
-* MARKER
-* BLOCK files
-* BLOCK word set.. not yet implemented
-* BLOCK file set-up on Multicomp6809
-
-** Restrictions
+This code is "baked in" to the latest CamelForth ROM image but the code is included here for instruction.
 
 {{{
-An approach for saving/loading Camel code on multicomp.
--------------------------------------------------------
-
-Current ROM allocates 2K of RAM: 0-$7FF. Definitions grow from 0 upwards. Up at
-the top is the data area for ROM-defined variables, along with the data and
-subroutine stacks.
-
-A simple way of "escaping" to 2K limit is to do an ALLOT that pushes HERE beyond
-$7FF. Can then grow upwards from this address and leave the low 1K region wasted
-except for it stack usage. That still leaves 64-8-2=54KBytes of RAM so that
-should not be a problem.
-
-
-Blocks file:
-
-- SDcard start address
-- number of blocks (sectors = blocks*2)
-- initialised to 0 or to $20 (space)
-
-Q: how do we know how big it is? Maybe don't care. Caveat emptor if we access
-beyond the end.
-
-0 LOAD to get going?
-
-Q: Blocks start at 0 or 1? Check ANS.
-
-
-
-Notes:
-
-
-** Look at K&S for block-related words. And SOURCE. How to nest LOAD?
-
-
-LOAD, THRU:
-
-- how to get code line by line (no line endings) -> gforth manual says no need
-  and only \ comment is handled especially to break on 64 boundary
-- how to "nest" loads?
-- must have to know block/line/position (block/offset?) and to store that on
-  the stack to resume
-- Kelly&Spies has definitions for \ --> THRU (gforth says --> is a bad idea)
-- gforth manual has good explanation
-
-words are:
-
-SOURCE-ID
-SAVE-INPUT
-RESTORE-INPUT
-BLK - variable. 0 => input source is not a block; identified by SOURCE-ID
-BLOCK - u block puts that block in the buffer and returns address
-BUFFER - assign buffer
-modifies >IN
-
-LATEST is not a standard word.
-
-
-# SET UP FILE MAX SIZE 256k IE 0X100 BLOCKS
-# GIVING BLOCKS 0-255.
-
-TODO: ALWAYS NEED TO SKIP ABOVE THE STACK, ELSE WHEN I READ BACK
-I COULD OVERWRITE THE STACK. NEED TO KNOW WHERE RAMTOP IS TO AVOID
-THIS PROBLEM. ALSO, NEED TO READ BACK MORE CAREFULLY, NOT JUST IN
-CHUNKS OF 512B, TO GUARANTEE NOT TO OVERWRITE SOMETHING.
-
-TODO: BECAUSE TRANSIENT INPUT BUFFER IS JUST BEYOND HERE, IT
-GETS OVERWRITTEN DURING THE LOAD. CAN EVERYTHING REC0VER OK?
-HOW DOES THAT WORK FOR NORMAL COMPILATION AT HERE?
-
-TODO: BLOCK CAN GO TO FINAL CHAR ON COMMENT LINE BUT NOT ON
-NORMAL LINE; LOOKS LIKE GFORTH HAS A BUG HERE AS IT WRAPS A
-COMMENT LINE TO THE NEXT LINE
-
-GOTCHA: WHEN ADDING NEW USER VARIABLE (SCR 90) ALSO NEED
-TO CHANGE INIT TABLE VALUES *AND* SIZE (BOTH IN SCR 50/120)
-
-\ \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
-\ CODE
-
 HEX 1000 ALLOT
 
 VARIABLE BLKADRS CELL ALLOT
@@ -273,47 +186,4 @@ HEX
   LATEST @ HERE !      \ Update ..oldest link in loaded blob.
   DUP 2 + @ DP !       \ ..HERE from blob's end-addr
       4 + @ LATEST ! ; \ ..LATEST from value stored in blob
-
-
-\ TEST CODE. AIM IS TO BE >1 BLOCK WORTH OF DATA
-BLOB NEAL
-: N0 ." NOW IS THE TIME FOR ALL GOOD MEN TO COME TO THE AID OF THE PARTY" ;
-: N1 ." NOW IS THE TIME FOR ALL GOOD MEN TO COME TO THE AID OF THE PARTY" ;
-: N2 ." NOW IS THE TIME FOR ALL GOOD MEN TO COME TO THE AID OF THE PARTY" ;
-: N3 ." NOW IS THE TIME FOR ALL GOOD MEN TO COME TO THE AID OF THE PARTY" ;
-: N4 ." NOW IS THE TIME FOR ALL GOOD MEN TO COME TO THE AID OF THE PARTY" ;
-: N5 ." NOW IS THE TIME FOR ALL GOOD MEN TO COME TO THE AID OF THE PARTY" ;
-: N6 ." NOW IS THE TIME FOR ALL GOOD MEN TO COME TO THE AID OF THE PARTY" ;
-: N7 ." NOW IS THE TIME FOR ALL GOOD MEN TO COME TO THE AID OF THE PARTY" ;
-: N8 ." NOW IS THE TIME FOR ALL GOOD MEN TO COME TO THE AID OF THE PARTY" ;
-: N9 ." NOW IS THE TIME FOR ALL GOOD MEN TO COME TO THE AID OF THE PARTY" ;
-: X0 ." THE QUICK BROWN FOX JUMPS OVER THE LAZY DOGS OR SO THEY SOMETIMES CLAIM" ;
-: X1 ." THE QUICK BROWN FOX JUMPS OVER THE LAZY DOGS OR SO THEY SOMETIMES CLAIM" ;
-: X2 ." THE QUICK BROWN FOX JUMPS OVER THE LAZY DOGS OR SO THEY SOMETIMES CLAIM" ;
-: X3 ." THE QUICK BROWN FOX JUMPS OVER THE LAZY DOGS OR SO THEY SOMETIMES CLAIM" ;
-: X4 ." THE QUICK BROWN FOX JUMPS OVER THE LAZY DOGS OR SO THEY SOMETIMES CLAIM" ;
-: X5 ." THE QUICK BROWN FOX JUMPS OVER THE LAZY DOGS OR SO THEY SOMETIMES CLAIM" ;
-: X6 ." THE QUICK BROWN FOX JUMPS OVER THE LAZY DOGS OR SO THEY SOMETIMES CLAIM" ;
-: X7 ." THE QUICK BROWN FOX JUMPS OVER THE LAZY DOGS OR SO THEY SOMETIMES CLAIM" ;
-: X8 ." THE QUICK BROWN FOX JUMPS OVER THE LAZY DOGS OR SO THEY SOMETIMES CLAIM" ;
-: X9 ." THE QUICK BROWN FOX JUMPS OVER THE LAZY DOGS OR SO THEY SOMETIMES CLAIM" ;
-
-
-\ EXAMPLE LOOP CONSTRUCT THAT LOOPS 0 OR MORE TIMES (IE, TEST AT START)
-: LOO ( N -- )
-  BEGIN
-    DUP 0 <> WHILE
-    DUP .
-    1-
-  REPEAT
-;
-
-
-\ With save/load words in ROM, typical usage:
-
-restore:
-COLD HEX 1000 ALLOT 0 RDBLOB
-
-do some stuff then:
-NEAL 0 WRBLOB NEAL
 }}}
