@@ -22,9 +22,30 @@ Another convention is to use blocks in pairs with one block of the pair holding 
 
 == Using Block Files with CamelForth ==
 
-CamelForth on the multicomp6809 is set up to use 4 block files, numbered 0-3. Each of them is 256 blocks in size and therefore the set occupies 1MByte on the SDcard. It is trivial to assign more block files or to make them bigger (in fact, there is nothing here to check the size of a block file -- no check to stop you from running off the end of a block file).
+CamelForth on the multicomp6809 is set up to use 4 block files, numbered 0-3. Each of them is 256 blocks in size and therefore the set occupies 1MByte on the SDcard. It is trivial to assign more block files or to make them bigger (in fact, there is nothing here to check the size of a block file -- no check to stop you from running off the end of a block file). The SD offsets for these block files is as follows:
 
-There are a set of Standard ANS words for working with block files and with loading (compiling) source from block files. These are _not yet implemented in CamelForth_ (they are a work in progress).
+* 0x2.0800 - block file 0
+* 0x2.0A00 - block file 1
+* 0x2.0C00 - block file 2
+* 0x2.0E00 - block file 3
+
+One of these block files is selected by storing its start address into the double variable BLKADRS. After reset,
+block file 0 is selected. Select (for example) block file 3 like this:
+
+{{{
+HEX 2 BLKADRS ! E00 BLKADRS 2+ !
+}}}
+
+On a newly-created SD image, block files 0, 1, 2 will have undefined content and block file 3 will include the CamelForth source and binary image. If block file 3 has been prepared correctly, you can load and start the binary CamelForth image in that block file by typing:
+
+{{{
+SDFORTH
+}}}
+
+This can, for example, allow you to try out a new version of CamelForth without the need to reprogram the FPGA. There is one restriction to running CamelForth from RAM in this way: you cannot, from this image, swap to another image (for example, boot to FLEX or CUBIX). If you try to do so, the system will hang. There are ways that this restriction could be overcome, but there seems little benefit to be had from adopting them.
+
+
+The ANS Standard defines a set of words for working with block files and for loading (compiling) source from block files. These words are //not yet implemented in CamelForth// (they are a work in progress).
 
 However, what is provided is a mechanism for saving and loading compiled code. This mechanism allows you to save a chunk of the dictionary (representing compiled code and data) to SDcard and to load it again in a future session. The code is stored within a block file and I call the thing that you load and save a "blob".
 
