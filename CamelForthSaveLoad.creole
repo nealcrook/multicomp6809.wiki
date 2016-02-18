@@ -89,12 +89,10 @@ BLOB ( "FOO" -- )  create marker data structure for binary blob
 SDWRZ  ( sda10 blocks -- ) zero out that many 512-byte blocks on the SDcard -
                    like other SD words, assumes SDLBA2 has been run already.
 WRBLOB ( n "FOO" -- ) write binary of FOO (defined by BLOB) to the current blocks
-                   file starting at 1k block n. Error if blocks file address is
-                   FF.FFFF (not initialised by LDBLKF). Error if FOO fails magic
+                   file starting at 1k block n. Error if FOO fails magic
                    number check. Error if FOO has a byte count of 0.
 RDBLOB ( n -- )    Read binary from the current blocks file, at 1k block n, into
-                   memory starting at HERE. Error if the blocks file address is
-                   FF.FFFF (not initialised by LDBLKF). Error if the binary fails
+                   memory starting at HERE. Error if the binary fails
                    magic number check. Error if HERE does not match load address.
                    After the load, HERE and LATEST are updated so that the definitions
                    in the binary appear as though they were just compiled.
@@ -113,7 +111,7 @@ MARKER ( "BAR" --) Not needed for this but handy to add now.
 * The DOES> effect baked in to FRED references an address in the definition of BLOB. If that location has changed (eg, because BLOB is in ROM and the ROM has been modified and rebuilt), executing FRED will cause undefined behaviour. That is the purpose of FIXBLOB. FIXBLOB finds the current DOES> address of BLOB and patches FRED. FIXBLOB is not itself portable but provided it is defined alongside BLOB it will work correctly.
 
 * The parameter field of FRED holds: 
- * 2 bytes store start-addr -- the first address used by FRED. Set once. Used in the save and also as a check during the load.
+** 2 bytes store start-addr -- the first address used by FRED. Set once. Used in the save and also as a check during the load.
  * 2 bytes store end-addr -- the first free address when FRED was sealed. Set by the run-time effect of FRED.
  * 2 bytes link field for the newest definition -- copied from @ LATEST when FRED was sealed. Set by the run-time effect of FRED.
  * 4 bytes hold the "magic value" of "CF09" (CamelForth6809) as a sanity check.
