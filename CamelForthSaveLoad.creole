@@ -22,7 +22,7 @@ Another convention is to use blocks in pairs with one block of the pair holding 
 
 == Using Block Files with CamelForth ==
 
-CamelForth on the multicomp6809 is set up to use 4 block files, numbered 0-3. Each of them is 256 blocks in size and therefore the set occupies 1MByte on the SDcard. It is trivial to assign more block files or to make them bigger (in fact, there is nothing here to check the size of a block file -- no check to stop you from running off the end of a block file). The SD offsets for these block files is as follows:
+CamelForth on the multicomp6809 is set up to use 4 block files, numbered 0-3. Each of them is 256 blocks in size and therefore the set occupies 1MByte on the SDcard. It is trivial to assign more block files or to make them bigger (in fact, there is nothing here to check the size of a block file -- no check to stop you from running off the end of a block file). The SD offsets for these block files are as follows:
 
 * 0x2.0800 - block file 0
 * 0x2.0A00 - block file 1
@@ -30,7 +30,7 @@ CamelForth on the multicomp6809 is set up to use 4 block files, numbered 0-3. Ea
 * 0x2.0E00 - block file 3
 
 One of these block files is selected by storing its start address into the double variable BLKADRS. After reset,
-block file 0 is selected. Select (for example) block file 3 like this:
+block file 0 is selected. You can switch to (for example) block file 3 like this:
 
 {{{
 HEX 2 BLKADRS ! E00 BLKADRS 2+ !
