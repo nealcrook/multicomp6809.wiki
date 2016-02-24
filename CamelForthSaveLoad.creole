@@ -101,7 +101,7 @@ FRED               \ "re-seal" by writing new end-addr
 
 {{{
 BLKADRS            double variable storing sda2, sda10 of blocks file. ie:
-                   lba2 BLKADRS ! lba10 BLKADRS 2 + !
+                   lba2 BLKADRS ! lba10 BLKADRS CELL+ !
 MKBLKF ( blocks -- )  make block file (zero out that many 1k blocks on SDcard at
                    address given by BLKADRS)
 BADBLOB ( -- )     error message then QUIT or ABORT?
@@ -157,8 +157,8 @@ VARIABLE BLKADRS CELL ALLOT
 
 : BLOB LATEST @ HERE DUP CREATE , , , \ start-addr, end-addr, link-addr
   4346 , 3039 , DOES>     \ "CF09" magic number
-    DUP 2 + HERE SWAP !   \ run-time: fill in end-addr
-    4 + LATEST @ SWAP ! ; \ and link-addr
+    CELL+ DUP HERE SWAP !   \ run-time: fill in end-addr
+    CELL+ LATEST @ SWAP ! ; \ and link-addr
 
 : RMBLOB ' >BODY BADMAG DUP @ DP ! @ @ LATEST ! ;
 
@@ -178,20 +178,20 @@ HEX
 
 : WRBLOB 1 LSHIFT BLKADRS 2 + @ +
   ' >BODY BADMAG BADSIZ
-  DUP 2 + @ OVER @ - \ size in bytes
+  DUP CELL+ @ OVER @ - \ size in bytes
   9 RSHIFT 1 + \ size in 512b sd sectors
   SWAP @ SWAP
   BLKADRS @ SDLBA2 SDWRn ;
 
 : RDBLOB ( n -- ) \ read blob from block file starting at block n
-  BLKADRS @ SDLBA2 1 LSHIFT BLKADRS 2 + @ + HERE \ 1st-sector load-addr
+  BLKADRS @ SDLBA2 1 LSHIFT BLKADRS CELL+ @ + HERE \ 1st-sector load-addr
   2DUP SDRD \ load first sector.
-  HERE 2 + NFA>CFA 3 + \ PFA of blob
+  HERE CELL+ NFA>CFA 3 + \ PFA of blob
   BADMAG BADLD  \ sanity checks
   \ 1st-sector load-addr pfa
 
   \ calculate how many more sectors, then load them
-  DUP 2 + @ OVER @ - \ size in bytes
+  DUP CELL+ @ OVER @ - \ size in bytes
   9 RSHIFT \ remaining 512b sd sectors
   SWAP >R  \ 1st-sector load-addr count
   BEGIN
@@ -204,7 +204,7 @@ HEX
   DROP 2DROP R>
 
   \ stitch the blob into place
-  LATEST @ HERE !      \ Update ..oldest link in loaded blob.
-  DUP 2 + @ DP !       \ ..HERE from blob's end-addr
-      4 + @ LATEST ! ; \ ..LATEST from value stored in blob
+  LATEST    @ HERE !     \ Update ..oldest link in loaded blob.
+  CELL+ DUP @ DP !       \ ..HERE from blob's end-addr
+  CELL+     @ LATEST ! ; \ ..LATEST from value stored in blob
 }}}
