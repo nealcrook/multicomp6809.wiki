@@ -33,7 +33,7 @@ One of these block files is selected by storing its start address into the doubl
 block file 0 is selected. You can switch to (for example) block file 3 like this:
 
 {{{
-HEX 2 BLKADRS ! E00 BLKADRS 2+ !
+HEX 2 BLKADRS ! E00 BLKADRS CELL+ !
 }}}
 
 On a newly-created SD image, block files 0, 1, 2 will have undefined content and block file 3 will include the CamelForth source and binary image. If block file 3 has been prepared correctly, you can load and start the binary CamelForth image in that block file by typing:
@@ -44,10 +44,64 @@ SDFORTH
 
 This can, for example, allow you to try out a new version of CamelForth without the need to reprogram the FPGA. There is one restriction to running CamelForth from RAM in this way: you cannot, from this image, swap to another image (for example, boot to FLEX or CUBIX). If you try to do so, the system will hang. There are ways that this restriction could be overcome, but there seems little benefit to be had from adopting them.
 
+The Multicomp version of CamelForth provides 2 sets of words for working with block files. Both sets of words are layered on a set of words used to read and write the SDcard. The two sets are:
 
-The ANS Standard defines a set of words for working with block files and for loading (compiling) source from block files. These words are //not yet implemented in CamelForth// (they are a work in progress).
+* The ANS Standard set of BLOCK and BLOCK EXT words (with the exception of REFILL). These are used for listing blocks, working with buffers and loading/compiling source code from block files
+* A novel and non-standard set of words that I designed and implemented for loading and saving compiled code is block files. This mechanism allows you to save a chunk of the dictionary (representing compiled code and data) to SDcard and to load it again in a future session. The code is stored within a block file and I call the thing that you load and save a "blob".
 
-However, what is provided is a mechanism for saving and loading compiled code. This mechanism allows you to save a chunk of the dictionary (representing compiled code and data) to SDcard and to load it again in a future session. The code is stored within a block file and I call the thing that you load and save a "blob".
+== ANS Standard words ==
+
+These words should all behave as described in the ANS Standard. They are layered on a set of lower-level words that are not intended to be used directly and which will not be described here.
+
+=== Words ===
+
+{{{
+BLK ( -- a-addr)    Variable
+SCR ( -- u-addr)    Variable
+\                   Behaviour of this word is extended so that, when working with a block file, the 64-char aligned address is treated as the end of the line
+EVALUATE            Behaviour of this word is extended to store 0 in BLK.
+BLOCK ( blk -- a-addr) Return the address of a 1k buffer containing the contents of block blk. Make this buffer the Current buffer.
+BUFFER ( blk -- a-addr) Return the address of a 1k buffer assigned to block blk (contents of the buffer are undefined). Make this buffer the current buffer.
+LOAD ( blk --)      Load the specified blk (ie interpret/compile the code in that block). Note that ANS does NOT allow you to load block 0.
+THRU ( blk1 blk2 --) Load a range of blocks blk1..blk2 inclusive. Note that ANS does NOT allow you to load block 0.
+SAVE-BUFFERS ( --)  Save any buffers marked as Modified, then mark them as unmodified.
+FLUSH ( --)         Save any buffers marked as Modified, then mark them as Unassigned.
+UPDATE ( --)        Mark the Current buffer as Modified.
+EMPTY-BUFFERS ( --) Mark all buffers as Unassigned (thereby discarding the contents of any Modified buffers)
+LIST ( blk --)      Display the content of block blk as 16 lines of 64 characters
+}}}
+
+== Implementation details ==
+
+The BLOCK and BLOCK EXT words make use of 4 1Kbyte memory buffers which are explicitly used by the BLOCK and BUFFER words and implicitly used by words like LOAD, THRU, LIST. These buffers have many of the semantics of a write-back cache:
+
+* Each buffer is in one of 3 states: Unassigned, Assigned-Clean, Modified (= Assigned-Dirty)
+* Each buffer that is Assigned is associated with a specified block in the current block file
+* When access to a block is desired, BLOCK or BUFFER is used to assign a buffer to that block. First, a check is made to see if the block is already associated with a buffer. If that check fails, a check is made for an unassigned buffer that can be assigned to the block. If that check fails, an assigned buffer is reassigned to the block (writing its contents back to the block file first, if it is marked as Modified). A round-robin (least-recently assigned) rule is used for selecting which buffer to reassign.
+* The fact of their being 4 buffers is an implementation detail that should be transparent to any use of the BLOCK and BLOCK EXT words. Providing >1 buffer merely provides a performance improvement.
+* The buffers are assigned to the top of memory: $C000-$CFFF.
+
+=== Tutorial ===
+
+A typical block file containing source will contain a "load screen" as screen 1. A "load screen" is code that loads the remainder of the screens. For example, for a section of code contained in screens 3-14 the load screen might look like this:
+
+{{{
+\ Load screen for whizz-bang Editor (WBE)
+\ to load this code type "1 LOAD". Then, to start the editor
+\ type WBE
+DECIMAL 3 14 THRU
+}}}
+
+So you might do this:
+
+{{{
+0 LIST
+1 LIST \\ should see that this is a "load screen"
+1 LOAD
+}}}
+
+
+== The blob load/save mechanism ==
 
 === Design goals for the blob save/load mechanism ===
 
