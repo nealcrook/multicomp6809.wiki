@@ -1,4 +1,4 @@
-This discusses various CamelForth internals and works up to a description of a set of words that can be used to save and load compiled code. This description assumes that you have worked through a FORTH tutorial and have a vague idea what's going on!
+This discusses various CamelForth internals and works up to a description of a set of words that can be used to load/compile code and to load/save compiled code. This description assumes that you have worked through a FORTH tutorial and have a vague idea what's going on!
 
 == CamelForth memory map ==
 
