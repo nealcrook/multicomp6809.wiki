@@ -27,7 +27,7 @@ To learn about it and then type:
 
 {{{
 1 LOAD
-}}{
+}}}
 
 To load it and add its capabilities to your system. Then type:
 
