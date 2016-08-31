@@ -11,7 +11,7 @@ Here's the code: https://github.com/nealcrook/multicomp6809/blob/master/flex/mul
 
 The disk driver code accepts a drive number and track/sector number and converts it into a 24-bit block address on the SD card. The drive number is used to select a hard-wired base block address (ie, the SD block address that identifies the first sector of the image for that disk). The track/sector number are used to compute an offset from the base address. The conversion is performed by the subroutine LDSDADRS which is common to both read and write operations.
 
-{{{
+[[[
 **************************************************************
 * HELPER SUBROUTINE LDSDADRS
 *
@@ -25,7 +25,7 @@ The disk driver code accepts a drive number and track/sector number and converts
 * B: SECTOR
 * RETURN WITH SDCONTROLLER SDLBA0-2 REGISTERS SET UP
 * CAN DESTROY A,B,CC.
-}}}
+]]]
 
 
 
