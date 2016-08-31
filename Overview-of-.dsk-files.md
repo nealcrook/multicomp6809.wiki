@@ -11,35 +11,27 @@ Here's the code: https://github.com/nealcrook/multicomp6809/blob/master/flex/mul
 
 The disk driver code accepts a drive number and track/sector number and converts it into a 24-bit block address on the SD card. The drive number is used to select a hard-wired base block address (ie, the SD block address that identifies the first sector of the image for that disk). The track/sector number are used to compute an offset from the base address. The conversion is performed by the subroutine LDSDADRS which is common to both read and write operations.
 
-[[[
-**************************************************************
-* HELPER SUBROUTINE LDSDADRS
-*
-* SET SDLBA2 SDLBA1 SDLBA0 FOR NEXT SD OPERATION
-* DISK GEOMETRY IS HARD-CODED. ASSUMED TO USE 72 SECTORS PER TRACK
-* AND TO HAVE THE SAME NUMBER ON TRACK 0.
-* CONVERT FROM TRACK, SECTOR TO BLOCK AND ADD TO THE START BLOCK.
-* COMPUTE LBA0 + 256*LBA1 + 256*256*LBA2 + A*72 + B - 1
-*
-* A: TRACK
-* B: SECTOR
-* RETURN WITH SDCONTROLLER SDLBA0-2 REGISTERS SET UP
-* CAN DESTROY A,B,CC.
-]]]
-
-
+`**************************************************************`
+`* HELPER SUBROUTINE LDSDADRS`
+`*`
+`* SET SDLBA2 SDLBA1 SDLBA0 FOR NEXT SD OPERATION`
+`* DISK GEOMETRY IS HARD-CODED. ASSUMED TO USE 72 SECTORS PER TRACK`
+`* AND TO HAVE THE SAME NUMBER ON TRACK 0.`
+`* CONVERT FROM TRACK, SECTOR TO BLOCK AND ADD TO THE START BLOCK.`
+`* COMPUTE LBA0 + 256*LBA1 + 256*256*LBA2 + A*72 + B - 1`
+`*`
+`* A: TRACK`
+`* B: SECTOR`
+`* RETURN WITH SDCONTROLLER SDLBA0-2 REGISTERS SET UP`
+`* CAN DESTROY A,B,CC.`
 
 To take a .DSK file and put it onto SD card, there are 3 important factors:
 
-1/ the .DSK file must be of the correct geometry. If you need to change the geometry, use the tool flex_vfs (https://github.com/nealcrook/multicomp6809/blob/master/flex/flex_vfs) to create a blank disk of the correct geometry, load a disk of any arbitrary geometry and then copy all the files from one to the other.
+1. the .DSK file must be of the correct geometry. If you need to change the geometry, use the tool flex_vfs (https://github.com/nealcrook/multicomp6809/blob/master/flex/flex_vfs) to create a blank disk of the correct geometry, load a disk of any arbitrary geometry and then copy all the files from one to the other.
 
-2/ the .DSK file must be padded. The SD card uses 512byte blocks and rather than packing 2 FLEX sectors into 1 SD block my driver only uses half of each block. Use the script flex_disk_manip or flex_vfs to do this padding. The result is an image exactly 2x the size of the original
+2. the .DSK file must be padded. The SD card uses 512byte blocks and rather than packing 2 FLEX sectors into 1 SD block my driver only uses half of each block. Use the script flex_disk_manip or flex_vfs to do this padding. The result is an image exactly 2x the size of the original
 
-3/ the .DSK file must be placed at the correct location (offset) on the SD card. My FLEX disk driver supports 4 "drives" each of which has a fixed/hard-coded block start address on the SD card.
-
-
-
-
+3. the .DSK file must be placed at the correct location (offset) on the SD card. My FLEX disk driver supports 4 "drives" each of which has a fixed/hard-coded block start address on the SD card.
 
 Steps 2 and 3 are taken care of in the script https://github.com/nealcrook/multicomp6809/blob/master/bin/create_sd_image.
 
