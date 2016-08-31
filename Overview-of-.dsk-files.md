@@ -11,19 +11,21 @@ Here's the code: https://github.com/nealcrook/multicomp6809/blob/master/flex/mul
 
 The disk driver code accepts a drive number and track/sector number and converts it into a 24-bit block address on the SD card. The drive number is used to select a hard-wired base block address (ie, the SD block address that identifies the first sector of the image for that disk). The track/sector number are used to compute an offset from the base address. The conversion is performed by the subroutine LDSDADRS which is common to both read and write operations.
 
-`**************************************************************`
-`* HELPER SUBROUTINE LDSDADRS`
-`*`
-`* SET SDLBA2 SDLBA1 SDLBA0 FOR NEXT SD OPERATION`
-`* DISK GEOMETRY IS HARD-CODED. ASSUMED TO USE 72 SECTORS PER TRACK`
-`* AND TO HAVE THE SAME NUMBER ON TRACK 0.`
-`* CONVERT FROM TRACK, SECTOR TO BLOCK AND ADD TO THE START BLOCK.`
-`* COMPUTE LBA0 + 256*LBA1 + 256*256*LBA2 + A*72 + B - 1`
-`*`
-`* A: TRACK`
-`* B: SECTOR`
-`* RETURN WITH SDCONTROLLER SDLBA0-2 REGISTERS SET UP`
-`* CAN DESTROY A,B,CC.`
+````
+**************************************************************
+* HELPER SUBROUTINE LDSDADRS
+*
+* SET SDLBA2 SDLBA1 SDLBA0 FOR NEXT SD OPERATION
+* DISK GEOMETRY IS HARD-CODED. ASSUMED TO USE 72 SECTORS PER TRACK
+* AND TO HAVE THE SAME NUMBER ON TRACK 0.
+* CONVERT FROM TRACK, SECTOR TO BLOCK AND ADD TO THE START BLOCK.
+* COMPUTE LBA0 + 256*LBA1 + 256*256*LBA2 + A*72 + B - 1
+*
+* A: TRACK
+* B: SECTOR
+* RETURN WITH SDCONTROLLER SDLBA0-2 REGISTERS SET UP
+* CAN DESTROY A,B,CC.
+````
 
 To take a .DSK file and put it onto SD card, there are 3 important factors:
 
@@ -35,9 +37,54 @@ To take a .DSK file and put it onto SD card, there are 3 important factors:
 
 Steps 2 and 3 are taken care of in the script https://github.com/nealcrook/multicomp6809/blob/master/bin/create_sd_image.
 
-That script combines all the separate images for all the different OS that can be run from a single SD card. It is OK if some images are missing when you run it (they will generate errors but the images that are present will work correctly)
+The offsets on the SDcard for the four disk images are established by four sets of "magic numbers" which must be consistent between the disk driver code and the `create_sd_image` script. Here are the magic numbers in the disk driver code:
 
+````
+* MULTICOMP-SPECIFIC DATA AREA.
+*
+* FOR MULTICOMP, EACH DRIVE IMAGE STARTS AT A SPECIFIED BASE
+* (BLOCK) ADDRESS ON THE SD CARD. THE BASE ADDRESS IS A 24-BIT
+* VALUE, WHICH IS USE TO LOAD THE HARDWARE ADDRESS REGISTERS
+* LBA2, LBA1, LBA0.
+*
+* THE TRIPLET MUST BE CORRECT FOR DRIVE0 IN ORDER FOR THE
+* SYSTEM TO BOOT. SINCE THE FLEX LOADER ALSO HAS THIS
+* INFORMATION, IT *COULD* BE PATCHED IN BY THAT PROGRAM PRIOR
+* TO PASSING CONTROL TO FLEX.
+*
+* AN LBA2 VALUE OF $FF IS USED TO INDICATE "NO DISK PRESENT"
+* AND TO CAUSE AN ERROR IF "DRIVE" ATTEMPTS TO SELECT IT.
+*                  LBA2 LBA1 LBA0
+SDDRV0         FCB $02, $20, $00 DRIVE0, SYSTEM DRIVE.
+SDDRV1         FCB $02, $38, $00 DRIVE1,
+SDDRV2         FCB $02, $50, $00 DRIVE2,
+SDDRV3         FCB $02, $68, $00 DRIVE3,
+````
+
+And here are the magic numbers in the `create_sd_image` script (snipped for brevity)
+
+````
+# Drive 0: FLEX system disk
+# (Allow) 3MBytes at offset 68MByte
+# 68MByte is block offset 1048576 * 68/512 = 0x2.2000
+dd if=multicomp09_flex.img of=multicomp09_sd.img obs=1M seek=68
+
+# Drive 1
+# (Allow) 3MBytes at offset 71MByte
+# 71MByte is block offset 1048576 * 71/512 = 0x2.3800
+dd if=flex_drive1.img of=multicomp09_sd.img obs=1M seek=71
+
+# Drive 2
+# (Allow) 3MBytes at offset 74MByte
+# 74MByte is block offset 1048576 * 74/512 = 0x2.5000
+dd if=flex_drive2.img of=multicomp09_sd.img obs=1M seek=74
+
+# Drive 3
+# (Allow) 3MBytes at offset 77MByte
+# 77MByte is block offset 1048576 * 77/512 = 0x2.6800
+dd if=flex_drive3.img of=multicomp09_sd.img obs=1M seek=77
+````
+
+The function of the `create_sd_image` script is to combine all the separate images for all the different OS that can be run from a single SD card. It is OK if some images are missing when you run it (they will generate errors but the images that are present will work correctly).
 
 See also https://github.com/nealcrook/multicomp6809/wiki/manipulating-FLEX-.dsk-files  and http://www.waveguide.se/?article=reading-flex-disk-images
-
-
