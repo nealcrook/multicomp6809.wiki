@@ -23,7 +23,7 @@ All of my work has been done using the Linux version of Quartus. It should all w
 
 # Background/Overview
 
-
+TODO UUT DUT testbench
 
 # Setup
 
@@ -70,11 +70,23 @@ If the compilation was successful, the messages should look like this: [[Multico
 
 ## Recompiling after a design change
 
-TODO
+If there is a setup error you will probably have to close and restart the simulator. However, if there is an RTL error you can edit/save the RTL (eg, using the Quartus editor) and recompile without the need to restart the simulator.
+
+To recompile, mouse1-click in the Transcript window and press the up-arrow key to recall the previous command (you didn't type it; it was provided by Quartus when it launched the simulator). It should look like this:
+
+````
+do MicrocomputerPCB_run_msim_rtl_vhdl.do
+````
+
+The command language used by the simulator is TCL. Scripts conventionally have the extension ".do" and are sometimes referred to as "do-files". The file ````MicrocomputerPCB_run_msim_rtl_vhdl.do```` was created automatically by Quartus and it references all of the files that make up the design together with appropriate libraries. The command "do" invokes a script. Press return and the compilation will be re-run.
+
+As an alternative to pressing up-arrow, typo "do " (d o space). You will see syntax hints appear. Type "M" (shift m). You will see command completion options appear. Use the arrow keys  or mouse wheel/button-1 to select the "MicrocomputerPCB_run_msim_rtl_vhdl.do" and press return.
 
 ## Elaboration
 
-TODO
+When you have compiled successfully, you can elaborate the design. Identify the window labelled "Library". Within that window, identify the item named "work" and mouse1-click on the ````+```` to expand it. Once expanded, you should see an item within it named "microcomputer", which is of type Entity. Mouse1-double-click on that ato elaborate "microcomputer" which is our simulation top-level or device-under-test (DUT).
+
+If the elaboration was successful, the Transcript window should show a set of messages (in blue) look like this: [[Multicomp elaboration log]]
 
 ## Simulation
 
