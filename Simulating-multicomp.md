@@ -52,7 +52,7 @@ multicomp/MicrocomputerPCB/simulation/modelsim     |  |
 multicomp/MicrocomputerPCB/simulation/ROMS      ---+  |
 multicomp/MicrocomputerPCB/simulation/Components   ---+
 ````
-In the ````modelsim/```` directory, create the two files ````start_sim.do```` and ````multicomp_wave.do```` -- see resources below.
+In the ````modelsim/```` directory, create the two files ````multicomp_sim.do```` and ````multicomp_wave.do```` -- see resources below.
 
 # First simulation
 
@@ -92,11 +92,21 @@ As before, you can see what command caused this behaviour (and repeat it directl
 
 ## Simulation
 
-TODO
+Select the Transcript window and type this command at the ModelSim> prompt:
+
+````do multicomp_wave.do````
+
+This should bring up a waveform display. Select the Transcript window a second time and type this command at the ModelSim> prompt:
+
+````do multicomp_sim.do````
+
+This command applies reset and clock and allows simulation time to proceed. After a few seconds, the Transcript window should issue the ModelSim> prompt again. Select the Waveform window and explore. Try to make sense of what's going on. The design is coming out of reset and starting to execute from ROM. Observe:
+
+TODO describe some stuff to look at.
 
 # Writing a test program
 
-TODO
+TODO no RAM with external build (so no stack) can do external RAM write but not read. See Fear of the Unknown.
 
 # Inspecting the design using the waveform viewer
 
@@ -108,4 +118,4 @@ TODO
 
 # Resources
 
-TODO start_sim.do```` and ````multicomp_wave.do`
+TODO multicomp_sim.do```` and ````multicomp_wave.do`
