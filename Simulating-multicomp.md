@@ -23,20 +23,75 @@ All of my work has been done using the Linux version of Quartus. It should all w
 
 # Background/Overview
 
+
+
 # Setup
+
+Your file structure should look like this:
+
+````
+multicomp/
+multicomp/Components/
+multicomp/ROMS
+multicomp/MicrocomputerPCB
+multicomp/MicrocomputerPCB/simulation
+multicomp/MicrocomputerPCB/simulation/modelsim
+````
+
+On your machine, the directory shown as "multicomp" may have a different name. The "modelsim" directory may not exist; if it does not exist, use ````mkdir```` to create it.
+
+Alongside the "modelsim" directory, use ````ln -s```` to create soft links named ROMS and Components which link to the real directories (````multicomp/Components```` and ````multicomp/ROMS```` respectively) so that the structure looks like this:
+
+````
+multicomp/
+multicomp/Components/                         <-------+
+multicomp/ROMS                                <----+  |
+multicomp/MicrocomputerPCB                         |  | Soft links
+multicomp/MicrocomputerPCB/simulation              |  |
+multicomp/MicrocomputerPCB/simulation/modelsim     |  |
+multicomp/MicrocomputerPCB/simulation/ROMS      ---+  |
+multicomp/MicrocomputerPCB/simulation/Components   ---+
+````
+In the ````modelsim/```` directory, create the two files ````start_sim.do```` and ````multicomp_wave.do```` -- see resources below.
 
 # First simulation
 
+Simulation is a 3-stage process. First, you must _compile_ the design components. Second you must _elaborate_ the design and finally you can _simulate_. For a C programmer these three steps are analagous to compiling, linking an executing a multi-source-file program.
+
 ## Compilation
+
+Start Quartus and open the project MicrocomputerPCB. Select the menu item ````Tools->Run Simulation Tool->RTL Simuation````. After a few seconds, the simulator window should appear. It's labelled "Modelsim ALTERA STARTER EDITION".
+
+Within the simulator window there are multiple other windows. You can resize, undock them etc, etc. but don't do that now; leave them the way they are. You should see that the bottom window, along the whole width of the parent window, is labelled "Transcript" and there should be some messages scrolling up for a few seconds, finally followed by the "ModelSim>" prompt. That was the compilation process.
+
+If you see a lot of text in red, that an indication that something went wrong; you need to scroll up through the messages, find out what went wrong and fix it.
+
+If the compilation was successful, the messages should look like this: [[Multicomp compilation log]]
 
 ## Recompiling after a design change
 
+TODO
+
 ## Elaboration
+
+TODO
 
 ## Simulation
 
+TODO
+
 # Writing a test program
+
+TODO
 
 # Inspecting the design using the waveform viewer
 
+TODO
+
 # Source-code debugging
+
+TODO
+
+# Resources
+
+TODO start_sim.do```` and ````multicomp_wave.do`
