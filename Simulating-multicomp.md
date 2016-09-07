@@ -88,6 +88,8 @@ When you have compiled successfully, you can elaborate the design. Identify the 
 
 If the elaboration was successful, the Transcript window should show a set of messages (in blue) look like this: [[Multicomp elaboration log]]
 
+As before, you can see what command caused this behaviour (and repeat it directly at the ModelSim> prompt) by pressing the up-arrow key. This should show that the command was: ````vsim work.microcomputer````.
+
 ## Simulation
 
 TODO
