@@ -7,6 +7,7 @@ I have made a number of hardware and software modifications to a 6809 version of
 * [[Projects]]
 
 * [[Multicomp Construction]]
+* [[Simulating multicomp]]
 * [[Debugging]]
 * [[Altara hints and kinks]]
 * [[VDU modifications]]
