@@ -133,6 +133,9 @@ The facility is now baked-in and working in the latest version of BUGGY. Here is
 
 === Waveforms ===
 
-Here is a simulation
+Here is a simulation:
 
 {{https://github.com/nealcrook/multicomp6809/blob/master/photos/nmi_sstep.png|NMI simulation waveform}}
+
+This is a PNG file - you can find it here: https://github.com/nealcrook/multicomp6809/blob/master/photos/nmi_sstep.png (it doesn't seem possible to zoom in on the WIKI view).
+
