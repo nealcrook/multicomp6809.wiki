@@ -130,3 +130,9 @@ The facility is now baked-in and working in the latest version of BUGGY. Here is
 0115 2073 00                         FCB $00   * PCH        20
 0116 2074 00                         FCB $00   * PCL        5B (205A incremented)
 }}}
+
+=== Waveforms ===
+
+Here is a simulation
+
+{{https://github.com/nealcrook/multicomp6809/blob/master/photos/nmi_sstep.png|NMI simulation waveform}}
