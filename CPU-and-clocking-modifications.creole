@@ -5,9 +5,15 @@ I made some edits to the VHDL for the 6809 processor to make it more friendly to
 
 The modified version is in multicomp/Components/MC6809p/cpu09p.vhd -- to use it, copy the MC6809p folder to the Components folder of your project tree, and add it to the file list in the Altara tools.
 
-Another clocking change that I made was to clock the processor on the input (50MHz) clock rather than a divided clock, and to use the HOLD input to control the clock rate (enable the clock one-in-5 cycles to give an effective clock frequency of 10MHz).
+Another clocking change that I made was to clock the processor on the input (50MHz) clock rather than a divided clock, and to use the HOLD input to control the clock rate.
 
-The 6809 does not perform an external (memory) access on every cycle; it spends some clocks performing internal operations. The only reason for slowing the processor down is to allow it to access the external memory device. If there is no external access being performed, there is no reason to slow it down. The VMA output indicates when a memory access is being performed. The state machine that generates HOLD for the clock gating also looks at VMA, and runs a shorter (2, 50MHz cycles) cycle for internal operations. The net speed is therefore somewhat more than 10MHz.
+The 6809 does not perform a memory access on every cycle; it spends some clocks performing internal operations. The output VMA indicates when the 6809 is performing a memory access. For example, the data sheet shows that the instruction ORA with extended addressing takes 3 bytes and 5 cycles. That means, for the 5 clock cycles, three will present a valid address (VMA=1) and the remaining 2 are internal operations of the CPU (VMA=0). Of course, in this case the three cycles are (1) opcode (2) address high (3) address low.
+
+The clock control logic tracks VMA and runs the 6809 fast when it is performing internal operations (VMA=0) and slow when it is performing bus accesses (accesses to I/O or to on-FPGA RAM/ROM or to off-FPGA memory).
+
+From a timing point of view, it is only necessary to run the 6809 slow for off-FPGA memory accesses. The clock control logic could track both VMA and the address in order to achieve this. However, the additional complexity is not justified: I/O cycles are not performance-critical, on-FPGA RAM is only used in trivial system and on-FPGA ROM is disabled after boot except for a FORTH-only environment.
+
+Running the 6809 "fast" involves asserting HOLD one clock in two, to give an effective clock rate of 50/2=25MHz. Running it "slow" involves asserting HOLD for 4 clocks in 5, to give an effective clock rate of 50/5=10MHz. The net effective clock rate is somewhere between the two frequencies, depending upon the code stream being executed.
 
 The final changes I made in this area of the design were to create control signals for the external RAM straight from the clocking state machine (to get better timing that could be achieved by gating them with clocks), and to generate a read strobe and write strobe for use on all of the internal devices.
 
