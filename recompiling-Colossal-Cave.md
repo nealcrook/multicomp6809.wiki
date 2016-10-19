@@ -25,4 +25,8 @@ Instead, you need to do this:
 +++ 1.advent
 ````
 
-On a system with the default clocking setup (5-cycle VMA=1 access, 4-cycle VMA=0 access: i.e., nominal 10MHz operation), I timed the compilation at 3min 1sec. With high-speed RAMs and a fixed 2-cycle access (i.e., 25MHz operation), the compilation time was reported to be 1min 50sec.
+## Benchmarks
+
+On a system with the default clocking setup (50MHz, 5-cycle VMA=1 access, 4-cycle VMA=0 access: i.e., 6809 running at a nominal 10MHz), I timed the compilation at 3min 1sec.
+
+On a system with high-speed RAMs, a 90MHz (PLL-derived) clock and fixed 2-cycle access (i.e., 6809 running at 45MHz), the compilation time was reported to be 1min 50sec.
