@@ -1,8 +1,6 @@
 This page lists the files on the FLEX system disk, multicomp_flex.img. It attempts to group the files by application.
 
-## Known programs
-
-These files provide the FLEX operating system Utility Command Set and are described in the FLEX User's Manual:
+## The FLEX operating system Utility Command Set (refer to the FLEX User's Manual)
 
          APPEND.CMD       t05,s17 - t05,s19    3 sectors 06-27-97
             ASN.CMD       t01,s33 - t01,s33    1 sectors 06-27-97
@@ -33,7 +31,7 @@ These files provide the FLEX operating system Utility Command Set and are descri
 - The users manual also describes NEWDISK.CMD but this needs to be customised per system and is not applicable to a system with virtual disks like multicomp.
 - There is (currently) no print support and so the P and QCHECK commands will not work.
 
-These files provide the FLEX operating system itself:
+## The FLEX operating system itself
 
            FLEX.SYS       t41,s49 - t41,s70   22 sectors 07-17-97
           PRINT.SYS       t23,s61 - t23,s61    1 sectors 06-27-97
@@ -41,34 +39,34 @@ These files provide the FLEX operating system itself:
            FLEX.COR       t37,s65 - t38,s14   22 sectors 06-27-97
          ERRORS.SYS     r t01,s39 - t01,s71   33 sectors 06-27-97
 
-These files are used for bootstrapping FLEX support on multicomp09 (see descriptions elsewhere on the WIKI). Once the system is up and running they can be deleted:
+## Files for bootstrapping FLEX support on multicomp09 (see descriptions elsewhere on the WIKI). Once the system is up and running they can be deleted:
 
              SD.BIN       t41,s23 - t41,s23    1 sectors 07-17-97
            CONS.BIN       t41,s24 - t41,s24    1 sectors 07-17-97
 
-These files are part of TSC BASIC and/or XBASIC:
+## TSC BASIC and/or XBASIC:
 
           BASIC.CMD       t36,s71 - t37,s54   56 sectors 06-27-97
          XBASIC.CMD       t17,s71 - t19,s04   78 sectors 06-27-97
        RENUMBER.CMD       t23,s32 - t23,s33    2 sectors 06-27-97
 
-These files are part of TSC XBASIC precompiler:
+## TSC XBASIC precompiler:
 
             XPC.CMD       t23,s62 - t24,s14   25 sectors 06-27-97
 
-These files are part of TSC Mnemonic (Absolute) Assembler:
+## TSC Mnemonic (Absolute) Assembler:
 
            ASMB.CMD       t22,s52 - t23,s27   48 sectors 06-27-97
 
-These files are part of TSC Debugger:
+## TSC Debugger:
 
           DEBUG.CMD       t21,s50 - t22,s22   45 sectors 06-27-97
 
-These files are part of TSC Flex Editor, aka TEDIT:
+## TSC FLEX Editor, aka TEDIT:
 
            EDIT.CMD       t22,s24 - t22,s51   28 sectors 06-27-97
 
-These files are part of TSC 6809 Flex Diagnostics:
+## TSC 6809 FLEX Diagnostics:
 
        CONVERGE.CMD       t43,s19 - t43,s22    4 sectors 03-25-80
         DYNAMIC.CMD       t43,s23 - t43,s25    3 sectors 03-25-80
@@ -87,13 +85,13 @@ These files are part of TSC 6809 Flex Diagnostics:
        UNDELETE.CMD       t44,s03 - t44,s09    7 sectors 03-25-80
        VALIDATE.CMD       t44,s10 - t44,s16    7 sectors 03-25-80
 
-These files are part of TSC 6809 Relocating assembler and associated loader and library manager:
+## TSC 6809 Relocating assembler and associated loader and library manager:
 
         RELASMB.CMD       t44,s17 - t45,s09   65 sectors 05-04-84
         LIB-GEN.CMD       t45,s10 - t45,s21   12 sectors 05-04-84
           LLOAD.CMD       t45,s22 - t45,s50   29 sectors 05-04-84
 
-These files are part of the INTROL-C COMPILER:
+## The INTROL-C COMPILER:
 
             ICC.CMD       t05,s55 - t06,s53   71 sectors 06-27-97
              C1.CMD       t06,s54 - t08,s40  131 sectors 06-27-97
@@ -115,7 +113,9 @@ FCNTL.H is identical to FLEX.H (and refers to itself as "flex.h" in its header c
 
 TODO: which are the library files for the INTROL C compiler? Are the other .h files from INTROL or from elsewhere?
 
-These files are part of (version 27.0:0 of) the McCosh C compiler (the final 3 .C files are just examples; useful for checking that the compiler is installed properly):
+## The McCosh C compiler
+
+This is version 27.0:0. The final 3 .C files are just examples; useful for checking that the compiler is installed properly.
 
              CC.CMD       t45,s51 - t45,s57    7 sectors 12-17-85
           CPREP.CMD       t45,s58 - t46,s35   50 sectors 12-17-85
@@ -136,19 +136,19 @@ These files are part of (version 27.0:0 of) the McCosh C compiler (the final 3 .
         FAHRCEL.C         t55,s06 - t55,s06    1 sectors 03-25-86
              WC.C         t55,s07 - t55,s17   11 sectors 03-25-86
 
-These files are part of the CEDRIC screen-based editor:
+## The CEDRIC screen-based editor:
 
             CED.CMD       t19,s37 - t19,s60   24 sectors 06-27-97
 
 (there should also be a CED-CNFG.TXT)
 
-These files are part of the DYNAMITE Disassembler:
+## The DYNAMITE Disassembler:
 
        DYNAMITE.CMD       t36,s30 - t36,s64   35 sectors 06-27-97
        DISLBL00.BIN       t36,s65 - t36,s67    3 sectors 06-27-97
        DISLBL09.BIN       t36,s68 - t36,s70    3 sectors 06-27-97
 
-These files are part of ??:
+## The STYLO (??) Editor/Word-processor
 
           STYLO.CMD       t03,s40 - t04,s56   89 sectors 06-27-97
         STYHLP1.TXT       t04,s57 - t04,s59    3 sectors 06-27-97
@@ -158,7 +158,7 @@ These files are part of ??:
         STYHLP5.TXT       t04,s66 - t04,s67    2 sectors 06-27-97
         STYHLP6.TXT       t04,s68 - t04,s70    3 sectors 06-27-97
 
-These files are part of the Bud Pass CSC Assembler/compiler suite:
+## The Bud Pass CSC Assembler/compiler suite
 
            XREF.CMD       t27,s11 - t27,s21   11 sectors 06-27-97
          CSCZ80.CMD       t29,s52 - t31,s06   99 sectors 06-27-97
@@ -172,7 +172,7 @@ These files are part of the Bud Pass CSC Assembler/compiler suite:
          S1XREF.CMD       t32,s65 - t33,s14   22 sectors 06-27-97
          S3TOS2.CMD       t33,s15 - t33,s45   31 sectors 06-27-97
 
-These files are part of the Bud Pass CSC Super Sleuth:
+# The Bud Pass CSC Super Sleuth disassembler
 
          SLEUTH.CMD       t20,s70 - t21,s49   52 sectors 06-27-97
 
@@ -182,6 +182,7 @@ These files are part of the Bud Pass CSC Super Sleuth:
             REM.CMD       t60,s32 - t60,s34    3 sectors 10-20-16
 
 - REM.CMD is a "no-op". It can be used in exec files as a way of introducing comments (if you know of a better method than this, please let me know)
+
 
        VARIABLE.CMD       t33,s46 - t34,s01   28 sectors 06-27-97
 
