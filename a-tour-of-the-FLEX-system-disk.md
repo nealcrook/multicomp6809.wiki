@@ -1,5 +1,7 @@
 This page lists the files on the FLEX system disk, multicomp_flex.img. It attempts to group the files by application.
 
+## Known programs
+
 These files provide the FLEX operating system Utility Command Set and are described in the FLEX User's Manual:
 
          APPEND.CMD       t05,s17 - t05,s19    3 sectors 06-27-97
@@ -14,7 +16,6 @@ These files provide the FLEX operating system Utility Command Set and are descri
            JUMP.CMD       t24,s16 - t24,s16    1 sectors 06-27-97
            LINK.CMD       t05,s06 - t05,s06    1 sectors 06-27-97
            LIST.CMD       t05,s22 - t05,s24    3 sectors 06-27-97
-        NEWDISK.CMD       t29,s38 - t29,s46    9 sectors 06-27-97
               O.CMD       t02,s15 - t02,s17    3 sectors 06-27-97
               P.CMD       t02,s12 - t02,s14    3 sectors 06-27-97
           PRINT.CMD       t24,s17 - t24,s18    2 sectors 06-27-97
@@ -175,8 +176,7 @@ These files are part of the Bud Pass CSC Super Sleuth:
 
          SLEUTH.CMD       t20,s70 - t21,s49   52 sectors 06-27-97
 
-
-Miscellaneous of various/unknown origin:
+## Miscellaneous of various/unknown origin:
 
             REM.C         t60,s26 - t60,s27    2 sectors 10-20-16
             REM.CMD       t60,s32 - t60,s34    3 sectors 10-20-16
@@ -245,7 +245,7 @@ Miscellaneous of various/unknown origin:
 
 - The BUGGY debug monitor.
 
-Unknown programs:
+## Unknown programs:
 
          WINDRV.CMD       t01,s31 - t01,s32    2 sectors 06-27-97
          WINASN.CMD       t02,s02 - t02,s06    5 sectors 06-27-97
@@ -267,7 +267,7 @@ Irrelevant files (I should remove them):
 
 - something to do with print spooling
 
-The following programs have unknown functions
+## More unknown programs
 
             VER.CMD       t05,s33 - t05,s36    4 sectors 06-27-97
         MODEM69.CMD       t05,s40 - t05,s54   15 sectors 06-27-97
