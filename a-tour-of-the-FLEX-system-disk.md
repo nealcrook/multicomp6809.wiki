@@ -172,7 +172,7 @@ This is version 27.0:0. The final 3 .C files are just examples; useful for check
          S1XREF.CMD       t32,s65 - t33,s14   22 sectors 06-27-97
          S3TOS2.CMD       t33,s15 - t33,s45   31 sectors 06-27-97
 
-# The Bud Pass CSC Super Sleuth disassembler
+## The Bud Pass CSC Super Sleuth disassembler
 
          SLEUTH.CMD       t20,s70 - t21,s49   52 sectors 06-27-97
 
