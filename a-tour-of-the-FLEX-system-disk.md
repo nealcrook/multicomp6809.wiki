@@ -1,7 +1,7 @@
 This page lists the files on the FLEX system disk, multicomp_flex.img. It attempts to group the files by application.
 
 These files provide the FLEX operating system Utility Command Set and are described in the FLEX User's Manual:
-````
+
          APPEND.CMD       t05,s17 - t05,s19    3 sectors 06-27-97
             ASN.CMD       t01,s33 - t01,s33    1 sectors 06-27-97
           BUILD.CMD       t24,s15 - t24,s15    1 sectors 06-27-97
@@ -27,19 +27,19 @@ These files provide the FLEX operating system Utility Command Set and are descri
          VERIFY.CMD       t05,s37 - t05,s37    1 sectors 06-27-97
         VERSION.CMD       t24,s24 - t24,s24    1 sectors 06-27-97
            XOUT.CMD       t24,s25 - t24,s26    2 sectors 06-27-97
-````
+
 - The users manual also describes STARTUP.TXT but there is no default version of that file on the disk.
 - The users manual also describes NEWDISK.CMD but this needs to be customised per system and is not applicable to a system with virtual disks like multicomp.
 - There is (currently) no print support and so the P and QCHECK commands will not work.
 
 These files provide the FLEX operating system itself:
-````
+
            FLEX.SYS       t41,s49 - t41,s70   22 sectors 07-17-97
           PRINT.SYS       t23,s61 - t23,s61    1 sectors 06-27-97
               P.COR       t25,s58 - t25,s60    3 sectors 06-27-97
            FLEX.COR       t37,s65 - t38,s14   22 sectors 06-27-97
          ERRORS.SYS     r t01,s39 - t01,s71   33 sectors 06-27-97
-````
+
 These files are used for bootstrapping FLEX support on multicomp09 (see descriptions elsewhere on the WIKI). Once the system is up and running they can be deleted:
 
              SD.BIN       t41,s23 - t41,s23    1 sectors 07-17-97
@@ -106,10 +106,11 @@ These files are part of the INTROL-C COMPILER:
            FLEX.H         t15,s72 - t16,s21   22 sectors 06-27-97
          SETJMP.H         t16,s22 - t16,s22    1 sectors 06-27-97
            LIBC.R         t16,s53 - t17,s70   90 sectors 06-27-97
+          FCNTL.H         t16,s31 - t16,s52   22 sectors 06-27-97
 
 The INTROL manual notes that the stdio.h flex.h and setjmp.h files should have lower-case names, but they do not on this disk; they may need renaming.
 
-The disk also contains FCNTL.H which is identical to FLEX.H (and refers to itself as "flex.h" in its header comments)
+FCNTL.H is identical to FLEX.H (and refers to itself as "flex.h" in its header comments)
 
 TODO: which are the library files for the INTROL C compiler? Are the other .h files from INTROL or from elsewhere?
 
@@ -175,7 +176,12 @@ These files are part of the Bud Pass CSC Super Sleuth:
          SLEUTH.CMD       t20,s70 - t21,s49   52 sectors 06-27-97
 
 
-Miscellaneous of unknown origin:
+Miscellaneous of various/unknown origin:
+
+            REM.C         t60,s26 - t60,s27    2 sectors 10-20-16
+            REM.CMD       t60,s32 - t60,s34    3 sectors 10-20-16
+
+- REM.CMD is a "no-op". It can be used in exec files as a way of introducing comments (if you know of a better method than this, please let me know)
 
        VARIABLE.CMD       t33,s46 - t34,s01   28 sectors 06-27-97
 
@@ -235,6 +241,10 @@ Miscellaneous of unknown origin:
 
 - Disk sector read/write utility
 
+          BUGGY.CMD       t42,s61 - t43,s18   30 sectors 08-24-97
+
+- The BUGGY debug monitor.
+
 Unknown programs:
 
          WINDRV.CMD       t01,s31 - t01,s32    2 sectors 06-27-97
@@ -257,10 +267,10 @@ Irrelevant files (I should remove them):
 
 - something to do with print spooling
 
+The following programs have unknown functions
 
             VER.CMD       t05,s33 - t05,s36    4 sectors 06-27-97
         MODEM69.CMD       t05,s40 - t05,s54   15 sectors 06-27-97
-          FCNTL.H         t16,s31 - t16,s52   22 sectors 06-27-97
            FIND.CMD       t19,s05 - t19,s36   32 sectors 06-27-97
          MODEM9.CMD       t20,s12 - t20,s69   58 sectors 06-27-97
              PR.CMD       t23,s39 - t23,s60   22 sectors 06-27-97
@@ -291,4 +301,5 @@ Irrelevant files (I should remove them):
         MEMTEST.CMD       t37,s55 - t37,s55    1 sectors 06-27-97
          WINFMT.CMD       t37,s56 - t37,s63    8 sectors 06-27-97
         WINPARK.CMD       t37,s64 - t37,s64    1 sectors 06-27-97
-          BUGGY.CMD       t42,s61 - t43,s18   30 sectors 08-24-97
+
+
