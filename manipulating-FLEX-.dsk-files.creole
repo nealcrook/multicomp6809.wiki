@@ -4,7 +4,7 @@
 * The PERL script sd_image2flex_dsk in the bin/ area of this repository
 * The PERL script flex_disk_manip in the flex/ area of this repository
 
-==== Recipes ====
+==== Introduction to flex_vfs ====
 The script flex_vfs provides a command-line environment within which you can manipulate FLEX .dsk files of arbitrary geometries; it should superceed all of the functionality of the other tools mentioned here. It is currently in "beta" (not so well-tested) as the others. More on this tool below.
 
 If you have an SDcard image that contains the image of a FLEX disk, you can extract it using the sd_image2flex_dsk script. This script performs the reverse of the process that was used to insert the file into the SDcard image: first, it extracts an .img file then it processes the file with flex_disk_manip to bisect each 512-byte block into a 256-byte sector, creating a .dsk file.
@@ -13,7 +13,7 @@ Use flex_disk_manip -help to see what it can do. For example, use -dir -info to 
 
 Compile the cmd2bin.c and flextract.c programs. Use -h on each of them to get help. Refer to the author's article for more detailed examples.
 
-==== flex_vfs ====
+==== Example flex_vfs session ====
 
 From within flex_vfs, you can move files between disks of any geometry, copy, delete, etc. This means (eg)  that you can copy files from any disk image to the 1474560-byte images expected by my 6809 multicomp FLEX port. Here is an example session. Note the extensive build-in help text.
 {{{
@@ -67,4 +67,26 @@ Type help <command name> or help <topic> for more help.
 flex_vfs: exit
 }}}
 
-Please keep a backup of any file!! This is in beta-test. Let me know if you find any errors. Some of the commands are not implemented yet, but the essential stuff is there.
+=== Cookbook: use flex_vfs to create a new system disk ===
+
+=== Experimental 'import' command ===
+
+The latest version of flex_vfs (Nov 2106) in github has an import command:
+
+````
+flex_vfs: mount 0 test.dsk
+flex_vfs: import 0 ../*.C
+````
+
+etc.
+
+see "help import" for details.
+
+This command is currently only half-baked, beware the following caveats:
+
+1/ It ONLY does raw import at the moment
+2/ It does not check for pre-existing file of the same name. You must delete any such file before import - otherwise you will get 2 files with the same name (at which point FLEX will find the older one). If you do find yourself in this situation, just DELETE the file - the older one will be deleted and the newer one with become visible.
+
+Both on the list to be fixed.
+
+Please keep a backup of any .dsk file before you mess with it!! flex_vfs is in beta-test. Let me know if you find any errors, or if you have requests for additional functionality.
