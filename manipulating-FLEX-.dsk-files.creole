@@ -120,6 +120,21 @@ flex_vfs: link 2.FLEX.SYS         -- patch boot sector to reference FLEX.SYS sta
 flex_vfs: exit
 }}}
 
+=== Copying Random Access Files ===
+
+Files that are shown in directory listings with the R attribute are Random Access Files. The most common example is ERRORS.SYS - an optional but useful file that turns FLEX error codes into textual messages.
+
+The TSC "diagnostic utilities manual" explains that these files have 2 sectors at the start which contain a file sector map. This file sector map contains absolute track/sector references. Therefore, when a random access file is copied, the map becomes invalid (assuming the file occupies a different sequence of sectors on the destination disk). I'm not sure whether/how the FLEX COPY.CMD copes with this (I took a quick look at the code but could not see anything to handle it). flex_vfs does //not// cope with it - it copies the file sector map unchanged.
+
+In order to make the random access file usable, you need to rebuild the file sector map. You can do this from within FLEX using the COPYR utility that is on the system disk. For example, if you need to fix up a copy of CLIB.LIB:
+
+````
++++COPYR CLIB.LIB CLIB2.LIB
++++DELETE CLIB.LIB
++++RENAME CLIB2.LIB CLIB.LIB
+```
+This is rather annoying. The format of the file sector map is described in some detail but these files are not common enough for it to be worth coding up the rebuild algorithm within flex_vfs (if you disagree, feel free to send me the code!).
+
 === Experimental 'import' command ===
 
 The latest version of flex_vfs (Nov 2106) in github has an import command:
