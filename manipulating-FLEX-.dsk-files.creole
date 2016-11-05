@@ -30,19 +30,24 @@ flex_vfs allows manipulation of up to 4 virtual drives, numbered 0 through 3.
 Each drive can be associated with a file on the host filesystem. Files
 can be copied between virtual drives or transferred between virtual drives
 and the host filesystem. Virtual drives can be inspected and manipulated.
+
 Commands are:
 
     mount      - associate disk image with virtual drive number
-    clone      - make copy of virtual drive (optional format conversion)
-    info       - report virtual drives currently mounted
     umount     - disconnect disk image from drive number
+    info       - report virtual drives currently mounted
+    clone      - make copy of virtual drive (optional format conversion)
     new        - create new empty disk image (optional geometry specification)
     copy       - copy file(s) from one virtual drive to another
-    label      - change disk label
+    label      - change disk label/volume number/creation date
+    type       - view file from virtual drive (optional format conversion)
     export     - copy file from virtual drive to local file system (optional format conversion)
     import     - copy file from local file system to virtual drive (optional format conversion)
+    date       - set date
     dir        - directory of virtual drive
+    hdir       - directory of local file system
     delete     - delete file(s) from virtual drive
+    truncate   - delete sector(s) from file(s) from virtual drive
     link       - patch boot sector on virtual drive
     fix        - perform low-level edit on virtual drive
     rdboot     - copy boot sector from virtual drive
@@ -51,14 +56,14 @@ Commands are:
     check      - check integrity of virtual drive
     scrub      - null out deleted file names and unused sectors
     repair     - repair virtual drive
+    uppercase  - treat all Flex file specifiers as upper-case
     exit       - unmount all mounted drives and leave flex_vfs
     quit       - synonym for exit
     help       - this is it.
 
-Other help topics: comments formats scripts
+Other help topics: comments formats scripts conversions
 
 Type help <command name> or help <topic> for more help.
-
 flex_vfs: exit
 }}}
 
