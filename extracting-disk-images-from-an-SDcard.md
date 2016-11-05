@@ -1,4 +1,4 @@
-An SDcard image for Multicomp6809 is created (as described [[creating an SDcard for FLEX|here]]) by manipulating multiple disk images and then bolting them together. Sometimes you want to do the opposite: extract one or more disk images from an SDcard image.
+An SDcard image for Multicomp6809 is created (as described [[here|creating an SDcard for FLEX]]) by manipulating multiple disk images and then bolting them together. Sometimes you want to do the opposite: extract one or more disk images from an SDcard image.
 
 The first thing to note is that you only need to do this "extract" if you created something on the disk whilst running Flex (or whichever operating system) and you want to retain it. For example, having recompiled Adventure under Flex you might want to keep the compiled version on the "golden" version of the disk (the version that's used to generate the SDcard image).
 
