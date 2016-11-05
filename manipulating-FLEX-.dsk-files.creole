@@ -137,7 +137,7 @@ This is rather annoying. The format of the file sector map is described in some 
 
 === Experimental 'import' command ===
 
-The latest version of flex_vfs (Nov 2106) in github has an import command:
+The latest version of flex_vfs (Nov 2016) in github has an import command:
 
 {{{
 flex_vfs: mount 0 test.dsk
