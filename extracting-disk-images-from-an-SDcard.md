@@ -1,6 +1,6 @@
 An SDcard image for Multicomp6809 is created (as described [[here|creating an SDcard for FLEX]]) by manipulating multiple disk images and then bolting them together. Sometimes you want to do the opposite: extract one or more disk images from an SDcard image.
 
-The first thing to note is that you only need to do this "extract" if you created something on the disk whilst running Flex (or whichever operating system) and you want to retain it. For example, having recompiled Adventure under Flex you might want to keep the compiled version on the "golden" version of the disk (the version that's used to generate the SDcard image).
+The first thing to note is that you only need to do this "extract" if you created something on the disk whilst running FLEX (or whichever operating system) and you want to retain it. For example, having recompiled Adventure under FLEX you might want to keep the compiled version on the "golden" version of the disk (the version that's used to generate the SDcard image).
 
 The script to extract disk images from an SDcard image is in the repository as bin/sd_image_extract and looks like this:
 
@@ -142,10 +142,10 @@ dd if=$SDFILE of=fuzixfs.dsk_extracted ibs=512 obs=512 skip=200704 count=65535
 rm -f tmp.img
 ````
 
-If you haven't modified anything on the disk image from within Flex, the extracted and original images should be identical -- for example, you can diff multicomp09_flex.dsk and flex_drive0.dsk_extracted and see that they are identical. They are also (of course) the same size -- so you can infer that they are the same non-doubled-up format.
+If you haven't modified anything on the disk image from within FLEX, the extracted and original images should be identical -- for example, you can diff multicomp09_flex.dsk and flex_drive0.dsk_extracted and see that they are identical. They are also (of course) the same size -- so you can infer that they are the same non-doubled-up format.
 
 Then, if you rename flex_drive0.dsk_extracted to multicomp09_flex.dsk it will become the new "golden" image and, when you create_sd_image and start FLEX using the new image, instead of a "clean" drive you will see one that contains your changes.
 
 I recommend, though, that you don't change drive0 (multicomp09_flex.dsk) but create eg, drive1 with your own collection of stuff; that will make it easier for you to upgrade to newer versions of my system disk as they become available. If you do have suggestions for changes or additions to drive0, please let me know.
 
-See also: 
+See also: [[a tour of the FLEX system disk]]
