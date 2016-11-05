@@ -185,3 +185,5 @@ Similarly, NITROS9 floppy disk driver uses a block size of 512 bytes (unless you
 You can't just mount the card and copy the .img file - that would subsume the .img file within the file system on the SD card. Instead, you need the SD card to hold a literal binary copy of the .img. The traditional way to do this in Linux is to use dd. On Windows, "RAWRITE32" is probably the thing to use. Grant's original multicomp SD controller only supported standard density cards (cards of 2GByte capacity or less). The latest RTL im my repository supports both SDSC and SDHC cards so that restriction no longer applies.
 
 The motivation for supporting SDHC is that 2GByte cards aren't easy to come by any more in the high street. If you need one, and can't find one in an old phone or Nintendo, they are (still) readily available on ebay.
+
+See also: [[extracting disk images from an SDcard]]
