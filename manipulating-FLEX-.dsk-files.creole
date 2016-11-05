@@ -73,10 +73,10 @@ flex_vfs: exit
 
 The latest version of flex_vfs (Nov 2106) in github has an import command:
 
-````
+{{{
 flex_vfs: mount 0 test.dsk
 flex_vfs: import 0 ../*.C
-````
+}}}
 
 etc.
 
@@ -88,5 +88,7 @@ This command is currently only half-baked, beware the following caveats:
 2/ It does not check for pre-existing file of the same name. You must delete any such file before import - otherwise you will get 2 files with the same name (at which point FLEX will find the older one). If you do find yourself in this situation, just DELETE the file - the older one will be deleted and the newer one with become visible.
 
 Both on the list to be fixed.
+
+If you import a text file, start out with it having DOS line endings. From within FLEX, open the imported file in EDIT (the TSC editor) and write it out again (w to write then s to save). You will end up with a text file with the line endings sorted out and with standard FLEX compression. None of this will be necessary once I have completed the implementation.
 
 Please keep a backup of any .dsk file before you mess with it!! flex_vfs is in beta-test. Let me know if you find any errors, or if you have requests for additional functionality.
