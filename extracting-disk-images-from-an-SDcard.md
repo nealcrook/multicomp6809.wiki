@@ -1,10 +1,10 @@
-An SDcard image for Multicomp6809 is created (as described [[here]]) by manipulating multiple disk images and then bolting them together. Sometimes you want to do the opposite: extract one or more disk images from an SDcard image.
+An SDcard image for Multicomp6809 is created (as described [[creating an SDcard for FLEX|here]]) by manipulating multiple disk images and then bolting them together. Sometimes you want to do the opposite: extract one or more disk images from an SDcard image.
 
 The first thing to note is that you only need to do this "extract" if you created something on the disk whilst running Flex (or whichever operating system) and you want to retain it. For example, having recompiled Adventure under Flex you might want to keep the compiled version on the "golden" version of the disk (the version that's used to generate the SDcard image).
 
 The script to extract disk images from an SDcard image is in the repository as bin/sd_image_extract and looks like this:
 
-{{{
+````
 #!/bin/sh
 #
 # given an SDcard image file for multicomp, created by
@@ -140,7 +140,7 @@ dd if=$SDFILE of=fuzixfs.dsk_extracted ibs=512 obs=512 skip=200704 count=65535
 
 # tidy up
 rm -f tmp.img
-}}}
+````
 
 If you haven't modified anything on the disk image from within Flex, the extracted and original images should be identical -- for example, you can diff multicomp09_flex.dsk and flex_drive0.dsk_extracted and see that they are identical. They are also (of course) the same size -- so you can infer that they are the same non-doubled-up format.
 
