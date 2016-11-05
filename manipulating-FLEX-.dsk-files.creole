@@ -69,6 +69,57 @@ flex_vfs: exit
 
 === Cookbook: use flex_vfs to create a new system disk ===
 
+This recipe creates a new disk image named 'mydisk.dsk' and copies the minimum set of files from the multicomp09_flex.dsk image necessary to make the new disk into a bootable system disk. 
+
+{{{
+flex_vfs: mount 0 multicomp09_flex.dsk
+flex_vfs: new mydisk.dsk
+flex_vfs: mount 1 mydisk.dsk
+flex_vfs: copy 0.FLEX.SYS 1
+flex_vfs: rdboot 0
+flex_vfs: wrboot 1
+flex_vfs: link 1.FLEX.SYS
+flex_vfs: exit
+}}}
+
+If you want to do anything useful with the new disk you may want to copy files like DIR.CMD etc. to the new disk as well.
+
+=== Cookbook: use flex_vfs to make an existing disk image bootable on Multicomp6809 ===
+
+This recipe makes an existing disk image (named 'mydisk.dsk') into a system disk that will boot on Multicomp6809.
+
+{{{
+flex_vfs: mount 0 multicomp09_flex.dsk
+flex_vfs: mount 1 mydisk.dsk
+flex_vfs: copy 0.FLEX.SYS 1
+flex_vfs: rdboot 0
+flex_vfs: wrboot 1
+flex_vfs: link 1.FLEX.SYS
+flex_vfs: exit
+}}}
+
+Caveats:  I did not make the disk driver cope with different disk geometries so the only disks you can do this to are 80-track 72-sector disks. For any other geometry, use the next recipe
+
+=== Cookbook: use flex_vfs to make a copy of an existing disk image and make it bootable on Multicomp6809 ===
+
+This recipe starts with an existing disk image (named 'existing.dsk') and makes a version of it that is bootable on Multicomp6809, even if the existing disk image uses a different geomety. The final image is named 'mydisk.dsk' and 
+this recipe also uses the multicomp09_flex.dsk - as the source of the system/boot files. 
+
+(text that starts '--' is a comment - do not type it)
+
+{{{
+flex_vfs: mount 0 multicomp09_flex.dsk
+flex_vfs: mount 1 DISK10.DSK
+flex_vfs: new mydisk.dsk          -- defaults result in the correct geometry
+flex_vfs: mount 2 mydisk.dsk      -- blank disk of the correct geometry
+flex_vfs: copy 1.*.* 2            -- might include a "bad" FLEX.SYS so..
+flex_vfs: copy 0.FLEX.SYS 2       -- ..the order is important. This is the Multicomp version
+flex_vfs: rdboot 0
+flex_vfs: wrboot 2                -- copy the boot sector
+flex_vfs: link 2.FLEX.SYS         -- patch boot sector to reference FLEX.SYS start track/sector
+flex_vfs: exit
+}}}
+
 === Experimental 'import' command ===
 
 The latest version of flex_vfs (Nov 2106) in github has an import command:
