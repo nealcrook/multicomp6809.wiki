@@ -1,6 +1,6 @@
 This page aims to be a one-stop programming guide to Multicomp6809. All of technical information here can also be found in various header-files but it is convenient to combine it in one place.
 
-== Memory Map ==
+# Memory Map
 
 After reset, the low 56KBytes of the address space contains RAM and the upper 8Kbytes contains ROM. There is a 16-byte slot stolen from near the top of the ROM space, which is used for I/O. Because the ROM continues to the top of the address space, it provides the reset vector and other exception vectors after reset. The memory map looks like this:
 
@@ -23,7 +23,7 @@ After reset, the low 56KBytes of the address space contains RAM and the upper 8K
      $FFFF---->
 ````
 
-== I/O Space ==
+# I/O Space
 
 The I/O devices are implemented in the following hardware blocks:
 
@@ -140,10 +140,10 @@ MMUDAT         EQU $FFDF
 ````
 
 
-=== LEDs ===
+# LEDs
 
 
-=== Interrupts ===
+# Interrupts
 
 IRQ is driven from the timer/uart interrupt
 
@@ -152,10 +152,10 @@ FIRQ is tied off (permanently negated)
 NMI is driven from the single-step logic.
 
 
-=== PS2/VGA Display ===
+## PS2/VGA Display
 Provides minimum 6850 compatibility.
 
-=== UART ===
+## UART
 Provides minimum 6850 compatibility and a fixed baud rate of 115200bd.
 
 ````
@@ -170,7 +170,7 @@ Rx int en | Tx control (INT/RTS) | Tx control (RTS) | ignored | ignored | ignore
            always 0 (no parity)    n/a        n/a
 ````
 
-=== GPIO ===
+## GPIO
 
 The software interface is through 2 read/write registers, usually decoded
 at the following addresses:
@@ -210,7 +210,7 @@ More can be added easily, FPGA resources permitting.
 
 After reset, GPIOADR=0, all DDR*=0 (output) all DAT*=0 (output low).
 
-=== SD Controller ===
+## SD Controller
 
 SD registers 0-4 are in address space $FFD8-$FFDC.
 
@@ -286,11 +286,11 @@ SD registers 0-4 are in address space $FFD8-$FFDC.
  All you need is the "Part 1 Physical Layer Simplified Specification"
 ````
 
-=== MMU ===
+## MMU
 
--- OVERVIEW OF MMU OPERATION
--- =========================
---
+### OVERVIEW OF MMU OPERATION
+
+````
 -- The 6809 can address 64KBytes of memory directly, through a 16-bit address
 -- bus. This will be referred to as the "logical address space". The MMU
 -- considers the logical address space as 8, 8KByte blocks. Address bits
@@ -335,10 +335,11 @@ SD registers 0-4 are in address space $FFD8-$FFDC.
 --
 -- At reset, the MMU is disabled (giving a 1-1 mapping) but the
 -- mapping registers themselves are NOT reset.
---
--- MMU PROGRAMMING INTERFACE
--- =========================
---
+````
+
+### MMU PROGRAMMING INTERFACE
+
+````
 -- The software interface is through 2 write-only registers that
 -- occupy unused addresses in the SDCARD address space:
 -- $FFDE MMUADR
@@ -398,24 +399,25 @@ SD registers 0-4 are in address space $FFD8-$FFDC.
 -- after execution of a single instruction (see SINGLE STEP, below)
 --
 -- Remember, these two registers are WRITE-ONLY!
---
+````
 
-=== TIMER ===
+## TIMER
 
--- The timer provides a regular interrupt 50 times a second by dividing
--- down the 50MHz master input clock.
---
--- The programming interface is a single r/w register:
--- $FFDD TIMER
---
--- The behaviour of this register is designed to allow simple and efficient
--- software handling of the interrupt.
--- At reset, the timer is disabled and the interrupt is deasserted.
--- bit[1] is read/write, timer enable.
--- bit[7] is read/write-1-to-clear, interrupt.
---
--- In an ISR the timer can be serviced by performing an INC on its address
---
+The timer provides a regular interrupt 50 times a second by dividing down the 50MHz master input clock. The programming interface is a single r/w register:
+
+````
+$FFDD TIMER
+````
+
+The behaviour of this register is designed to allow simple and efficient software handling of the interrupt.
+
+* At reset, the timer is disabled and the interrupt is deasserted.
+* bit[1] is read/write, timer enable.
+* bit[7] is read/write-1-to-clear, interrupt.
+
+In an ISR the timer can be serviced by performing an INC on its address.
+
+````
 -- Read  Write  Comment
 --  n/a   $02   Enable timer
 --  $00   $01   Timer was and remains disabled. N=0.
@@ -426,7 +428,7 @@ SD registers 0-4 are in address space $FFD8-$FFDC.
 --              N=1.
 ````
 
-=== Single Step ===
+### Single Step
 
 Single-step is controlled by the NMI bit (bit4) in the MMUADR register (see MMU section above)
 
@@ -443,4 +445,3 @@ the E (entire) bit set. Now execute (exactly) this code sequence:
 The RTI restores the application context from the system stack. The NMI is generated on the first instruction executed at the recovered PC, so that this instruction executes to completion and then the processor stacks the application context and continues execution at the address indicated by the NMI exception vector.
 
 The NMI service routine can perform the same code sequence to do another single step.
-
