@@ -174,28 +174,24 @@ status reg
 
 ## GPIO
 
-The software interface is through 2 read/write registers, decoded at the following addresses:
+The GPIO unit uses an indirection mechanism so that its 2 read/write I/O addresses can be used to access a larger set of control registers:
 ````
-$FFD6 GPIOADR
-$FFD7 GPIODAT
+$FFD6 GPIOADR - specifies the register to access
+$FFD7 GPIODAT - provides data read/write to selected register
 ````
-GPIOADR specifies the register to access. GPIODAT provides data read/write to selected register.
 
-Using a 16-bit store you can generate an atomic register select/data write.
-There is no equivalent mechanism for reads. Therefore, if any ISR ever
-accesses a GPIO register, you must bracket any GPIO register operations
-with disable/enable of interrupts. It's probably safest simply to never
-access GPIO within an ISR.
+Using a 16-bit store you can generate an atomic register select/data write. There is no equivalent mechanism for reads. Therefore, if any ISR ever accesses a GPIO register, you must bracket any GPIO register operations
+with disable/enable of interrupts. It's probably safest simply to never access GPIO within an ISR.
 
 For each group of physical pins there are 2 registers in GPIO:
 
-* The odd register is the data direction register
-* The even register is the data register.
+* The odd register is the data direction register (DDRn).
+* The even register is the data register (DATn).
 
 * A 0 in the data direction register marks the bit as an output, and a 1 marks it as an input (mnemonic: 0utput, 1nput).
 * A write to the data register sends the write data to the pin for each bit that is an output
 * A read from the data register samples the pin for each bit that is an input, and returns the last value written for each bit that is an output.
-* When you switch a pin from input to output, it will immediately assume the value that was most recently written to it.
+* When you switch a pin from input to output, it immediately assumes the value that was most recently written to it.
 
 After reset, GPIOADR=0, all DDR*=0 (output) all DAT*=0 (output low).
 
