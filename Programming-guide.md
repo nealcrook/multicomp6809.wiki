@@ -200,10 +200,10 @@ For each group of physical pins there are 2 registers in GPIO:
 The following registers are implemented:
 
 ````
--- 0 DAT0 bits [2:0]
--- 1 DDR1 bits [2:0]
--- 2 DAT2 bits [7:0]
--- 3 DDR3 bits [7:0]
+0 DAT0 bits [2:0]
+1 DDR1 bits [2:0]
+2 DAT2 bits [7:0]
+3 DDR3 bits [7:0]
 ````
 
 More can be added easily, FPGA resources permitting. 
@@ -214,7 +214,7 @@ After reset, GPIOADR=0, all DDR*=0 (output) all DAT*=0 (output low).
 
 SD registers 0-4 are in address space $FFD8-$FFDC.
 
-`
+````
  Address Register
     0    SDDATA        read/write data
     1    SDSTATUS      read
