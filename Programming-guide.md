@@ -174,14 +174,12 @@ status reg
 
 ## GPIO
 
-The software interface is through 2 read/write registers, usually decoded
-at the following addresses:
+The software interface is through 2 read/write registers, decoded at the following addresses:
 ````
 $FFD6 GPIOADR
 $FFD7 GPIODAT
 ````
-GPIOADR specifies the register to access. GPIODAT provides data read/write
-to selected register.
+GPIOADR specifies the register to access. GPIODAT provides data read/write to selected register.
 
 Using a 16-bit store you can generate an atomic register select/data write.
 There is no equivalent mechanism for reads. Therefore, if any ISR ever
@@ -199,7 +197,9 @@ For each group of physical pins there are 2 registers in GPIO:
 * A read from the data register samples the pin for each bit that is an input, and returns the last value written for each bit that is an output.
 * When you switch a pin from input to output, it will immediately assume the value that was most recently written to it.
 
-The following registers are implemented:
+After reset, GPIOADR=0, all DDR*=0 (output) all DAT*=0 (output low).
+
+Four registers are implemented (more can be added easily, FPGA resources permitting):
 
 ````
 0 DAT0 bits [2:0]
@@ -207,10 +207,6 @@ The following registers are implemented:
 2 DAT2 bits [7:0]
 3 DDR3 bits [7:0]
 ````
-
-More can be added easily, FPGA resources permitting. 
-
-After reset, GPIOADR=0, all DDR*=0 (output) all DAT*=0 (output low).
 
 ## SD Controller
 
@@ -273,18 +269,14 @@ To read a 512-byte block from the SDCARD:
 * Wait until SDSTATUS=0x80 (ensures previous cmd has completed)
 * Write SDLBA0, SDLBA1 SDLBA2 to select block index to read from
 * Write 0 to SDCONTROL to issue read command
-* Loop 512 times:
-** Wait until SDSTATUS=0xE0 (read byte ready, block busy)
-** Read byte from SDDATA
+* Loop 512 times: Wait until SDSTATUS=0xE0 (read byte ready, block busy), Read byte from SDDATA
 
 To write a 512-byte block to the SDCARD:
 
 * Wait until SDSTATUS=0x80 (ensures previous cmd has completed)
 * Write SDLBA0, SDLBA1 SDLBA2 to select block index to write to
 * Write 1 to SDCONTROL to issue write command
-* Loop 512 times:
-** Wait until SDSTATUS=0xA0 (block busy)
-** Write byte to SDDATA
+* Loop 512 times: Wait until SDSTATUS=0xA0 (block busy), Write byte to SDDATA
 
 At HW level each data transfer is 515 bytes: a start byte, 512 data bytes, 2 CRC bytes. CRC need not be valid in SPI mode, *except* for CMD0.
 
@@ -414,14 +406,14 @@ The behaviour of this register is designed to allow simple and efficient softwar
 In an ISR the timer can be serviced by performing an INC on its address.
 
 ````
--- Read  Write  Comment
---  n/a   $02   Enable timer
---  $00   $01   Timer was and remains disabled. N=0.
---  $02   $03   Timer was and remains enabled, no interrupt. N=0.
---  $80   $81   Timer was and remains disabled, old pending interrupt cleared.
---              N=1.
---  $82   $83   Timer was and remains enabled,  old pending interrupt cleared.
---              N=1.
+Read  Write  Comment
+ n/a   $02   Enable timer
+ $00   $01   Timer was and remains disabled. N=0.
+ $02   $03   Timer was and remains enabled, no interrupt. N=0.
+ $80   $81   Timer was and remains disabled, old pending interrupt cleared.
+             N=1.
+ $82   $83   Timer was and remains enabled,  old pending interrupt cleared.
+             N=1.
 ````
 
 ### Single Step
