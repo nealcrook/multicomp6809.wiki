@@ -288,120 +288,111 @@ SD registers 0-4 are in address space $FFD8-$FFDC.
 
 ## MMU
 
-### OVERVIEW OF MMU OPERATION
+### Overview of MMU Operation
+
+The 6809 can address 64KBytes of memory directly, through a 16-bit address
+bus. This will be referred to as the "logical address space". The MMU
+considers the logical address space as 8, 8KByte blocks. Address bits
+[15:13] identify a logical block number (0-7, 8 in total).
+
+Up to 1MByte of RAM is supported, referred to as the "physical
+address space" and needing 20-bit address bus. Address bits [19:13]
+identify a physical block number (0-127, 128 in total).
+
+Within the MMU, 6809 address lines [15:13] are used to index a
+programmable look-up table. Each entry in the table holds a physical
+block number, which is driven out as address lines/chip selects to RAM.
+
+There are 16 entries in the table, arranged in two groups of 8. A register
+bit "TR" is used to select which group is used. This allows software to
+switch rapidly between two sets of mappings.
+
+To program a table entry you first select the table entry using a write
+to one register then select the physical physical block number for that
+entry using a write to another register. These two operations can be
+combined into a single 16-bit write.
+
+Each physical block can be write-protected so that it acts like ROM.
+
+Logical block 7 ($D000-FFFF) acts differently in three ways:
+
+* The boot ROM sits in this block, overlaying any RAM that is mapped
+there. The ROM is enabled after reset but can be disabled by a register write.
+* The multicomp I/O is decoded in this block, in address range
+$FFD0-$FFDF. The I/O is always present. If you map ROM to this
+block, accesses to ROM are ignored and I/O is accessed instead.
+If you map RAM to this block, write accesses go to I/O and to
+RAM (ie, the RAM locations at $FFD0-$FFDF are corrupted).
+* When the "Fixed RAM Top" (FRT) is enabled, the address range
+$FE00-FFCF, $FFE0-$FFFF are *always* mapped to physical RAM
+block 7. This 256byte region is the "vector page" on the COCO
+(interrupted here by the I/O space). This special mapping is
+performed for both reads and writes. Furthermore, when this
+mapping is enabled, I/O writes will corrupt the associated
+locations in physical RAM block 7, regardless of what RAM block
+is mapped into logical block 7.
+
+At reset, the MMU is disabled (giving a 1-1 mapping) but the
+mapping registers themselves are NOT reset.
+
+### MMU Programming Interface
+
+The software interface is through 2 write-only registers that occupy unused addresses in the SDCARD address space:
 
 ````
--- The 6809 can address 64KBytes of memory directly, through a 16-bit address
--- bus. This will be referred to as the "logical address space". The MMU
--- considers the logical address space as 8, 8KByte blocks. Address bits
--- [15:13] identify a logical block number (0-7, 8 in total).
---
--- Up to 1MByte of RAM is supported, referred to as the "physical
--- address space" and needing 20-bit address bus. Address bits [19:13]
--- identify a physical block number (0-127, 128 in total).
---
--- Within the MMU, 6809 address lines [15:13] are used to index a
--- programmable look-up table. Each entry in the table holds a physical
--- block number, which is driven out as address lines/chip selects to RAM.
---
--- There are 16 entries in the table, arranged in two groups of 8. A register
--- bit "TR" is used to select which group is used. This allows software to
--- switch rapidly between two sets of mappings.
---
--- To program a table entry you first select the table entry using a write
--- to one register then select the physical physical block number for that
--- entry using a write to another register. These two operations can be
--- combined into a single 16-bit write.
---
--- Each physical block can be write-protected so that it acts like ROM.
---
--- Logical block 7 ($D000-FFFF) acts differently in three ways:
--- 1. The boot ROM sits in this block, overlaying any RAM that is mapped
---    there. The ROM is enabled after reset but can be disabled by a
---    register write.
--- 2. The multicomp I/O is decoded in this block, in address range
---    $FFD0-$FFDF. The I/O is always present. If you map ROM to this
---    block, accesses to ROM are ignored and I/O is accessed instead.
---    If you map RAM to this block, write accesses go to I/O and to
---    RAM (ie, the RAM locations at $FFD0-$FFDF are corrupted).
--- 3. When the "Fixed RAM Top" (FRT) is enabled, the address range
---    $FE00-FFCF, $FFE0-$FFFF are *always* mapped to physical RAM
---    block 7. This 256byte region is the "vector page" on the COCO
---    (interrupted here by the I/O space). This special mapping is
---    performed for both reads and writes. Furthermore, when this
---    mapping is enabled, I/O writes will corrupt the associated
---    locations in physical RAM block 7, regardless of what RAM block
---    is mapped into logical block 7.
---
--- At reset, the MMU is disabled (giving a 1-1 mapping) but the
--- mapping registers themselves are NOT reset.
+$FFDE MMUADR
+$FFDF MMUDAT
 ````
 
-### MMU PROGRAMMING INTERFACE
+The bit-assignment of these registers is shown below:
+```
+MMUADR
+b7       ROMDIS Disable ROM. 0 after reset.
+b6       TR     Select upper group of mapping registers.
+b5       MMUEN  Enable MMU. 0 after reset.
+b4       NMI bit.
+b3       } MAPSEL Select mapping register to
+b2       } write through MMUDAT. MAPSEL values 0-7 control
+b1       } the address translation when TR=0, MAPSEL values
+b0       } 8-15 control the address translation when TR=1.
 
-````
--- The software interface is through 2 write-only registers that
--- occupy unused addresses in the SDCARD address space:
--- $FFDE MMUADR
--- $FFDF MMUDAT
---
--- MMUADR
--- b7       ROMDIS Disable ROM. 0 after reset.
--- b6       TR     Select upper group of mapping registers.
--- b5       MMUEN  Enable MMU. 0 after reset.
--- b4       NMI bit.
--- b3       } MAPSEL Select mapping register to
--- b2       } write through MMUDAT. MAPSEL values 0-7 control
--- b1       } the address translation when TR=0, MAPSEL values
--- b0       } 8-15 control the address translation when TR=1.
---
--- MMUDAT
--- b7       WRPROT When 1 the physical block is read-only
--- b6       } Physical block number associated with the logical
--- b5       } block selected by the current value of MAPSEL.
--- b4       }
--- b3       }
--- b2       }
--- b1       }
--- b0       }
---
--- Magic: for NitrosL2, want a fixed 512byte region of r/w memory
--- at the top of the address space. There is no space to provide
--- an enable for this behaviour (which I call FRT for FixedRamTop)
--- and so some special magic is used, as follows:
---
--- IF ROMDIS=1 & MMUEN=1 then a write with b4=0 (see NMI behaviour
--- below) and b7=0 and b5=1 does NOT enable the ROM but actually
--- sets FRT=1. Any write with MMUEN=0 sets FRT=0 again. In summary:
--- Current           Action        End State
--- -----------------+-------------+-----------------
--- ROMDIS MMUEn FRT  ROMDIS MMUEn  ROMDIS MMUEn FRT
--- x      x     x    RESET         0      0     0
--- x      x     x    0      1      0      1     x
--- x      x     x    1      1      1      1     x
--- x      x     x    x      0      x      0     0
--- 1      1     x    0      1      1      1     1
---
--- If you select a physical block that is outside the actual size
--- of your RAM, the behaviour is undefined (it will probably alias).
---
--- When MMUEN=0, logical block 0-7 selects physical block 0-7.
---
--- You can write MMUDAT, MMUADR as separate 8-bit stores or as a 16-bit
--- store.
---
--- The NMI bit should be set using an 8-bit store. On writes to
--- MMUADR with bit4=1, the state of the other data bits is ignored
--- (they do not change). The avoids the need to know the current
--- state of any of the other bits. The NMI bit is self-clearing and
--- generates an NMI edge after a specific delay. As part of a
--- carefully-controlled code sequence it can be used to interrupt
--- after execution of a single instruction (see SINGLE STEP, below)
---
--- Remember, these two registers are WRITE-ONLY!
+MMUDAT
+b7       WRPROT When 1 the physical block is read-only
+b6       } Physical block number associated with the logical
+b5       } block selected by the current value of MAPSEL.
+b4       }
+b3       }
+b2       }
+b1       }
+b0       }
 ````
 
-## TIMER
+Magic: for NitrosL2, want a fixed 512byte region of r/w memory at the top of the address space. There is no space to provide an enable for this behaviour (which I call FRT for FixedRamTop) and so some special magic is used, as follows:
+
+IF ROMDIS=1 & MMUEN=1 then a write with b4=0 (see NMI behaviour below) and b7=0 and b5=1 does NOT enable the ROM but actually sets FRT=1. Any write with MMUEN=0 sets FRT=0 again. In summary:
+
+````
+Current           Action        End State
+-----------------+-------------+-----------------
+ROMDIS MMUEn FRT  ROMDIS MMUEn  ROMDIS MMUEn FRT
+x      x     x    RESET         0      0     0
+x      x     x    0      1      0      1     x
+x      x     x    1      1      1      1     x
+x      x     x    x      0      x      0     0
+1      1     x    0      1      1      1     1
+````
+
+If you select a physical block that is outside the actual size of your RAM, the behaviour is undefined (it will probably alias).
+
+When MMUEN=0, logical block 0-7 selects physical block 0-7.
+
+You can write MMUDAT, MMUADR as separate 8-bit stores or as a 16-bit store.
+
+The NMI bit should be set using an 8-bit store. On writes to MMUADR with bit4=1, the state of the other data bits is ignored (they do not change). The avoids the need to know the current state of any of the other bits. The NMI bit is self-clearing and generates an NMI edge after a specific delay. As part of a carefully-controlled code sequence it can be used to interrupt after execution of a single instruction (see Single Step, below)
+
+Remember, these two registers are WRITE-ONLY!
+
+## Timer
 
 The timer provides a regular interrupt 50 times a second by dividing down the 50MHz master input clock. The programming interface is a single r/w register:
 
