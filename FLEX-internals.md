@@ -80,5 +80,23 @@ Notes:
 * None of these regions use up the whole of the space assigned to them.
 * The modules are not in address order (as mentioned earlier, they do not need to be).
 * Some of the data setup (notably for $CC35) is not in order and not grouped with its module?
-* Right at the end of the dump is a note about "Transfer Record". This is the record that determines the entry-point of the code after it is loaded. Refer to [[porting FLEX|porting FLEX from first principles]]
+
+## Transfer Record
+
+Right at the end of the dump is a note about "Transfer Record". This is the record that determines the entry-point of the code after it is loaded. It needs to be contained in one of the files that were appended. If it's contained in more than one, the last occurrence is the one that will take effect.
+
+A transfer record can be created manually - refer to [[porting FLEX|porting FLEX from first principles]]).
+
+For the MAKEFLEX.TXT listed above, it's created during the assembly process. Examination of the source file TERMIO.TXT shows how:
+
+````
+COLDST  EQU $CD00              FLEX 9 cold start
+
+..
+.. body of file
+.. 
+        END COLDST             TRANSFER ADDRESS FOR FLEX
+````
+
+It's odd that the transfer address was not incorporated in FLEX, which is where address $CD00 is located.
 
