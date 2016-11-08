@@ -132,10 +132,13 @@ FLEX 9.1             none      original_flex09_AB178.dsk FLEX.COR
 FLEX 9.0             none      flexcmds.dsk              FLEX.COR
 FLEX 2.0             none      FL2_0SWT.DSK              FLEX.COR presumably 6800 FLEX
 FLEX 2.0             none      6800FLEX.DSK              FLEX.COR presumably 6800 FLEX
-FLEX - Version 2.9:1           Flex291.dsk               FLEX.SYS
+FLEX - Version 2.9:1 -         Flex291.dsk               FLEX.SYS
 FLEX for KP MC6809 Version 2.9:2  56K
                                UNK4.DSK                  FLEX.SYS
 6809 FLEX V3.01                FLEXSSB.DSK               FLEX.SYS
+FLEX for MC6809 Version 2.9:2 -FLEX9MST.DSK              FLEX.SYS
+
+
 ````
 
-This wide range of numbering formats (and I'm not done yet) makes me wonder whether some versions did not actually originate with TSC.
+This wide range of numbering formats (and I'm not done yet) makes me wonder whether some versions did not actually originate with TSC. FLEX 9.1 also prints out a copyright message; the only version to spare bytes for this function!
