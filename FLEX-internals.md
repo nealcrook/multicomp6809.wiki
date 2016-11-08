@@ -16,7 +16,8 @@ The overall system memory map is shown below. This is a combination of material 
 
 ````
 ADDRESS       MODULE    DESCRIPTION
-0000 - BFFF             User RAM (Some of the lower end of this area is used by certain utilities such as NEWDISK.)
+0000 - BFFF             User RAM (Some of the lower end of this area is used by
+                        certain utilities such as NEWDISK.)
 C000 - C07F             Stack Area (SP is initialized to C07F)
 C080 - C0FF             Input Buffer
 C100 - C6FF             Utility Command Area
@@ -31,13 +32,8 @@ DE00 - DFFF   DISK      Platform-specific disk drivers
 
 The core executable of FLEX is loaded from the file FLEX.SYS, which is platform-specific. This in turn is created by appending platform-specific modules to the platform-independent FLEX.COR (refer to the Adaption Guide). Basically, FLEX.COR is the concatenation of SPOOL, FLEX and FLEXFMS. FLEX.SYS is created by appending TERMIO and DISK to FLEX.COR -- since TERMIO and DISK are platform-specific, their names might vary.
 
-I'm using the word "modules" to refer to these lumps of code, but they are simply FLEX bin files. The append process just puts them together into a single file; there is no linking or other resolution process involved. Any communication between the different modules is through "known" entry points.
+I'm using the word "module" to refer to these lumps of code, but they are simply FLEX bin files. The append process just puts them together into a single file; there is no linking or other resolution process involved. Any communication between the different modules is through "known" entry points.
 
 Each FLEX bin file is in a record format. Its final sector is padded with null records. When the files are appended, that is done on a sector boundary, with the result that the null records remain between what were separate modules. Because of this, it is possible to take a FLEX.SYS or FLEX.COR and break it into its component parts.
 
-
-The FLEX bin format
-
-
-FLEX source code released by TSC shows that the 
 
