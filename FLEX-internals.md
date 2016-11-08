@@ -80,4 +80,5 @@ Notes:
 * None of these regions use up the whole of the space assigned to them.
 * The modules are not in address order (as mentioned earlier, they do not need to be).
 * Some of the data setup (notably for $CC35) is not in order and not grouped with its module?
+* Right at the end of the dump is a note about "Transfer Record". This is the record that determines the entry-point of the code after it is loaded. 
 
