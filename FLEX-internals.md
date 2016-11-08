@@ -81,6 +81,24 @@ Notes:
 * The modules are not in address order (as mentioned earlier, they do not need to be).
 * Some of the data setup (notably for $CC35) is not in order and not grouped with its module?
 
+## The FLEX module
+
+As observed above, the boundaries for the FLEX module are unclear. Examination of the source code (ver 3.01) shows multiple ORG statements in that source file, explaining how the output jumps around:
+
+````
+        ORG $C838
+        ORG $C840
+        ORG $CA00   } see this code at the end of the image
+        ORG $CC00 }
+        ORG $CCC0 }
+        ORG $CCD8 } see this sequence at the start of the image
+        ORG $CCE4 }
+        ORG $CCF8 }
+        ORG $D3E5   } these are reserved spaces populated by termio.
+````
+
+This doesn't exactly correlate, but this source is 6809 FLEX Ver 3.1 whereas the image being dumped is 6809 FLEX Ver 9, so it probably just means that the source code was reorganised somewhat.
+
 ## Transfer Record
 
 Right at the end of the dump is a note about "Transfer Record". This is the record that determines the entry-point of the code after it is loaded. It needs to be contained in one of the files that were appended. If it's contained in more than one, the last occurrence is the one that will take effect.
