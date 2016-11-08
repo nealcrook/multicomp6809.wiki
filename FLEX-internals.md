@@ -118,3 +118,24 @@ COLDST  EQU $CD00              FLEX 9 cold start
 
 It's odd that the transfer address was not incorporated in FLEX, which is where address $CD00 is located.
 
+## FLEX Versions
+
+From an inspection of files on the FLEX user group FTP site. The "VERSION" is how FLEX announces itself on boot. The "DATE" is from the $CC00 "meta-data" record in the file, if present. Many of the FLEX.COR files do not contain the word "FLEX" at all.
+
+````
+VERSION              DATE      SOURCE                    COMMENTS
+FLEX V3.02                                               source listing, junkbox computer
+FLEX 9.0             8Nov1979  multicomp09_flex.dsk      originally came from ???
+FLEX 9.1             none      TSCFLX09.DSK              FLEX.COR, FLEX.SYS
+FLEX 9.1             none      original_flex09_AB168.dsk FLEX.COR
+FLEX 9.1             none      original_flex09_AB178.dsk FLEX.COR
+FLEX 9.0             none      flexcmds.dsk              FLEX.COR
+FLEX 2.0             none      FL2_0SWT.DSK              FLEX.COR presumably 6800 FLEX
+FLEX 2.0             none      6800FLEX.DSK              FLEX.COR presumably 6800 FLEX
+FLEX - Version 2.9:1           Flex291.dsk               FLEX.SYS
+FLEX for KP MC6809 Version 2.9:2  56K
+                               UNK4.DSK                  FLEX.SYS
+6809 FLEX V3.01                FLEXSSB.DSK               FLEX.SYS
+````
+
+This wide range of numbering formats (and I'm not done yet) makes me wonder whether some versions did not actually originate with TSC.
