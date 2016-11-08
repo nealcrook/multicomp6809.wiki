@@ -32,8 +32,52 @@ DE00 - DFFF   DISK      Platform-specific disk drivers
 
 The core executable of FLEX is loaded from the file FLEX.SYS, which is platform-specific. This in turn is created by appending platform-specific modules to the platform-independent FLEX.COR (refer to the Adaption Guide). Basically, FLEX.COR is the concatenation of SPOOL, FLEX and FLEXFMS. FLEX.SYS is created by appending TERMIO and DISK to FLEX.COR -- since TERMIO and DISK are platform-specific, their names might vary.
 
+This, and the whole FLEX build process, is illustrated by examining the file flex_srces_dsk/MAKEFLEX.TXT
+
+````
+ASMB SPOOL.TXT,+LSY
+ASMB TERMIO.TXT,+LSY
+ASMB DMA8.TXT,+LSY
+ASMB FLEX.TXT,+LSY
+ASMB FLEXFMS.TXT,+LSY
+APPEND SPOOL.BIN,FLEX,FLEXFMS,DMA8,TERMIO,1.FLEX.SYS
+````
 I'm using the word "module" to refer to these lumps of code, but they are simply FLEX bin files. The append process just puts them together into a single file; there is no linking or other resolution process involved. Any communication between the different modules is through "known" entry points.
 
 Each FLEX bin file is in a record format. Its final sector is padded with null records. When the files are appended, that is done on a sector boundary, with the result that the null records remain between what were separate modules. Because of this, it is possible to take a FLEX.SYS or FLEX.COR and break it into its component parts.
 
+The MAKEFLEX.TXT listed above is surprising (and unusual) because the APPEND would usually be a 2-stage operation, generating the FLEX.COR as well. However, whether FLEX.SYS is generated as a 1-step or 2-step operation makes absolutely no difference to its content or its size.
+
+An additional consequence of the FLEX bin format is that the APPEND can list the component parts in any order _provided there is no overlap between them_. If an overlap occurs, the first reference to a memory location will get overwritten by a subsequent reference. This can (and is) used to add additional "meta-data" to bin files (example below).
+
+### Using flex_vfs to examine FLEX.SYS
+
+Open multicomp09_flex.dsk in flex_vfs and look at FLEX.SYS in record format:
+
+````
+flex_vfs: mount 0 multicomp09_flex.dsk
+flex_vfs: type 0.FLEX.SYS bin=record
+````
+
+The first record, at $CC00, is a set of codes followed by a date. The second record is also at $CC00 and so overwrites the first record. The first record looks like some kind of build/release date stamp. It would be created as a separate module and appended in the correct order during the generation of FLEX.COR -- the MAKEFLEX.TXT script above did not include that step.
+
+The record format displayed by flex_vms shows where there is an address discontinuity in the binary data. This might be because an area in a module is used for data storage and is uninitialised, or it might simply be an unused region.
+
+Looking through output, the following address boundaries are clear:
+
+````
+ADDRESS       MODULE
+C700 - C804   SPOOL 
+D400 - DDE2   FLEXFMS
+DE00 - DEF3   DISK
+D370 - D3FC   TERMIO
+````
+
+The boundaries for the remaining module, FLEX, are less obvious - particularly without the ability to see sector boundaries.
+
+Notes:
+
+* None of these regions use up the whole of the space assigned to them.
+* The modules are not in address order (as mentioned earlier, they do not need to be).
+* Some of the data setup (notably for $CC35) is not in order and not grouped with its module?
 
