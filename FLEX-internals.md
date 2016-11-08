@@ -124,21 +124,24 @@ From an inspection of files on the FLEX user group FTP site. The "VERSION" is ho
 
 ````
 VERSION              DATE      SOURCE                    COMMENTS
-FLEX V3.02                                               source listing, junkbox computer
-FLEX 9.0             8Nov1979  multicomp09_flex.dsk      originally came from ???
-FLEX 9.1             none      TSCFLX09.DSK              FLEX.COR, FLEX.SYS
-FLEX 9.1             none      original_flex09_AB168.dsk FLEX.COR
-FLEX 9.1             none      original_flex09_AB178.dsk FLEX.COR
-FLEX 9.0             none      flexcmds.dsk              FLEX.COR
 FLEX 2.0             none      FL2_0SWT.DSK              FLEX.COR presumably 6800 FLEX
 FLEX 2.0             none      6800FLEX.DSK              FLEX.COR presumably 6800 FLEX
+FLEX - Version 2.8:1 -         SJT029.DSK                FLEX.SYS
+FLEX - Version 2.8:3 -         SJT007.DSK                FLEX.SYS
 FLEX - Version 2.9:1 -         Flex291.dsk               FLEX.SYS
+FLEX for MC6809 Version 2.9:2 -FLEX9MST.DSK              FLEX.SYS
 FLEX for KP MC6809 Version 2.9:2  56K
                                UNK4.DSK                  FLEX.SYS
 6809 FLEX V3.01                FLEXSSB.DSK               FLEX.SYS
-FLEX for MC6809 Version 2.9:2 -FLEX9MST.DSK              FLEX.SYS
-
-
+FLEX V3.02                     n/a                       source listing, junkbox computer
+FLEX 9.0             08Nov1979 multicomp09_flex.dsk      originally came from FLEX09BT.DSK
+FLEX 9.0             10Feb1980 DMAF2_BOOT_dsk            FLEX.SYS
+FLEX 9.0             none      flexcmds.dsk              FLEX.COR
+FLEX 9.1             none      TSCFLX09.DSK              FLEX.COR, FLEX.SYS
+FLEX 9.1             none      original_flex09_AB168.dsk FLEX.COR
+FLEX 9.1             none      original_flex09_AB178.dsk FLEX.COR
 ````
 
 This wide range of numbering formats (and I'm not done yet) makes me wonder whether some versions did not actually originate with TSC. FLEX 9.1 also prints out a copyright message; the only version to spare bytes for this function!
+
+Only Version 9.0 contains the date meta-data record, and there are two different dates.
