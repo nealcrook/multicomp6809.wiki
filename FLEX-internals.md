@@ -145,3 +145,9 @@ FLEX 9.1             none      original_flex09_AB178.dsk FLEX.COR
 This wide range of numbering formats (and I'm not done yet) makes me wonder whether some versions did not actually originate with TSC. FLEX 9.1 also prints out a copyright message; the only version to spare bytes for this function!
 
 Only Version 9.0 contains the date meta-data record, and there are two different dates.
+
+## FLEX version differences
+
+The FPM states that FLEX 9.0 was the first version to support random files.
+
+By inspection, the MAPUP flag is not supported in FLEX 9.0 (though it *is* supported in the junkboxcomputer listing, which claims to be V3.02). 
