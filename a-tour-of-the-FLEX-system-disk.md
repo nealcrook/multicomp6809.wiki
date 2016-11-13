@@ -2,18 +2,18 @@ This page lists the files on the FLEX system disk, multicomp_flex.img. It attemp
 
 13Nov2016: The system disk has now been updated from FLEX9.0 to FLEX9.1 and a number of the utilities here have been rebuild from source. As a consequence, the track ranges shown here will be wrong.
 
-Files marked like this: ''''**'''' can be rebuilt from source code on disk 
+Files marked like this: ````**```` can be rebuilt from source code on disk multicomp09_flexsrc.dsk
 
 ## The FLEX operating system Utility Command Set (refer to the FLEX User's Manual)
 
-         APPEND.CMD       t05,s17 - t05,s19    3 sectors 06-27-97
-            ASN.CMD       t01,s33 - t01,s33    1 sectors 06-27-97
-          BUILD.CMD       t24,s15 - t24,s15    1 sectors 06-27-97
+         APPEND.CMD       t05,s17 - t05,s19    3 sectors 06-27-97 **
+            ASN.CMD       t01,s33 - t01,s33    1 sectors 06-27-97 **
+          BUILD.CMD       t24,s15 - t24,s15    1 sectors 06-27-97 **
             CAT.CMD       t23,s36 - t23,s38    3 sectors 06-27-97
            COPY.CMD       t02,s07 - t02,s11    5 sectors 06-27-97
-           DATE.CMD       t01,s37 - t01,s38    2 sectors 06-27-97
+           DATE.CMD       t01,s37 - t01,s38    2 sectors 06-27-97 **
          DELETE.CMD       t05,s15 - t05,s16    2 sectors 06-27-97
-           EXEC.CMD       t05,s20 - t05,s20    1 sectors 06-27-97
+           EXEC.CMD       t05,s20 - t05,s20    1 sectors 06-27-97 **
               I.CMD       t23,s34 - t23,s35    2 sectors 06-27-97
            JUMP.CMD       t24,s16 - t24,s16    1 sectors 06-27-97
            LINK.CMD       t05,s06 - t05,s06    1 sectors 06-27-97
@@ -34,6 +34,28 @@ Files marked like this: ''''**'''' can be rebuilt from source code on disk
 - The users manual also describes STARTUP.TXT but there is no default version of that file on the disk.
 - The users manual also describes NEWDISK.CMD but this needs to be customised per system and is not applicable to a system with virtual disks like multicomp.
 - There is (currently) no print support and so the P and QCHECK commands will not work.
+
+## Other TSC utilities:
+
+       DISKEDIT.TXT       t01,s01 - t01,s28   28 sectors 03-21-99 **
+         S1DUMP.TXT       t01,s29 - t01,s35    7 sectors 03-21-99 **
+         S1LOAD.TXT       t01,s36 - t01,s46   11 sectors 03-21-99 **
+          CHECK.TXT       t01,s47 - t01,s53    7 sectors 03-21-99 **
+            DIR.TXT       t01,s54 - t02,s04   23 sectors 03-21-99 **
+           DUMP.TXT       t02,s05 - t02,s12    8 sectors 03-21-99 **
+           ECHO.TXT       t02,s13 - t02,s15    3 sectors 03-21-99 **
+        EXTRACT.TXT       t02,s16 - t02,s42   27 sectors 03-21-99 **
+           FIND.TXT       t02,s43 - t02,s55   13 sectors 03-21-99 **
+           FREE.TXT       t02,s56 - t02,s61    6 sectors 03-21-99 ** - Reports free disk space in sectors and kb
+          HECHO.TXT       t02,s62 - t02,s64    3 sectors 03-21-99 **
+            MAP.TXT       t02,s65 - t03,s03   11 sectors 03-21-99 ** - given an image file (eg a .CMD file) report the memory regions and entry address associated with the file.
+           PDEL.TXT       t03,s13 - t03,s22   10 sectors 03-21-99 ** - prompted delete. Y (yes) N (no) P (proceed - assume Y). pdel AB will prompt for all files whose names start "AB".
+            RUN.TXT       t03,s23 - t03,s38   16 sectors 03-21-99 **
+          SPLIT.TXT       t03,s39 - t03,s47    9 sectors 03-21-99 **
+            ZAP.TXT       t03,s48 - t03,s56    9 sectors 03-21-99 ** - "delete file group" utility - if invoked with no arguments, it will DELETE EVERYTHING ON THE DISK! Handle with care.
+           EXEC.TXT       t03,s57 - t03,s66   10 sectors 03-21-99 **
+          FILES.TXT       t03,s67 - t04,s04   10 sectors 03-21-99 **
+         MEMEND.TXT       t05,s30 - t05,s38    9 sectors 11-13-16 **
 
 ## The FLEX operating system itself
 
@@ -183,22 +205,13 @@ This is version 27.0:0. The final 3 .C files are just examples; useful for check
 ## Miscellaneous of various/unknown origin:
 
             REM.C         t60,s26 - t60,s27    2 sectors 10-20-16
-            REM.CMD       t60,s32 - t60,s34    3 sectors 10-20-16
+            REM.CMD       t60,s32 - t60,s34    3 sectors 10-20-16 **
 
 - REM.CMD is a "no-op". It can be used in exec files as a way of introducing comments (if you know of a better method than this, please let me know)
-
 
        VARIABLE.CMD       t33,s46 - t34,s01   28 sectors 06-27-97
 
 - substitutes variable names in C programs or other programs
-
-            ZAP.CMD       t23,s28 - t23,s30    3 sectors 06-27-97
-
-- TSC "delete file group" utility - if invoked with no arguments, it will DELETE EVERYTHING ON THE DISK! Handle with care.
-
-           PDEL.CMD       t03,s37 - t03,s39    3 sectors 06-27-97
-
-- prompted delete. Y (yes) N (no) P (proceed - assume Y). pdel AB will prompt for all files whose names start "AB".
 
           TOUCH.CMD       t26,s20 - t26,s21    2 sectors 06-27-97
 
@@ -212,31 +225,17 @@ This is version 27.0:0. The final 3 .C files are just examples; useful for check
 
 - Synomym for/identical to LIST.CMD
 
-            DIR.CMD       t02,s18 - t02,s22    5 sectors 06-27-97
           FILES.CMD       t29,s50 - t29,s51    2 sectors 06-27-97
 
 - Nicer/different versions of CAT. There are at least 8 different versions of DIR.CMD on the set of disks that I've looked at, and 2 versions of FILES.CMD
-
-           ECHO.CMD       t05,s21 - t05,s21    1 sectors 06-27-97
-
-- Like the UNIX command of the same name, echos its arguments to the output. For use in command files?
 
              MV.CMD       t25,s51 - t25,s54    4 sectors 06-27-97
 
 - Like the UNIX command of the same name, renames a file (but NOT simply a synonym for RENAME)
 
-           FREE.CMD       t23,s31 - t23,s31    1 sectors 06-27-97
-
-- Reports free disk space in sectors and kb
-
-            MAP.CMD       t22,s23 - t22,s23    1 sectors 06-27-97
          LOCATE.CMD       t05,s38 - t05,s39    2 sectors 06-27-97
 
-- Different programs but do similar things: given an image file (eg a .CMD file) reports the memory regions and entry address associated with the file.
-
-           DUMP.CMD       t24,s36 - t24,s36    1 sectors 06-27-97
-
-- Dump a file sector by sector in hex/ascii format, reporting the sector numbers (also, since the whole of the sector is dumped, you can see the link and reserved bytes in the first 4 locations of each sector).
+- Like MAP, given an image file (eg a .CMD file) reports the memory regions and entry address associated with the file.
 
              ED.CMD       t19,s61 - t20,s11   23 sectors 06-27-97
 
@@ -276,7 +275,6 @@ Irrelevant files (I should remove them):
 
             VER.CMD       t05,s33 - t05,s36    4 sectors 06-27-97
         MODEM69.CMD       t05,s40 - t05,s54   15 sectors 06-27-97
-           FIND.CMD       t19,s05 - t19,s36   32 sectors 06-27-97
          MODEM9.CMD       t20,s12 - t20,s69   58 sectors 06-27-97
              PR.CMD       t23,s39 - t23,s60   22 sectors 06-27-97
              AR.CMD       t24,s27 - t24,s35    9 sectors 06-27-97
