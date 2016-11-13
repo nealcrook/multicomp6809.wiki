@@ -1,5 +1,9 @@
 This page lists the files on the FLEX system disk, multicomp_flex.img. It attempts to group the files by application.
 
+13Nov2016: The system disk has now been updated from FLEX9.0 to FLEX9.1 and a number of the utilities here have been rebuild from source. As a consequence, the track ranges shown here will be wrong.
+
+Files marked like this: ''''**'''' can be rebuilt from source code on disk 
+
 ## The FLEX operating system Utility Command Set (refer to the FLEX User's Manual)
 
          APPEND.CMD       t05,s17 - t05,s19    3 sectors 06-27-97
