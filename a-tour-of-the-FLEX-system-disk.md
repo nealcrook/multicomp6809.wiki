@@ -202,12 +202,61 @@ This is version 27.0:0. The final 3 .C files are just examples; useful for check
 
          SLEUTH.CMD       t20,s70 - t21,s49   52 sectors 06-27-97
 
+## VED2 vi-like screen-based editor and documentation
+
+           VED2.LST       t79,s19 - t03,s04  136 sectors 11-16-16
+           VED2.CMD       t52,s38 - t53,s25   60 sectors 11-16-16 **
+           VED2.DOC       t53,s26 - t57,s34   18 sectors 11-16-16
+        VED2CHG.DOC       t57,s35 - t57,s38    4 sectors 11-16-16
+
+## HELP and .HLP files
+
+           HELP.CMD       t66,s54 - t66,s56    3 sectors 11-16-16 **
+          PRINT.HLP       t75,s68 - t76,s06   11 sectors 11-16-16
+            UCS.HLP       t76,s07 - t76,s12    6 sectors 11-16-16
+        STARTUP.HLP       t76,s13 - t76,s25   13 sectors 11-16-16
+            GET.HLP       t76,s26 - t76,s30    5 sectors 11-16-16
+          ERROR.HLP       t76,s31 - t76,s37    7 sectors 11-16-16
+           EXEC.HLP       t76,s38 - t76,s48   11 sectors 11-16-16
+           FLEX.HLP       t76,s49 - t76,s56    8 sectors 11-16-16
+        VERSION.HLP       t76,s57 - t76,s59    3 sectors 11-16-16
+           DATE.HLP       t76,s60 - t76,s62    3 sectors 11-16-16
+              I.HLP       t76,s63 - t76,s67    5 sectors 11-16-16
+           LINK.HLP       t76,s68 - t76,s70    3 sectors 11-16-16
+            ASN.HLP       t76,s71 - t77,s10   12 sectors 11-16-16
+         QCHECK.HLP       t77,s11 - t77,s19    9 sectors 11-16-16
+         VERIFY.HLP       t77,s20 - t77,s23    4 sectors 11-16-16
+           LIST.HLP       t77,s24 - t77,s32    9 sectors 11-16-16
+            MON.HLP       t77,s33 - t77,s35    3 sectors 11-16-16
+           HELP.HLP       t77,s36 - t77,s37    2 sectors 11-16-16
+           XOUT.HLP       t77,s38 - t77,s40    3 sectors 11-16-16
+              P.HLP       t77,s41 - t77,s47    7 sectors 11-16-16
+          BUILD.HLP       t77,s48 - t77,s55    8 sectors 11-16-16
+         TTYSET.HLP       t77,s56 - t78,s13   30 sectors 11-16-16
+           JUMP.HLP       t78,s14 - t78,s17    4 sectors 11-16-16
+            CAT.HLP       t78,s18 - t78,s30   13 sectors 11-16-16
+         DELETE.HLP       t78,s31 - t78,s38    8 sectors 11-16-16
+           COPY.HLP       t78,s39 - t78,s52   14 sectors 11-16-16
+           PROT.HLP       t78,s53 - t78,s58    6 sectors 11-16-16
+         RENAME.HLP       t78,s59 - t78,s65    7 sectors 11-16-16
+         APPEND.HLP       t78,s66 - t79,s02    9 sectors 11-16-16
+            ZAP.HLP       t79,s03 - t79,s03    1 sectors 11-16-16
+              O.HLP       t79,s04 - t79,s08    5 sectors 11-16-16
+           SAVE.HLP       t79,s09 - t79,s18   10 sectors 11-16-16
+
 ## Miscellaneous of various/unknown origin:
 
-            REM.C         t60,s26 - t60,s27    2 sectors 10-20-16
+         STDINT.H         t66,s49 - t66,s51    3 sectors 11-16-16
+
+- Header file for C programming
+
             REM.CMD       t60,s32 - t60,s34    3 sectors 10-20-16 **
 
 - REM.CMD is a "no-op". It can be used in exec files as a way of introducing comments (if you know of a better method than this, please let me know)
+
+        TOCAMEL.CMD       t66,s53 - t66,s53    1 sectors 11-16-16 **
+
+- TOCAMEL.CMD resets the MMU and jumps back through the reset vector to get back to Camel Forth.
 
        VARIABLE.CMD       t33,s46 - t34,s01   28 sectors 06-27-97
 
