@@ -22,6 +22,18 @@ After reset, the low 56KBytes of the address space contains RAM and the upper 8K
                |==================================|
      $FFFF---->
 ````
+# Boot/Reset
+
+After reset, the MMU (described below) is disabled and the ROM is enabled. The ROM usually contains an executable image for Camel FORTH and the reset vector holds the entry point for that image.
+
+When you switch from Camel FORTH to a different environment (FLEX, FUZIX, CUBIX, etc) the Camel FORTH ROM is disabled and RAM mapped into its memory region using the MMU. Therefore, to pass control back to Camel FORTH the minimum code sequence is:
+````
+CAM1      CLRA
+          STA    MMUADR     DISABLE MMU, ENABLE ROM
+          JMP    [VRESET]   JUMP THROUGH THE ROM RESET VECTOR
+````
+
+It is not necessary to disable the MMU: clearing ROMDIS is enough; when the ROM is enabled, this overrides any MMU mapping for that address region.
 
 # I/O Space
 
