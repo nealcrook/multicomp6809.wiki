@@ -1,6 +1,6 @@
 If you add an external SRAM to multicomp the usual component to use is a 128KByte device. It seems a real shame to tie-off the upper address line.
 
-I designed 2 simple memory-mappers. The first design is described in [[simple memory mapper]] and works fine. However, after I got it working I read how the COCO mapper worked and decided to do a mk2 design that was a functional superset of that design. This should facilitate a Level 2 NITROS9 port One Day.
+I designed 2 simple memory-mappers. The first design is described in [[simple memory mapping-unit]] and works fine. However, after I got it working I read how the COCO mapper worked and decided to do a mk2 design that was a functional superset of that design. This should facilitate a Level 2 NITROS9 port One Day.
 
 The (mk2) memory mapper provides these capabilities:
 
