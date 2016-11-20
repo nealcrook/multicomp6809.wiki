@@ -307,7 +307,7 @@ combined into a single 16-bit write.
 
 Each physical block can be write-protected so that it acts like ROM.
 
-Logical block 7 ($D000-FFFF) acts differently in three ways:
+Logical block 7 ($E000-FFFF) acts differently in three ways:
 
 * The boot ROM sits in this block, overlaying any RAM that is mapped
 there. The ROM is enabled after reset but can be disabled by a register write.
@@ -325,8 +325,8 @@ mapping is enabled, I/O writes will corrupt the associated
 locations in physical RAM block 7, regardless of what RAM block
 is mapped into logical block 7.
 
-At reset, the MMU is disabled (giving a 1-1 mapping) but the
-mapping registers themselves are NOT reset.
+At reset, the MMU is disabled (giving a 1-1 mapping) and the ROM
+is (re-)enabled but the mapping registers themselves are NOT reset.
 
 ### MMU Programming Interface
 
