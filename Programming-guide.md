@@ -389,7 +389,7 @@ x      x     x    x      0      x      0     0
 
 If you select a physical block that is outside the actual size of your RAM, the behaviour is undefined (it will probably alias).
 
-When MMUEN=0, logical block 0-7 selects physical block 0-7.
+When MMUEN=0, logical blocks 0-7 are mapped to physical blocks 0-7.
 
 You can write MMUDAT, MMUADR as separate 8-bit stores or as a 16-bit store.
 
