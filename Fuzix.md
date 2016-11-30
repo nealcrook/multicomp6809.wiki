@@ -1,6 +1,6 @@
 Fuzix is Alan Cox's unix-like OS for small systems. The code is on github here:
 
-www.lomont.org/Software/Misc/CoCo/Lomont_CoCoHardware.pdf
+https://github.com/EtchedPixels/FUZIX
 
 ## Fuzix on Multicomp09
 
