@@ -182,5 +182,8 @@ The final result is a memory image (for the target system) that gets written out
 
 You can use the ROM-based commands to inspect source code (stored on the SD Card) or to compile a bunch of utilities -- including an editor -- which are stored on the SD card. See [[camelforth#editor-and-utilities-for-camelfortheditor-and-utilities-for-camelforth]]
 
+=== Do I need to do this? ===
+
+There should be no need to rebuild the code from source. Because there is very little free space in the ROM (as mentioned above) it's best to make extensions through files stored on SD Card in source or binary (precompiled) form.
 
 
