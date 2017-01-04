@@ -7,10 +7,72 @@ You will need:
 * gforth - install it from your package manager
 * a checkout of the github repository multicomp6809
 
-Change directory to the multicomp6809/camelforth directory.
+Change directory to the multicomp6809/camelforth directory. You should have the files chromium_ans.scr and gforth_shim.fs (latest versions)
 
+Type the following command:
 
+{{{
+gforth gforth_shim.fs
+}}}
 
-Create a directory named F83. Unpack the F83 code into that directory and copy chromium.scr there, too.
+This should create the file 6809M.HEX. The whole session should look like this:
 
+** STOP PRESS. Not currently working in 64-but gforth. Under investigation **
+
+{{{
+$ gforth gforth_shim.fs 
+redefined cell with CELL  redefined offset with OFFSET  redefined thru with THRU  redefined defined with DEFINED  
+24 <0> 
+19 <0> 
+1A <0> 
+4 <0> 
+5 <0> 
+6 <0> 
+7 <0> 
+30 <0> ASSEMBLER META Forth Root     ASSEMBLER 
+1F <0> 
+20 <0> 
+21 <0> 
+22 <0> 
+23 <0> 
+24 <0> 
+25 <0> 
+26 <0> 
+27 <0> 
+28 <0> 
+29 <0> 
+2A <0> 
+2B <0> 
+2C <0> META Forth Root     META 
+8 <0> 
+9 <0> 
+10 <0> 
+11 <0> 
+12 <0> 
+13 <0> -><1> 140647274615112 
+14 <0> 
+15 <0> 
+16 <0> 
+17 <0> 
+18 <0> 
+19 <0> redefined LOAD  redefined THRU  
+20 <0> redefined (  redefined \  
+21 <0> META Forth Root     META 
+22 <0> 
+23 <0> 
+46 <0> 
+2F <0> 
+30 <0> 
+in file included from *OS command line*:-1
+in file included from gforth_shim.fs:94
+in file included from * a block*:45
+* a block*:48: Invalid memory address
+\ like scr63 but for multicomp                       01apr15nac HEX FFD0 EQU VDUCMD   FFD1 EQU VDUDAT                                                                                           CODE KEY    \ -- c    get char from serial port                    6 # ( D) PSHS,   BEGIN,   >>>VDUCMD<<< LDB,   1 # ANDB,  NE UNTIL,    VDUDAT LDB,   CLRA,   NEXT ;C                                                                                                CODE KEY?   \ -- f    return true if char waiting                  6 # ( D) PSHS,   CLRA,   VDUCMD LDB,   1 # ANDB,                NE IF,   -1 # LDB,   THEN,   NEXT ;C                                                                                         CODE EMIT   \ c --    output character to serial port              BEGIN,   VDUCMD LDA,   2 # ANDA,   NE UNTIL,                    VDUDAT STB,   6 # ( D) PULS,   NEXT ;C                                                                                                                                                       
+Backtrace:
+$7FEAFED78D20 execute 
+$7FEAFED78D90 DOCOMP 
+$7FEAFED79428 MCOMPILE, 
+$7FEAFED79580 TLITERAL 
+$7FEAFED78450 execute
+}}}
 
