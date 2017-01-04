@@ -1,4 +1,16 @@
-== Rebuilding CamelForth from source using gforth ==
+This page describes how to rebuild CamelForth from source using gforth. It assumes that you are using Linux.
 
-see also: CamelForthRebuild
+see also: [[CamelForthRebuild]]
+
+You will need:
+
+* gforth - install it from your package manager
+* a checkout of the github repository multicomp6809
+
+Change directory to the multicomp6809/camelforth directory.
+
+
+
+Create a directory named F83. Unpack the F83 code into that directory and copy chromium.scr there, too.
+
 
