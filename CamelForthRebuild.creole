@@ -8,7 +8,7 @@ You will need:
 * The chromium source, chromium.scr, from multicomp6809/camelforth/chromium.scr
 * Laxen and Perry Forth 83 (F83) for the 8086 - I used Version 2.1.0. Download from the web (eg: https://github.com/ForthHub/F83 though I haven't tried this version; I think I used http://www.forth.org/library/eforth_SOC/eforth_SOC_source/f83/f83v2-ms.lzh)
 
-Assuming you have a directory F83 containing the F83 code and containing chromium.scr
+Create a directory named F83. Unpack the F83 code into that directory and copy chromium.scr there, too.
 
 Set up DOSBOX so that drive A maps to the parent of F83. For example, your dosbox.conf [autoexec] section might contain a line like this:
 
@@ -16,7 +16,7 @@ Set up DOSBOX so that drive A maps to the parent of F83. For example, your dosbo
 mount a /home/me/mc6809_stuff
 }}}
 
-Now start up DOSBOX and from within DOSBOX type this:
+Start up DOSBOX and from within DOSBOX type this sequence of commands
 
 {{{
 a:
