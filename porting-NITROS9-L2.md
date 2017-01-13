@@ -68,5 +68,40 @@ Based on all this, it seemed advisable to concentrate on a Level 2 port rather t
 References:
 
 http://www.nitros9.org/documents.html
+
 https://github.com/bnobel/Nitros9-Level-3
+
+# Level 2 kernel versions
+
+The Level 2 kernel files are in level2/modules/kernel. There are two versions of
+the kernel:
+
+````
+krn.asm
+ccbkrn.asm
+````
+
+Both of these contain a set of "use" statements to pull in other chunks of code
+from the level2/modules/kernel tree. There are two kernel-specific "use"d files:
+fnproc.asm/ccbfnproc.asm and an fsrqmem.asm/ccbfsrqmem.asm. All the others are
+common between the two kernels.
+
+"ccb" stands for CocoBoot and is a project by Brett Gordon, who also works on
+Fuzix. CocoBoot is intended as a better booting mechanism for a Coco. Since it
+seems to not be actively developed, I chose to use krn.asm as the starting point.
+However, I patched the krn and ccbkrn sources to minimise the differences between
+them (mainly, taking comment additions from Brett) -- those changes are now in
+the main NitrOS9 repository. I also note that Brett's code fixes what looks like
+a bug in the krn.asm code; the mc09l2 kernel uses that bug-fix and Brett's automatic
+code-padding change.
+
+References:
+
+(NOT to be confused with https://github.com/hackndev/cocoboot)
+
+https://sourceforge.net/projects/cocoboot/
+
+https://code.google.com/archive/p/legsforth/
+
+https://sites.google.com/site/cocoboot2/home
 
