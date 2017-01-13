@@ -8,6 +8,8 @@ This page describes how to get NITROS9 working on a 6809 multicomp design. It as
 ==== Creating an SD card image ====
 The system disk image nos96809l1v030300mc09_80d.dsk in the nitros9/ directory of the repository should work with no modification. You need to create an SDcard image and transfer it to an SDcard, using the instructions in [[creating an SDcard for FLEX]] -- those instructions cover all of the bootable images supported by multicomp09.
 
+As of January 2017, the multicomp09 Level 1 port has been accepted into the main repository (sourceforge) so you can download a prebuilt latest-and-greatest .dsk image from there (see the wiki on the NitrOS9 sourceforge page for links).
+
 ==== Boot ====
 Slot the SDcard into your multicomp09 and power-up. You should get the Camelforth start-up banner. Type NITROS9 and press <return>. The screen should look like this:
 
