@@ -39,3 +39,34 @@ disabled, timer is disabled, ROM is disabled, vectors are set up at the top of
 memory as expected by L2 NITROS, MMU is enabled with TR=0.  If the MMU was to be
 disabled at this point, everything would continue quite happily because the
 virtual address space is an exact match for the physical address space.
+
+# NitrOS9 Level 1 vs Level 2 vs Level 3
+
+Coco1 and Coco2 (neither of which have an MMU) originally ran OS9 Level 1. For
+Coco3 (which has an MMU in the chip called GIME), OS9 Level 1 version 2 was
+developed, and eventually morphed into OS9 Level 2.
+
+NitrOS9 Level 1 and Level 2 correspond to the OS9 versions of the same
+name. NitrOS9 adds a couple more function calls?
+
+Level 3 was a NitrOS9 development. It requires a Coco3 MMU. It contains
+additional features to manage system memory more efficiently.
+
+In the Sourceforge repository, the Level 1 and Level 2 code has build-time
+options that allow a 6809 version or a 6309 version to be generated. I read
+elsewhere that the Level 3 code is only intended to run on a 6309 but I have not
+inspected the code to know if that is true. I'm not sure how mature the Level 3
+code is or how many people are using it.
+
+Bill Nobel has a github repository of Level 3 code (unchanged in 2 years), which
+seems to contain 3 variants of the code, but some useful background
+documentation. It's not clear to me whether the sourceforge repository is in
+sync with this or not.
+
+Based on all this, it seemed advisable to concentrate on a Level 2 port rather than contemplating a Level 3 port.
+
+References:
+
+http://www.nitros9.org/documents.html
+https://github.com/bnobel/Nitros9-Level-3
+
