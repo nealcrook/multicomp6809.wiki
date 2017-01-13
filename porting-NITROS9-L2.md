@@ -97,9 +97,7 @@ code-padding change.
 
 References:
 
-(NOT to be confused with https://github.com/hackndev/cocoboot)
-
-https://sourceforge.net/projects/cocoboot/
+https://sourceforge.net/projects/cocoboot/  (NOT to be confused with https://github.com/hackndev/cocoboot)
 
 https://code.google.com/archive/p/legsforth/
 
