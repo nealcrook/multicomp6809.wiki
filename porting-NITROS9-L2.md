@@ -90,11 +90,10 @@ Since each of the modules is relocatable, the "logical" start address in the ass
 
 When debugging the bootfile and the L2 kernelfile, this is messy, because the offset of a file can change each time you make a code change in any one of the modules. When debugging the L1 kernelfile, the padding in each module keeps the offsets constant, so that working out the correspondence between memory addresses and the assembly listing is as straightforward as it gets:
 
-````
-rel loads at address $2600 (its entry point is $2602) and then relocates itself to address $ED00
-booter loads at address $EE30
-krn loads at address $F000
-````
+* rel loads at address $2600 (its entry point is $2602) and then relocates itself to address $ED00
+* booter loads at address $EE30
+* krn loads at address $F000
+
 
 # Level 2 kernel versions
 
