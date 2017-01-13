@@ -21,7 +21,8 @@ Description:
 
 1. enable the MMU with 1-1 mapping (ie, low 8 8K blocks of RAM map to the 8 blocks of
 physical address space. MMU is enabled, ROM still enabled)
-1. the Fixed RAM Top (FRT) mode of the MMU is *not* enabled.
+1. the Fixed RAM Top (FRT) mode of the MMU is *not* enabled. An additional write to the MMU
+is enabled (eg, as part of the start-up code in REL) in order to enable this mode.
 1. load data from the SDcard: 18, 256-byte sectors from track 34 of the disk image loaded
 into memory starting at address $2600 (SD card blocks are 512 bytes. I fit 1 256byte sector
 into each block -- wasting half the block)
