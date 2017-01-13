@@ -29,13 +29,12 @@ into each block -- wasting half the block)
 to block's 6 physical address space. Write the vectors, then map it back (for example,
 "0100 DFF2 !" is a 16-bit store of data $0100 to address $DFF2. After mapping this back it
 will appear at address $FFF2)
-
-4/ Finally, (2602 PIVOT) disable the ROM and jump to address $2602 to enter the NITROS boot
+1. Finally, (2602 PIVOT) disable the ROM and jump to address $2602 to enter the NITROS boot
 code.
 
 On entry to the NITROS boot code.. the boot code sees a full 64Kbyte RAM address
 space (with the exception of the I/O region $FFD0-$FFDF), interrupts are
 disabled, timer is disabled, ROM is disabled, vectors are set up at the top of
-memory as expected by L2 NITROS, MMU is enabled with TR=0.  IF the MMU was to be
+memory as expected by L2 NITROS, MMU is enabled with TR=0.  If the MMU was to be
 disabled at this point, everything would continue quite happily because the
 virtual address space is an exact match for the physical address space.
