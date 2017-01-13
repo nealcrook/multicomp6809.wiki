@@ -71,6 +71,31 @@ http://www.nitros9.org/documents.html
 
 https://github.com/bnobel/Nitros9-Level-3
 
+# The boot process
+
+The boot process involves two files:
+
+1. kernelfile - lives on track34. Contains modules rel, krn, booter. booter is a cut-down device driver that ONLY knows how to look in LSN0 of the boot device to find the start address of a file and then load it. For mc09 the boot devices is a virtual disk image on the SD card.
+1. bootfile - lives in the "normal" filesystem of the boot device. Contains, at a minimum, the modules needed to get the system up and running to a shell. Other modules can be hand-loaded after boot so there is no need to add too much stuff to the bootfile.
+
+Each NitrOS9 module is completely relocatable. From the shell, you can load and unload any module (that's not in use) *except* that you cannot unload any of the modules that make up the kernelfile or the bootfile.
+
+When you load modules manually, they are loaded starting at a page boundary. When you load modules as part of the kernelfile or bootfile, they are abutted so that (overall) they occupy less memory than if they were loaded manually.
+
+The kernelfile and bootfile are each created simply by concatenating the composite modules. For the bootfile (in L1 and L2) and for the kernelfile (in L1) this means that the load address of a module -- other that the first module -- is not pre-defined, can be any byte location, and is subject to change if there are code changes in earlier modules in the concatenation. All of this is OK, because a module must be written to be position-independent. However, it does make debugging tricky because the source code/assembly listing has a code origin of 0 which will never match up with the actual execution address of a module.
+
+The L2 kernelfile is special, because it is designed so that its parts: rel, krn, booter are in the specific order (1)  rel (2) booter (3) krnP1, and each module contains pad bytes so that (1) the start address of each module is Known and Fixed and (2) the end address of the krn is right at the top of memory
+
+Since each of the modules is relocatable, the "logical" start address in the assembly listings is 0 for each module. Therefore, when debugging you need to add an offset to the assembly listing address to make it correspond with the actual address.
+
+When debugging the bootfile and the L2 kernelfile, this is messy, because the offset of a file can change each time you make a code change in any one of the modules. When debugging the L1 kernelfile, the padding in each module keeps the offsets constant, so that working out the correspondence between memory addresses and the assembly listing is as straightforward as it gets:
+
+````
+rel loads at address $2600 (its entry point is $2602) and then relocates itself to address $ED00
+booter loads at address $EE30
+krn loads at address $F000
+````
+
 # Level 2 kernel versions
 
 The Level 2 kernel files are in level2/modules/kernel. There are two versions of
