@@ -308,7 +308,7 @@ This is version 27.0:0. The final 3 .C files are just examples; useful for check
 
             OSM.CMD       t38,s15 - t39,s28   86 sectors 04-16-85
 
-- big and exists in lots of places.
+- big and exists in lots of places. Macro Assembler from Lloyd I/O. Compare with ASMB or with CRASMB, a cross-assembler which may take the same syntax.
 
 Irrelevant files (I should remove them):
 
