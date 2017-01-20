@@ -11,23 +11,21 @@ The easiest way to add a real-time clock (RTC) is to get a pre-built DS1302 modu
 
 There is a utility in the NitrOS9 code that allows you to set the time at boot using the RTC. Test it like this:
 
-# Boot NitrOS9, enter the date manually
-# At the command prompt type mc09rtc -w (should set the RTC from the system time)
-3/ at the command prompt type mc09rtc -d (dumps the contents of the RTC memory)
-if you look at the DS1302 data sheet you can see what each of the values mean, but if you repeat step 3/ multiple times you should see the seconds count advance, and (eventually) the minute count advance
-4/ power down, leave off for a minute then power up and boot to nitros again
-5/ at the command prompt type mc09rtc -d
-see that the time is still correct (ie that it continued to advance while the power was off
-6/ at the command prompt type mc09rtc -r (should set the system time from the RTC)
-7/ if all of this works, change the nitros startup script replacing the "date" command with "mc09rtc -r"
+1. Boot NitrOS9, enter the date manually
+1. At the command prompt type ````mc09rtc -w```` (should set the RTC from the system time)
+1. At the command prompt type ````mc09rtc -d```` (dumps the contents of the RTC memory). If you look at the DS1302 data sheet you can see what each of the values mean, but if you repeat this step multiple times you should see the seconds count advance, and (eventually) the minute count advance
+1. Power down the board, leave it off for a minute then power up and boot to NitrOS9 again
+1. At the command prompt type ````mc09rtc -d```` again. You should see that the time is still correct (ie that it continued to advance while the power was off)
+1. At the command prompt type ````mc09rtc -r```` (should set the system time from the RTC)
 
-
-I realise that you will have tried some of these steps but I don't know which ones, so I have given a complete flow.
+If all of that works correctly, change the NitrOS9 ````startup```` script replacing the ````date -t```` command with the command ````mc09rtc -r````.
 
 If step 3 fails, the RTC is not connected correctly or the RTC is faulty or the RTC crystal is not oscillating. Try putting your finger on the bottom of the RTC pcb and power-cycling the whole board then repeating steps 1-3. If that makes a difference, you might need a tiny (5pF?) cap from one leg of the crystal to gnd.
 
 If step 5 fails, its a problem with the battery *or* the RTC did not get the correct bits set to turn on the clock (the register dump will tell you) which would imply unreliable comms or a bug in the mc09rtc code.
 
-FYI, all of my code changes for the nitros port are now (as of last week) in the official repository. The mc09rtc code is here:
+Otherwise, it could be bad connection from the FPGA through the main board to the RTC board; you may need a simple scope or logic analyser to check the signals.
+
+The mc09rtc code is here:
 
 https://sourceforge.net/p/nitros9/code/ci/default/tree/level1/cmds/mc09rtc.asm
