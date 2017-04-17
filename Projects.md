@@ -11,13 +11,13 @@ This is really a to-do list of little hardware and software projects
 * Utility to swap disks
 * Expand UART to full capability (8-bit, parity)
 * Write drivewire4 driver for FLEX
-* Port NITROS9
+* DONE Port NITROS9
 * Revise EXEC09 to add a startup phase so that it will run .HEX files without trouble.
-* Debug problem with FLEXTRACT not getting R files correctly
+* DONE Debug problem with FLEXTRACT not getting R files correctly
 * DONE Write PERL code for binary file random read/write so that it can present a .dsk file as a virtual filesystem with delete/create/edit/check capability, and a "repack" command
-* Try FLEX 9.1
+* DONE Try FLEX 9.1
 * DONE Carve unused sectors off existing FLEX.COR
-* Get FLEX.COR to the "correct" place on the disk as though it was a proper distribution disk
+* DONE Get FLEX.COR to the "correct" place on the disk as though it was a proper distribution disk
 * Fix maths error in camelforth documented by Brad
 * DONE Instructions for FIXing FLEX.SYS to give correct terminal settings
 
