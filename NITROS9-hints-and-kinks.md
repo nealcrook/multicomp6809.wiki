@@ -18,7 +18,7 @@
     dir <dir>    -- directory of (subdirectory) <dir> in current default disk
     free /d3     -- report free space on disk (disk /d3 in this case)
 
-# Places to go for NitrOS-9 and OS-9 manuals, software and other documentation:
+## Places to go for NitrOS-9 and OS-9 manuals, software and other documentation:
 
 * http://os9projects.com/CD_Archive/TUTORIAL/OS9/INSIDEOS9/InsideOS9.pdf
 * http://os9projects.com/
@@ -27,3 +27,4 @@
 * http://www.lomont.org/Software/Misc/CoCo/Lomont_CoCoHardware.pdf -- hardware description of the Coco
 * https://sites.google.com/a/aaronwolfe.com/cococoding/home -- Aaron Wolfe's collection of tools and documentation
 * http://www.rtsi.com/ -- OS-9 software archive
+* http://www.colorcomputerarchive.com/
