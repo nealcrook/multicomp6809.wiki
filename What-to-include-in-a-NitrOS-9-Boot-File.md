@@ -14,23 +14,23 @@ present, so we should do the whole boot from there.
 To load DW later (explanation from Kip)
 
 1. append all the driver and associated descriptor modules into a file:
-''''
-merge driver descriptor1 [descriptor2..]>somename
-''''
+````
+> merge driver descriptor1 [descriptor2..]>somename
+````
 2. make it executable:
-''''
-attr somename e pe
-''''
+````
+> attr somename e pe
+````
 3. load it:
-'''''
-load somename
-'''''
+````
+> load somename
+````
 You can see all of the loaded modules like this:
-
-mdir
-
+````
+> mdir
+````
 You can remove a module from memory like this:
-
-unlink somename
-
-You should only unlink modules that have been placed in memory by use of 'load'.
+````
+> unlink somename
+````
+You should only ````unlink```` modules that have been placed in memory by use of ````load````.
