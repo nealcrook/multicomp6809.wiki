@@ -1,6 +1,6 @@
-# Multicomp09 State at boot
+# Multicomp6809 State at boot
 
-After hardware reset, Multicomp09 executes the Camel FORTH ROM. From the FORTH
+After hardware reset, Multicomp6809 (hereafter "mco9") executes the Camel FORTH ROM. From the FORTH
 prompt, the word NITROS9 performs the primary bootstrap: it will load and
 execute a program from track 34 of the NITROS virtual disk image stored on the
 SD card. Specifically, the primary bootstrap looks like this:
