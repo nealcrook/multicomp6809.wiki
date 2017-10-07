@@ -14,13 +14,13 @@ present, so we should do the whole boot from there.
 To load DW later (explanation from Kip)
 
 1. append all the driver and associated descriptor modules into a file:
-'''''
+''''
 merge driver descriptor1 [descriptor2..]>somename
-'''''
+''''
 2. make it executable:
-'''''
+''''
 attr somename e pe
-'''''
+''''
 3. load it:
 '''''
 load somename
