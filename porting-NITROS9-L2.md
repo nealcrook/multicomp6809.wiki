@@ -97,27 +97,32 @@ When debugging the bootfile and the L2 kernelfile, this is messy, because the of
 
 # Level 2 kernel versions
 
-The Level 2 kernel files are in level2/modules/kernel. There are two versions of
+The Level 2 kernel files are in level2/modules/kernel. There are three versions of
 the kernel:
 
 ````
 krn.asm
 ccbkrn.asm
+mc09krn.asm
 ````
 
-Both of these contain a set of "use" statements to pull in other chunks of code
+Each version contains a set of "use" statements to pull in other chunks of code
 from the level2/modules/kernel tree. There are two kernel-specific "use"d files:
 fnproc.asm/ccbfnproc.asm and an fsrqmem.asm/ccbfsrqmem.asm. All the others are
 common between the two kernels.
 
 "ccb" stands for CocoBoot and is a project by Brett Gordon, who also works on
 Fuzix. CocoBoot is intended as a better booting mechanism for a Coco. Since it
-seems to not be actively developed, I chose to use krn.asm as the starting point.
+seems to not be actively developed, I chose to use krn.asm as the starting point
+for producing mc09krn.asm. 
 However, I patched the krn and ccbkrn sources to minimise the differences between
 them (mainly, taking comment additions from Brett) -- those changes are now in
 the main NitrOS9 repository. I also note that Brett's code fixes what looks like
-a bug in the krn.asm code; the mc09l2 kernel uses that bug-fix and Brett's automatic
+a bug in the krn.asm code; the mc09krn.asm uses that bug-fix and Brett's automatic
 code-padding change.
+
+(For Level 1, the changes required to support mc09 in the kernel are very small, and
+so there is no mc09-specific Level 1 kernel).
 
 References:
 
