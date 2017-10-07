@@ -25,5 +25,5 @@ where:
 TERM_MC09       = $(MD)/mc6850.dr $(MD)/term_mc6850.dt $(MD)/term_mc6850_t0.dt $(MD)/term_mc6850_t1.dt
 MC09SDC_80D     = $(MD)/mc09sdc.dr $(MD)/s0_80d.dd $(MD)/s1_80d.dd $(MD)/s2_80d.dd $(MD)/s3_80d.dd
 ````
-(the Multicomp6809 Level 1 makefiles might still contain some redundant junk that I
-inherited from cloning the coco1 stuff. I have done a review and stripped out all of it that I could spot easily).
+The Multicomp6809 Level 1 makefiles might still contain some redundant junk that I
+inherited from cloning the coco1 stuff. I have done a review and stripped out all of it that I could spot easily.
