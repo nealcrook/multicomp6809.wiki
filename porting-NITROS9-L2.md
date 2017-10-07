@@ -183,3 +183,4 @@ There is more gory detail here:
 * [[Is SYSGO required in a NitrOS-9 Boot File?]]
 * [[Memory sizing in NitroOS-9]]
 * [[Drivewire for NitrOS-9]]
+* [[mc09 L2 Port status Nov 2016]] -- of historical interest only, if at all.
