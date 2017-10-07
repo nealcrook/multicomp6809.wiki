@@ -111,13 +111,11 @@ not locked with FRT yet)"
 
 Here is a memory sizing algorithm that I came up with but have not coded/tested:
 
-assumption: MMU is set up with "flat" 1-1 mapping
-
-pass 1: using one logical block, select each physical block in turn working down
+* assumption: MMU is set up with "flat" 1-1 mapping
+* pass 1: using one logical block, select each physical block in turn working down
 from 31 to 0. Write a unique value into (eg) location 0,1 in the block. For
 example, write the block number and inverse block number
-
-pass 2: using one logical block, select each physical block in turn working up
+* pass 2: using one logical block, select each physical block in turn working up
 from 0 to 31. Check for the unique value and stop when you fail to find it
 
 The aliasing makes real memory (in low address space) repeat at high
@@ -128,6 +126,9 @@ This is destructive but that can be solved by optimisation 1: assume that at
 least 64K is present and mapped in to logical address space. Just test block
 31..8. Now the fact that these (unmapped) blocks have been messed with should
 not matter.
+
+(Update: the memory sizing routine that I ended up implementing is *much* simpler than that;
+it assumes that there are only 2 legal memory sizes, corresponding to 1 or 2 memory chips fitted, and works out which of the two exist).
 
 10Sep2016 Bill wrote: "I am having trouble packing the MMU task switching from
 Level 2 to fit into the Multicomp MMU.  the original routine just uses a loop
