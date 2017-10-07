@@ -40,15 +40,12 @@ MMU behaviour is attached here as APPENDIX 1 (it is simply cut from the header
 of the RTL) but, in summary:
 
 * FRT is disabled by default.
-
 * When enabled it will map the top 256 bytes of physical block 7 (the top of the
   block currently mapped to $E000-$FFFF) *permanently* to the top 256 bytes of
   the CPU address space.
-
 * To enable FRT, do a byte store of $20 to address $FFDE - do this early in the
   track34 code. After this subsequent writes that you do to $FFDE should always
   have bits [7] and [5] set to 1.
-
 * One of the LEDs is connected up to the FRT signal, for debug (it is
   LED_7). You should see the LED light when you do that byte store, and stay
   high forever.
