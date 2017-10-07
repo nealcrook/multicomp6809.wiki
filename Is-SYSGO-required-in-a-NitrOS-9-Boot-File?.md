@@ -16,3 +16,5 @@ Don't know/see where the sysgo module is searched for in the root directory. In
 all cases, the *name* of the module is set by the entry in init.asm: "SysGo"
 but, of course, that tells you nothing about the name of the file that it might
 reside in.
+
+Edit: I think I did eventually work this out, so I need to go back through my notes and revise the material above.
