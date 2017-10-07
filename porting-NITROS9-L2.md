@@ -132,3 +132,8 @@ https://code.google.com/archive/p/legsforth/
 
 https://sites.google.com/site/cocoboot2/home
 
+
+# More Detail
+
+There is more gory detail here:
+
