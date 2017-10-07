@@ -160,7 +160,7 @@ https://sites.google.com/site/cocoboot2/home
 
 # The Bootlist
 
-On a built NITROS9 system disk there is a NITROS9/BOOTLISTS directory. The make
+On a built NitrOS-9 system disk there is a NITROS9/BOOTLISTS directory. The make
 process just copies in stuff from the bootlists directory of the tree. ie: dw.bl
 standard.bl
 
@@ -176,8 +176,9 @@ the porting process.
 
 There is more gory detail here:
 
-[[mc09 L1 Boot files]]
-[[mc09 L2 Boot files]]
-[[mc09 L2 Device Drivers]]
-[[What to include in a NITROS9 Boot File]]
-[[SYSGO or not for NITROS9?]]
+* [[mc09 L1 Boot files]]
+* [[mc09 L2 Boot files]]
+* [[mc09 L2 Device Drivers]]
+* [[What to include in a NitrOS-9 Boot File]]
+* [[Is SYSGO required in a NitrOS-9 Boot File?]]
+* [[Memory sizing in NitroOS-9
