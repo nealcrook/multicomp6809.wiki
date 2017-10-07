@@ -78,7 +78,33 @@ The boot process involves two files:
 1. kernelfile - lives on track34. Contains modules rel, krn, booter. booter is a cut-down device driver that ONLY knows how to look in LSN0 of the boot device to find the start address of a file and then load it. For mc09 the boot devices is a virtual disk image on the SD card.
 1. bootfile - lives in the "normal" filesystem of the boot device. Contains, at a minimum, the modules needed to get the system up and running to a shell. Other modules can be hand-loaded after boot so there is no need to add too much stuff to the bootfile.
 
-Each NitrOS9 module is completely relocatable. From the shell, you can load and unload any module (that's not in use) *except* that you cannot unload any of the modules that make up the kernelfile or the bootfile.
+Each NitrOS9 module is completely relocatable. From the shell, you can load and unload any module (that's not in use) *except* that you cannot unload any of the modules that make up 
+
+Based on the stuff above, looks like we need this..
+
+The makefile targets (level2/mc09l2/makefile) are named KERNELFILE and
+BOOTFILE_MC09SD, corresponding (in level2/mc09l2/bootfiles/makefile) to
+KERNEL_MC09SD and BOOTFILE_MC09SD.
+
+KERNEL_MC09SD   = $(MD)/rel_80 $(MD)/boot_sdc $(MD)/krn
+
+(the _80 refers to 80-column output. boot_sdc contains a cut-down subset of the
+disk driver code; just enough to be able to read a file from a specified start
+LSN).
+
+BOOTFILE_MC09SD =  $(MD)/krnp2 $(MD)/ioman $(MD)/init \
+                $(MD)/rbf.mn \
+                $(MD)/dds0_80d.dd \
+                $(MC09SDC_80D) \
+                $(MD)/scf.mn \
+                $(TERM_MC09) \
+                $(PIPE) \
+                $(CLOCK50HZMC09)
+
+where:
+TERM_MC09       = $(MD)/mc6850.dr $(MD)/term_mc6850.dt $(MD)/term_mc6850_t0.dt $(MD)/term_mc6850_t1.dt
+MC09SDC_80D     = $(MD)/mc09sdc.dr $(MD)/s0_80d.dd $(MD)/s1_80d.dd $(MD)/s2_80d.dd $(MD)/s3_80d.dd
+the kernelfile or the bootfile.
 
 When you load modules manually, they are loaded starting at a page boundary. When you load modules as part of the kernelfile or bootfile, they are abutted so that (overall) they occupy less memory than if they were loaded manually.
 
@@ -132,8 +158,26 @@ https://code.google.com/archive/p/legsforth/
 
 https://sites.google.com/site/cocoboot2/home
 
+# The Bootlist
+
+On a built NITROS9 system disk there is a NITROS9/BOOTLISTS directory. The make
+process just copies in stuff from the bootlists directory of the tree. ie: dw.bl
+standard.bl
+
+The bootlist provides a mechanism for creating a new/customised bootfile on a
+running system. First edit the bootlist, then run the mb script. This creates a
+new bootfile (presumably with the correct name and indexed by LSN0). The new
+bootfile would then be used after a reboot.
+
+Bottom line: the bootlist is not something that we need to worry about during
+the porting process.
 
 # More Detail
 
 There is more gory detail here:
 
+[[mc09 L1 Boot files]]
+[[mc09 L2 Boot files]]
+[[mc09 L2 Device Drivers]]
+[[What to include in a NITROS9 Boot File]]
+[[SYSGO or not for NITROS9?]]
