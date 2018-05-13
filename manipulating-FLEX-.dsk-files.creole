@@ -1,6 +1,6 @@
 ==== Resources ====
 * The PERL script flex_vfs in the bin/ area of this repository
-* Read this http://www.waveguide.se/?article=reading-flex-disk-images and download/compile the two programs that the author wrote
+* Read this http://www.waveguide.se/?article=reading-flex-disk-images (you could download/compile the two programs that the author wrote, but my flex_vfs tool can now do all of that and much more)
 * The PERL script sd_image2flex_dsk in the bin/ area of this repository
 * The PERL script flex_disk_manip in the flex/ area of this repository
 
