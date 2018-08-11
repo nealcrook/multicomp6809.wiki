@@ -2,7 +2,7 @@ Fuzix is Alan Cox's unix-like OS for small systems. The code is on github here:
 
 https://github.com/EtchedPixels/FUZIX
 
-## Fuzix on Multicomp09
+## Fuzix on Multicomp6809
 
 The main github repository has all of the code and documentation. FUZIX can be started from Camel FORTH using the word FUZIX. The pre-built SD card image includes a boot-loader image and the root filesystem image. The latest pre-built SD card image can be found here:
 
