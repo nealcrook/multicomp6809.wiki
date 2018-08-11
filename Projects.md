@@ -18,6 +18,6 @@ This is really a to-do list of little hardware and software projects
 * DONE Try FLEX 9.1
 * DONE Carve unused sectors off existing FLEX.COR
 * DONE Get FLEX.COR to the "correct" place on the disk as though it was a proper distribution disk
-* Fix maths error in camelforth documented by Brad
+* Fix maths error in CamelForth documented by Brad
 * DONE Instructions for FIXing FLEX.SYS to give correct terminal settings
 
