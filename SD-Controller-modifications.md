@@ -7,9 +7,9 @@ that to cover both SDSC and SDHC).
 3. Merged the two processes that used n_wr into a single process.
 4. Added names to all the processes (aids debug in simulation).
 5. Corrected a bug where init_busy was 0 for one half sdSCLK time immediately after reset (unlikely to cause a problem in practice).
-6. Changed the clocking. Previously the design used a "derived clock" - the clock input was a divided-down clock from the 50MHz input. The design is now intended to use the 50MHz clock directly and is clock-gated to run at a lower rate to generate an appropriate sdSCLK. The clock-gating is controlled by a divider whose value is set through a generic. Using a gated clock rather than a divided clock has the apparent disadvantage that the logic needs to timing close at 50MHz (even though it will never actually run that fast). However, since the logic will timing-close at that speed with no effort, it is not a real disadvantage. The compensating advantage is that derived clocks are always a
+6. Merged in changes from RHKoolap which add support for SDHC cards.
+7. Changed the clocking. Previously the design used a "derived clock" - the clock input was a divided-down clock from the 50MHz input. The design is now intended to use the 50MHz clock directly and is clock-gated to run at a lower rate to generate an appropriate sdSCLK. The clock-gating is controlled by a divider whose value is set through a generic. Using a gated clock rather than a divided clock has the apparent disadvantage that the logic needs to timing close at 50MHz (even though it will never actually run that fast). However, since the logic will timing-close at that speed with no effort, it is not a real disadvantage. The compensating advantage is that derived clocks are always a
 nuisance and can make timing closure (particularly meeting hold) difficult. To use the new clocking, change the port map like this:
-
 
      sd1 : entity work.sd_controller
      generic map(
@@ -31,4 +31,4 @@ nuisance and can make timing closure (particularly meeting hold) difficult. To u
              clk => clk
      );
 
-7. Merged in changes from RHKoolap which add support for SDHC cards.
+
