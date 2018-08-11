@@ -1,6 +1,11 @@
-The latest FLEX disk image now contains BUGGY.CMD, a port of Lennart Benschop's 6809 debug monitor.
+BUGGY is Lennart Benschop's 6809 debug monitor. You can find the original source elsewhere on github.
 
-When you start up FLEX and type MON, it takes you straight back to the prompt.
+I have ported BUGGY to multicomp6809; two versions are available:
+
+* From CAMELFORTH you can type BUGGY to load and start it.
+* From FLEX you can load BUGGY.CMD -- usage notes below.
+
+When you start up FLEX and type MON, it takes you straight back to the (FLEX) prompt.
 
 But, if you first type BUGGY it will load the debug monitor into high memory and patch the MON command with an entry point in the monitor. Here is a simple session loading, entering and leaving
 buggy:
@@ -56,4 +61,4 @@ Other command tips:
 * Single step is not yet working
 * Xmodem is untested (and likely to remain that way).
 
-I found about 4 places where buggy would not work because the original assembler was not compatible with AS9. I found one zero-day bug which made the assembler hang on bad syntax. The original code is elsewhere on github.
+I found about 4 places where buggy would not work because the original assembler was not compatible with AS9. I found one zero-day bug which made the assembler hang on bad syntax.
