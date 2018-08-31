@@ -4,8 +4,10 @@ Obviously there are lots of ways of constructing this design.. you could build i
 
 or you could design a PCB, or you could buy a PCB that someone has already designed.
 
-User Dr Acula on http://www.retrobrewcomputers.org has designed several PCBs, described [[here|http://www.retrobrewcomputers.org/doku.php?id=boards:sbc:multicomp:start]]. The cheapest of these costs less than £3.00 and looks like this:
+User Dr Acula on http://www.retrobrewcomputers.org has designed several PCBs, described [[here|http://www.retrobrewcomputers.org/doku.php?id=boards:sbc:multicomp:start]]. The cheapest of these is the "Multicomp Cyclone II-C" board, (v1.10) which measures 100mm x 100mm, costs less than £3.00 and looks like this:
 
 {{https://github.com/nealcrook/multicomp6809/blob/master/photos/20160106_cyclone_ii_c_built.jpg}}
+
+You can buy a batch of 10 boards from an online vendor in China, or you can join the forum at http://www.retrobrewcomputers.org and find someone to sell you a single board.
 
 Also, check out Dr Acula's other designs at http://www.smarthome.jigsy.com/fpga
