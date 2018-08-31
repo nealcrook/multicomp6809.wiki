@@ -14,6 +14,5 @@ Alternatively, if you want to build FUZIX from source, you will need a Linux sys
 
 https://launchpad.net/~tormodvolden/+archive/ubuntu/m6809
 
-Next, you need to check out the code from github (eg, download a .gz file). Change your $PATH to put FUZIX/Build/tools at the *start* of your $PATH -- so that "which m6809-unknown-ld" returns "FUZIX/Build/tools/m6809-unknown-ld" then follow the instructions in FUZIX/Kernel/platform-multicomp09/README.
+Next, you need to check out the FUZIX code from github (eg, download a .gz file). Change your $PATH to put FUZIX/Build/tools at the *start* of your $PATH -- so that "which m6809-unknown-ld" returns "FUZIX/Build/tools/m6809-unknown-ld" then follow the instructions in FUZIX/Kernel/platform-multicomp09/README.
 
-You need Linux and you need toolkit and gcc-6809 installed. Check out Alan's FUZIX repository from github. Put 
