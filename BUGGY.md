@@ -49,6 +49,7 @@ Srec   {SO<addr> or SS<addr>,<len> or S1<bytes> or S9<bytes>}
 Trace  {T}
 Xmodem {XSaddr,len XLaddr,len XX XOcrlf,filler, XSSaddr,len}
 Help   {H}
+````
 
 Other command tips:
 * Just use the first letter of the command
@@ -57,7 +58,7 @@ Other command tips:
 * For e (edit memory) a byte needs 2 characters (eg; 04 not 4)
 * For e use "." to exit, or "-" to skip back by one location.
 * Breakpoints work but you cannot spin around a loop using a single breakpoint: you need to use 2 (see the source code for explanation why)
-* Single step is working (relies on the NMI-based logic in the mem_mapper2 hardware)
+* Single step is working (the hardware is described in [SingleStep](SingleStep))
 * Xmodem is untested (and likely to remain that way).
 
 I found about 4 places where buggy would not work because the original assembler was not compatible with the assembler as9. I found one zero-day bug which made the assembler hang on bad syntax.
