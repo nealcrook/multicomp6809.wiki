@@ -1,4 +1,4 @@
-== Test program for single-step ==
+## Test program for single-step
 
 Here's the idea:
 
@@ -14,7 +14,7 @@ For more details, refer to the [[Programming guide]].
 
 The facility is now baked-in and working in the latest version of BUGGY. Here is a test program that I used to make sure it was working correctly. To try it out, load BUGGY from CamelForth and type it in by hand (ah, the nostalgia).
 
-{{{
+````
 0001                         * Type-in test program for trying multicomp NMI single-step logic on
 0002                         * real hardware: type in and execute under the control of BUGGY
 0003                         *
@@ -131,13 +131,12 @@ The facility is now baked-in and working in the latest version of BUGGY. Here is
 0114 2072 00                         FCB $00   * UL         FE
 0115 2073 00                         FCB $00   * PCH        20
 0116 2074 00                         FCB $00   * PCL        5B (205A incremented)
-}}}
+````
 
-=== Waveforms ===
+## Waveforms
 
 Here is a simulation:
-
-{{https://github.com/nealcrook/multicomp6809/blob/master/photos/nmi_sstep.png|NMI simulation waveform}}
+![NMI single-step simulation waveforms](https://github.com/nealcrook/multicomp6809/blob/master/photos/nmi_sstep.png)
 
 This is a PNG file - you can find it here: https://github.com/nealcrook/multicomp6809/blob/master/photos/nmi_sstep.png (it doesn't seem possible to zoom in on the WIKI view).
 
