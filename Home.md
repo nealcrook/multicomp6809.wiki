@@ -6,18 +6,27 @@ I have made a number of hardware and software modifications to a 6809 version of
 * [[Stuck?]]
 * [[Projects]]
 
-
-----
-
+***
+## Hardware
 
 * [[Multicomp Construction]]
 * [[Simulating multicomp]]
 * [[Debugging]]
 * [[Altara hints and kinks]]
 * Modifications to Grant's design: [[VDU modifications]], [[SD Controller modifications]], [[CPU and clocking modifications]]
+* Additions to Grant's design: [[GPIO unit]] including [[Adding a RTC]]
+* Additions to Grant's design: [[simple memory mapping unit]] (obsolete) and [[mk2 memory mapping unit]] - the latter also includes a Timer and a [[SingleStep]] unit.
+
+You can also find detailed construction details for a Multicomp PCB, and pre-built FPGA and SDcard images [[here|http://www.retrobrewcomputers.org/doku.php?id=boards:sbc:multicomp:cycloneii-c:start]].
+
+***
+## Emulation
+
+* [[exec09]] 
+
+***
+## Software
 * [[Programming guide]]
-* New I/O device: [[GPIO unit]] including [[Adding a RTC]]
-* New I/O devices: [[simple memory mapping unit]] and [[mk2 memory mapping unit]] - the latter also includes a Timer and a [[SingleStep]] unit.
 * [[CamelForth]] including [[CamelForthSaveLoad]]
 * Lennart Benschop's 6809 debug monitor, [[BUGGY]]
 * [[CUBIX]]
@@ -25,4 +34,4 @@ I have made a number of hardware and software modifications to a 6809 version of
 * [[Fuzix]]
 * NITROS9 including [[links]], [[Booting a pre-built NITROS9 system disk]], [[porting NITROS9 L1]], [[porting NITROS9 L2]], [[NITROS9 hints and kinks]], [[mc09 L1 Boot files]], [[mc09 L2 Boot files]]
 
-You can also find detailed construction details for a Multicomp PCB, and pre-built FPGA and SDcard images [[here|http://www.retrobrewcomputers.org/doku.php?id=boards:sbc:multicomp:cycloneii-c:start]].
+
