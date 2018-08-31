@@ -22,7 +22,7 @@ The memory mapper requires external wiring changes to connect extra SRAM address
 
 Grab the mem_mapper2.vhd file, add it to the files list and edit your top-level to include an entity declaration like this:
 
-`````
+````
 mm1 : entity work.mem_mapper2
     port map(
             n_reset => n_reset,
