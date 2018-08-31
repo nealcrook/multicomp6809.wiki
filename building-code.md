@@ -1,10 +1,10 @@
-====Resources====
+## Resources
 
 * 6809 assembler. The "definitive" assembler, as9, can be found at http://home.hccnet.nl/a.w.m.van.der.horst/m6809.html -- as can its manual.
 * 6809 disassembler. I use f9dasm; you can find various copies of it around but the original author has it on a repository at github here: https://github.com/Arakula/f9dasm
 * Code conversion tools hex_addr_remap and hex2bin (referred to below) are PERL scripts that you can find in the bin/ directory of this github repository.
 
-====Flow====
+## Flow
 
 Different tools want code in different forms. These include:
 
@@ -15,31 +15,24 @@ Different tools want code in different forms. These include:
 
 A typical incantation for the assembler looks like this:
 
-{{{
-as9 myfile.asm -l s19 now
-}}}
+`$ as9 myfile.asm -l s19 now`
+
 
 This generates a listing file myfile.lst and an image file myfile.s19, in srecord format.
 
 I use a linux tool srec_cat to convert from srecord to hex:
 
-{{{
-srec_cat myfile.s19 -Output myfile.hex -Intel -Data-Only -address-length=2
-}}}
+`$ srec_cat myfile.s19 -Output myfile.hex -Intel -Data-Only -address-length=2`
 
 There are numerous other tools around that can do this manipulation, else write your own in PERL (the formats are simple, line-based and described in detail on Wikipedia and elsewhere).
 
 I use a PERL script to convert HEX files in absolute format to relative format (this requires changing the address field and recalculating the per-line checksum):
 
-{{{
-hex_addr_remap e000 myfile.hex > myfile.hex_remap
-}}}
+`$ hex_addr_remap e000 myfile.hex > myfile.hex_remap`
 
 I use a PERL script to convert HEX files to binary:
 
-{{{
-hex2bin myfile.hex > myfile.bin
-}}}
+`$ hex2bin myfile.hex > myfile.bin`
 
 The disassembler has a number of lovely features including:
 
