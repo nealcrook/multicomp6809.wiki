@@ -6,7 +6,7 @@ https://github.com/EtchedPixels/FUZIX
 
 The main github repository has all of the code and documentation. FUZIX can be started from Camel FORTH using the word FUZIX. The pre-built SD card image includes a boot-loader image and the root filesystem image. The latest pre-built SD card image can be found here:
 
-https://www.retrobrewcomputers.org/doku.php?id=boards:sbc:mu lticomp:cycloneii-c:start#downloads
+https://www.retrobrewcomputers.org/doku.php?id=boards:sbc:multicomp:cycloneii-c:start#downloads
 
 If you want to generate an SD card image that includes the FUZIX stuff, the easiest approach is to take my pre-build SD card image, use bin/extract_sd_image to get the FUZIX stuff, then regenerate an SD card image with the extracted FUZIX stuff included.
 
