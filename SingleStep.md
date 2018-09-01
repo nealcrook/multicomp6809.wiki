@@ -10,7 +10,7 @@ Now we're in the same state that we started in, except 1 instruction of the prog
 
 For more details, refer to the [[Programming guide]].
 
-The hardware for this timed NMI generation is incorporated in the [[mk2 memory mapping unit]] and is used by the "step" command in the latest version of BUGGY.
+The hardware for this timed NMI generation is incorporated in the [[mk2 memory mapping unit]] and is used by the "Trace" command in the latest version of BUGGY.
 
 ## Test program for single-step
 
