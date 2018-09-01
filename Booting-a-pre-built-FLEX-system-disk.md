@@ -1,56 +1,56 @@
 This page describes how to get FLEX working on a 6809 multicomp design. It assumes that:
 
-* You are using Camelforth as your boot ROM
+* You are using CamelForth as your boot ROM
 * You have at least 64Kbytes of RAM (ie, external RAM)
 * You have a VGA VDU, PS/2 keyboard and SDcard
-* You have my [[mk2 memory mapping unit]] (though strictly speaking this is not needed for running FLEX nor is it necessary to use it to disable the boot ROM)
+* You have the [[mk2 memory mapping unit]] (though strictly speaking this is not needed for running FLEX nor is it necessary to use it to disable the boot ROM)
 
 If any of these assumptions are false, you should follow [[porting FLEX from first principles]] instead. 
 
 If you want to play along but without hardware you can [[run FLEX on exec09]]
 
-==== Creating an SD card image ====
+## Creating an SD card image
 The system disk image multicomp09_flex.dsk in the repository should work with no modification. You need to create an SDcard image and transfer it to an SDcard, using the instructions in [[creating an SDcard for FLEX]].
 
-==== Boot ====
-Slot the SDcard into your multicomp09 and power-up. You should get the Camelforth start-up banner. Type FLEX and press <return>. The screen should look like this:
+## Boot
+Slot the SDcard into your multicomp and power-up. You should get the CamelForth start-up banner. Type FLEX and press <return>. The screen should look like this:
 
-{{{
+````
 6809 CamelForth v1.0  25 Apr 95
 FLEX FLEX......................
 
 FLEX 9.0
 
 DATE (MM,DD,YY)?
-}}}
+````
 
 The **only** thing that you typed was the first "FLEX". Even though you pressed <return>, the computer did not echo it.
 
 You should be able to enter a date, press <return> and get to the FLEX prompt ("+++"). Now read [[FLEX hints and kinks]] to get the terminal settings correct for the VDU.
 
-=== It didn't boot ===
+## It didn't boot
 
 If things didn't go so smoothly, here are some tips to inspect the system and fault-find the problem. Even if it did all work, you might want to read on just to learn about the FLEX boot process.
 
-==== First inspect your system disk ====
+### First inspect your system disk
 
 Use flex_disk_manip to identify the location of the system files on your disk image:
 
-{{{
-flex_disk_manip multicomp09_flex.dsk -info -dir
-}}}
+````
+$ flex_disk_manip multicomp09_flex.dsk -info -dir
+````
 
 Locate these two lines:
 
-{{{
+````
    FLEX.COR      t37,s65 - t38,s14 (  22 sectors) 06-27-97
    FLEX.SYS      t39,s32 - t39,s55 (  24 sectors) 05-31-79
-}}}
+````
 
 This tells us that FLEX.COR is 22 sectors in size and starts at track 37, sector 65 and that FLEX.SYS is 24 sectors in size and starts at track 39, sector 55. Keep a note of those numbers as we will be checking them later.
 
-==== How the boot process works ====
-When you issue the command FLEX from Camelforth, it loads the boot sector from the FLEX system disk (which is part of your SDcard image) into memory, and jumps to it. The boot sector is the first 256 bytes of the first block of the system disk image. It is loaded to memory at address $C800 and then FORTH branches to $C800 and never comes back. The source code for this is in multicomp09_flex_loader.asm.
+### How the boot process works
+When you issue the command FLEX from CamelForth, it loads the boot sector from the FLEX system disk (which is part of your SDcard image) into memory, and jumps to it. The boot sector is the first 256 bytes of the first block of the system disk image. It is loaded to memory at address $C800 and then FORTH branches to $C800 and never comes back. The source code for this is in multicomp09_flex_loader.asm.
 
 The first thing that the boot sector code does is to print the word FLEX. Therefore, if you see this output, you can be certain that the FLEX system disk image at least //starts// at the right place on the SDcard and that the SDcard interface is working well enough to allow a read.
 
@@ -64,17 +64,17 @@ Earlier, we inspected FLEX.SYS and saw how many sectors it occupied. When it is 
 
 If you get the correct number but FLEX does not start, that could also be caused by image corruption.
 
-==== The command FLEX, step by step ====
+### The command FLEX, step by step
 Now we will follow the boot process in detail. Here is the FORTH definition of FLEX:
 
-{{{
+````
 : FLEX \ 512 bytes (256 used) from SD at 0x2.2000
           MMUMAP
           2 SDLBA2 2000 C100 1 SDRDn 0 SDLBA2
           C100 PIVOT ;                  ( entry point of loader)
-}}}
+````
 
-We can execute it step by step from within Camelforth. Remember, this FORTH is case-sensitive. If you make a mistake you almost certainly can just retype that particular line, no need to reset and start again. The stuff in bold is what you should type.
+We can execute it step by step from within CamelForth. Remember, this FORTH is case-sensitive. If you make a mistake you almost certainly can just retype that particular line, no need to reset and start again. The stuff in bold is what you should type.
 
 \\\ this is a comment that you do not need to type
 
@@ -85,7 +85,7 @@ We can execute it step by step from within Camelforth. Remember, this FORTH is c
 That read the boot sector off the disk image and into memory. Let's take a look:
 
 \\**C100 200 DUMP **\ dump 512 ($200) bytes starting at address $c100
-{{{
+````
 C100  20 0A 02 20 00 27 20 00  C1 00 00 00 10 CE C0 7F   .. .'9.........
 C110  86 46 8D 4D 86 4C 8D 49  86 45 8D 45 86 58 8D 41  .F.M.L.I.E.E.X.A
 C120  FC C1 05 FD C3 00 10 8E  C4 00 8D 44 81 02 27 10  ...........D..'.
@@ -118,7 +118,7 @@ C2C0  D9 81 E0 26 F9 B6 FF D8  A7 80 5A 26 F1 5F B6 FF  ...&......Z&._..
 C2D0  D9 81 E0 26 F9 B6 FF D8  5A 26 F3 86 2E 8D 82 4F  ...&....Z&.....O
 C2E0  39 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  9...............
 C2F0  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................
-}}}
+````
 
 Observe:
 * The 256 bytes of data at $C200 is a repeat of the 256 bytes of data at $C100). The reason for this is that FLEX sectors are 256 bytes but SDcard blocks are 512 bytes. The easiest thing to do was to waste half of each block. In fact, the flex_disk_manip program, and the FLEX device driver, saves the same data twice on a write, and reads the first copy on a read (I had some vague idea I could use this later for a data integrity check or error recovery or something).
@@ -132,7 +132,7 @@ Take a look a few blocks on, where the directory starts:
 
 \\**2004 1000 1 SDRDn** \ load 1 block from SDcard at block 02.2004 to memory at 1000
 \\**1000 200 DUMP** \ and dump it
-{{{
+````
 1000  00 06 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................
 1010  46 4C 45 58 00 00 00 00  43 4F 52 00 00 25 41 26  FLEX....COR..%A&
 1020  0E 00 16 00 00 06 1B 61  53 44 00 00 00 00 00 00  .......aSD......
@@ -165,7 +165,7 @@ Take a look a few blocks on, where the directory starts:
 11D0  45 52 52 4F 52 53 00 00  53 59 53 00 00 01 27 01  ERRORS..SYS...'.
 11E0  47 00 21 02 00 06 1B 61  54 49 4D 45 00 00 00 00  G.!....aTIME....
 11F0  43 4D 44 00 00 01 48 02  01 00 02 00 00 06 1B 61  CMD...H........a
-}}}
+````
 
 Observe:
 * You should see some file names in the ASCII dump at the right.
@@ -176,9 +176,9 @@ If all that looks good it should be possible to execute the loader that is still
 \\**C100 PIVOT** \ pivot goes there via a bit of code in RAM that disables the ROM
 
 You should see:
-{{{
+````
 FLEX........................
 FLEX 9.0
 
 DATE (MM,DD,YY)?
-}}}
+````
