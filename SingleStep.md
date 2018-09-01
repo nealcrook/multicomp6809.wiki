@@ -1,5 +1,3 @@
-## Test program for single-step
-
 Here's the idea:
 
 * The CPU state of the program being debugged is on the stack. The (stacked) PC points to the next instruction to be executed.
@@ -13,6 +11,8 @@ Now we're in the same state that we started in, except 1 instruction of the prog
 For more details, refer to the [[Programming guide]].
 
 The hardware for this timed NMI generation is incorporated in the [[mk2 memory mapping unit]] and is used by the "step" command in the latest version of BUGGY.
+
+## Test program for single-step
 
 Here is a test program that I used to make sure that single-step was working correctly. It is a prototype of the code that is now part of BUGGY. It can be loaded and run under the control of BUGGY. To try it out, load BUGGY from CamelForth and type it in by hand (ah, the nostalgia) using the instructions in the comments within the code.
 
