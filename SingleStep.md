@@ -2,17 +2,19 @@
 
 Here's the idea:
 
-* The CPU state of the program being debugged is on the stack
-* Do a register write that will trigger an NMI in 2 instructions time
-* Do a RTI (return from interrupt) to pull the full CPU state off the stack ie resume the program under debug. This is the 1st instruction (although it takes multiple cycles it is a single instruction - it is uninterruptable).
-* Execute 1 instruction of the program being debugged (at the address restored to the PC by the RTI). This is the 2nd instruction.
-* Get an NMI - which saves the CPU state of the program being debugged on the stack
+* The CPU state of the program being debugged is on the stack. The (stacked) PC points to the next instruction to be executed.
+* The CPU executes a register write that will trigger an NMI in 2 instructions time
+* The CPU executes a RTI (return from interrupt) to pull the full CPU state off the stack ie resume the program under debug. This is the 1st instruction (although it takes multiple cycles it is a single instruction - it is uninterruptable).
+* The CPU executes 1 instruction of the program being debugged (at the address restored to the PC by the RTI). This is the 2nd instruction.
+* The CPU gets an NMI - which saves the CPU state of the program being debugged on the stack
 
 Now we're in the same state that we started in, except 1 instruction of the program being debugged has been executed, and the stacked CPU state is different as a result.
 
 For more details, refer to the [[Programming guide]].
 
-The facility is now baked-in and working in the latest version of BUGGY. Here is a test program that I used to make sure it was working correctly. To try it out, load BUGGY from CamelForth and type it in by hand (ah, the nostalgia).
+The hardware for this timed NMI generation is incorporated in the [[mk2 memory mapping unit]] and is used by the "step" command in the latest version of BUGGY.
+
+Here is a test program that I used to make sure that single-step was working correctly. It is a prototype of the code that is now part of BUGGY. It can be loaded and run under the control of BUGGY. To try it out, load BUGGY from CamelForth and type it in by hand (ah, the nostalgia) using the instructions in the comments within the code.
 
 ````
 0001                         * Type-in test program for trying multicomp NMI single-step logic on
