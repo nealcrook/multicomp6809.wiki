@@ -5,7 +5,7 @@ Here is an interrupt example. The code has two parts:
 * An initialisation section that is invoked from CamelForth and which returns to CamelForth (an example of interacting politely with the CamelForth virtual machine (VM))
 * An interrupt service routine -- all that it does is to use a memory location to count interrupts.
 
-This example code was written to test the [[mk2 memory mapper module]].
+This code was written to test the [[mk2 memory mapping unit]].
 
 ````
 0001                         * TEST MULTICOMP TIMER INTERRUPT FROM CAMELFORTH
