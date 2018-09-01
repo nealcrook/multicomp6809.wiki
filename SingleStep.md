@@ -135,9 +135,9 @@ Here is a test program that I used to make sure that single-step was working cor
 0116 2074 00                         FCB $00   * PCL        5B (205A incremented)
 ````
 
-## Waveforms
+## RTL Simulation of single-step
 
-Here is a simulation:
+Here are the waveforms for an RTL simulation of the single-step operation.
 ![NMI single-step simulation waveforms](https://github.com/nealcrook/multicomp6809/blob/master/photos/nmi_sstep.png)
 
 This is a PNG file - you can find it here: https://github.com/nealcrook/multicomp6809/blob/master/photos/nmi_sstep.png (it doesn't seem possible to zoom in on the WIKI view).
