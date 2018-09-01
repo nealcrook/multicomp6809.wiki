@@ -1,13 +1,13 @@
-Camelforth in its current form has no facilities for handling interrupts, but it will co-exist with interrupts in the system (and they can use the stack).
+CamelForth in its current form has no facilities for handling interrupts, but it will co-exist with interrupts in the system (and they can use the CamelForth stack).
 
 Here is an interrupt example. The code has two parts:
 
-* An initialisation section that is invoked from camelforth and which returns to camelforth (an example of interacting politely with the camelforth VM)
+* An initialisation section that is invoked from CamelForth and which returns to CamelForth (an example of interacting politely with the CamelForth virtual machine (VM))
 * An interrupt service routine -- all that it does is to use a memory location to count interrupts.
 
 This example code was written to test the Mk2 memory mapper/timer module, soon to be published here.
 
-{{{
+````
 0001                         * TEST MULTICOMP TIMER INTERRUPT FROM CAMELFORTH
 0002                         *
 0003                         * 1/ NEED CAMELFORTH RUNNING FROM RAM SO THAT WE CAN CHANGE THE
@@ -51,4 +51,4 @@ This example code was written to test the Mk2 memory mapper/timer module, soon t
 0041 101c 3b                         RTI
 0042                         
 0043 101d 00 00              COUNT   FDB $0
-}}}
+```
