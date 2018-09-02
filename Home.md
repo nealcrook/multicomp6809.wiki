@@ -27,7 +27,7 @@ You can also find detailed construction details for a Multicomp PCB, and pre-bui
 
 ***
 ## Software
-* [[Software Overview]] and the [FD00 Jumper]]
+* [[Software Overview]] and the [[FD00 Jumper]]
 * [[Programming guide]]
 * [[CamelForth]] including [[CamelForthSaveLoad]]
 * Lennart Benschop's 6809 debug monitor, [[BUGGY]]
