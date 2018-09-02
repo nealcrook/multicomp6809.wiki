@@ -8,6 +8,8 @@ User Dr Acula on http://www.retrobrewcomputers.org has designed several PCBs, de
 
 {{https://github.com/nealcrook/multicomp6809/blob/master/photos/20160106_cyclone_ii_c_built.jpg}}
 
+Here is the board schematic: https://www.retrobrewcomputers.org/lib/exe/fetch.php?media=boards:sbc:multicomp:cycloneii-c:cyclone2v110.pdf
+
 You can buy a batch of 10 boards from an online vendor in China (the design files are on their server): http://dirtypcbs.com/store/designer/browse/9663
 
 ..or you can join the forum at http://www.retrobrewcomputers.org and find someone to sell you a single board (since most people who have bought 10 boards do not want to use all of them).
