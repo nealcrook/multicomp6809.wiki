@@ -9,6 +9,7 @@ I have made a number of hardware and software modifications to a 6809 version of
 ***
 ## Hardware
 
+* [[Hardware Overview]]
 * [[Multicomp Construction]]
 * [[Simulating multicomp]]
 * [[Debugging]]
