@@ -8,31 +8,30 @@ You can run FLEX (though with some rough edges) on my fork of the exec09 emulato
 
 Because of the current bug in polite handling of .HEX files, the first thing to do is to generate a .bin file, thus:
 
-{{{
+````
 $ multicomp6809/bin/hex2bin 6809M.HEX > 6809M.bin
-}}}
+````
 
 Adjust paths to suit, but be sure to point to multicomp6809/bin/hex2bin or you might get some default program in your $PATH with different command-line semantics.
 
 Now put the .bin and .img files in your working directory and invoke the emulator like this:
 
-{{{
-./m6809-run -s multicomp09 -b 6809M.bin -d -m 0
-}}}
+````
+$ ./m6809-run -s multicomp09 -b 6809M.bin -d -m 0
+````
 
 "-s multicomp09" selects the target, -b 6809M.bin specifies a binary image (the Camelforth image), -d starts up in the debugger, -m 0 allows the simulator to run "forever". You may see some error messages but you should end up at the "(dbg)" prompt.
 
 Type c <return> and you should see Camelforth start up. Type FLEX <return> and you should see:
-{{{
+````
 FLEX FLEX......................
 FLEX 9.0
 
 DATE (MM,DD,YY)?
-}}}
+````
 
 The first FLEX was typed by you, the second FLEX was printed back by the loader, then there was one dot for each sector loaded.
 
 You have effectively followed all the steps in [[booting a pre-built FLEX system disk]] and you can also (if you choose) follow all the debug steps in that section. You can also use the emulator to follow all of the steps in [[porting FLEX from first principles]].
 
 Type "./m6809-run -help" for a summary of the command-line arguments, and refer to README in the source tree for a detailed description of all the commands.
- 
