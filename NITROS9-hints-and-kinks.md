@@ -28,3 +28,5 @@
 * https://sites.google.com/a/aaronwolfe.com/cococoding/home -- Aaron Wolfe's collection of tools and documentation
 * http://www.rtsi.com/ -- OS-9 software archive
 * http://www.colorcomputerarchive.com/
+* https://nitros9.sourceforge.io/wiki/index.php/Main_Page -- the official web-site's WIKI
+* https://github.com/boisy/nitros9/wiki -- duplicate of the material on the sourceforge WIKI
