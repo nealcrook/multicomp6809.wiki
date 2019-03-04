@@ -3,6 +3,7 @@
 * 6809 assembler. The "definitive" assembler, as9, can be found at http://home.hccnet.nl/a.w.m.van.der.horst/m6809.html -- as can its manual.
 * 6809 disassembler. I use f9dasm; you can find various copies of it around but the original author has it on a repository at github here: https://github.com/Arakula/f9dasm
 * Code conversion tools hex_addr_remap and hex2bin (referred to below) are PERL scripts that you can find in the bin/ directory of this github repository.
+* (for NitrOS-9) toolshed (https://sourceforge.net/projects/toolshed/) includes a 6809 assembler/linker and utilities for creating and manipulating NitrOS-9 disk images
 
 ## Flow
 
