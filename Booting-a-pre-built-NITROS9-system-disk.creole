@@ -1,14 +1,43 @@
-This page describes how to get NITROS9 working on a 6809 multicomp design. It assumes that:
+This page describes how to get NitrOS-9 working on a 6809 multicomp system. It assumes that:
 
 * You are using Camelforth as your boot ROM
 * You have at least 64Kbytes of RAM (ie, external RAM)
 * You have a VGA VDU, PS/2 keyboard and SDcard
 * You have my [[mk2 memory mapping unit]] (though strictly speaking this is not needed yet, except to use it to disable the boot ROM)
 
-==== Creating an SD card image ====
-The system disk image nos96809l1v030300mc09_80d.dsk in the nitros9/ directory of the repository should work with no modification. You need to create an SDcard image and transfer it to an SDcard, using the instructions in [[creating an SDcard for FLEX]] -- those instructions cover all of the bootable images supported by multicomp09.
+==== Getting disk images ====
 
-As of January 2017, the multicomp09 Level 1 port has been accepted into the main repository (sourceforge) so you can download a prebuilt latest-and-greatest .dsk image from there (see the wiki on the NitrOS9 sourceforge page for links).
+As of April 2017, the Level 1 and Level 2 ports for the 6809 multicomp have been accepted into the main repository (sourceforge) so you can download a prebuilt latest-and-greatest .dsk image from there (see the wiki on the NitrOS-9 sourceforge page for links) 
+
+Alternatively, you can check out the whole NitrOS-9 repository, examine/modify the source code and build disk images for yourself. When building from source, the makefile target name is mc09 for the Level 1 port and mc09l2 for the Level 2 port. If you have mercurial and toolshed installed the build is like this:
+
+{{{
+$ hg clone http://hg.code.sf.net/p/nitros9/code nitros9-public
+$ cd nitros9-public
+$ # before doing a build make sure you have the latest
+$ hg pull
+$ hg update
+$ 
+$ make clean
+$ make dskclean
+$ make PORTS=mc09
+$ make PORTS=mc09l2
+}}}
+
+The disk images are:
+
+{{{
+level1/mc09/NOS9_6809_L1_mc09_80d.dsk
+level2/mc09l2/NOS9_6809_L2_80.dsk
+}}}
+
+(if there is a NOS9_6809_L2_80dxl.dsk you MUST use that instead.. the non-dxl version will not work. If there is no dxl version it means I have retired the non-working version and made the non-dxl version work)
+
+
+==== Creating an SD card image ====
+Next, you need to create an SDcard image and transfer it to an SDcard, using the instructions in [[creating an SDcard for FLEX]] -- those instructions cover all of the bootable images supported by the multicomp09.
+
+You can use either the Level 1 disk image or the Level 2 disk image, but you cannot have both of them on a single SDcard (for the simple reason that the boot process from Camelforth is coded to look for the image at a particular block offset on the SDcard).   
 
 ==== Boot ====
 Slot the SDcard into your multicomp09 and power-up. You should get the Camelforth start-up banner. Type NITROS9 and press <return>. The screen should look like this:
@@ -28,7 +57,7 @@ http://www.nitros9.org
 Time ? 
 }}}
 
-The **only** thing that you typed was the first "NITROS9". Even though you pressed <return>, the computer did not echo it. You should be able to enter a date, press <return> and get to the NITROS9 prompt ("OS9:"):
+The **only** thing that you typed was the first "NITROS9". Even though you pressed <return>, the computer did not echo it. You should be able to enter a date, press <return> and get to the NitrOS-9 prompt ("OS9:"):
 
 {{{
 2015/10/03 20:45:00
@@ -41,7 +70,7 @@ OS9:
 
 === It didn't boot ===
 
-If things didn't go so smoothly, here are some tips to inspect the system and fault-find the problem. Even if it did all work, you might want to read on just to learn about the NITROS boot process.
+If things didn't go so smoothly, here are some tips to inspect the system and fault-find the problem. Even if it did all work, you might want to read on just to learn about the NitrOS-9 boot process.
 
 ==== First inspect your system disk ====
 
@@ -105,7 +134,7 @@ Multicomp09
 }}}
 
 ==== How the boot process works ====
-When you issue the command NITROS9 from Camelforth, it loads "track34" from the system disk (which is part of your SDcard image) into memory at $2600, sets up some vectors in RAM at $100 and then jumps to address $2602. The 'track34' code is the concatenation of a number of NITROS9 modules and this concatenation is called the 'kernelfile'.
+When you issue the command NITROS9 from Camelforth, it loads "track34" from the system disk (which is part of your SDcard image) into memory at $2600, sets up some vectors in RAM at $100 and then jumps to address $2602. The 'track34' code is the concatenation of a number of NitrOS-9 modules and this concatenation is called the 'kernelfile'.
 
 The first module in the concatenation is REL. REL displays the message 'Boot', using direct access to the UART (ie, it is not using a device driver at this point). Next, REL copies the kernelfile ($2600 to $3800) to address $EE00 -- only the first $1080 bytes of it -- then jumps to code (still in REL) at the new address.
 
@@ -140,3 +169,5 @@ Finally, SYSGO runs the 'startup' file through a shell. The (default) 'startup' 
 and for invoking the 'setime' command.
 
 In conclusion, if you get the 'Boot' message and nothing more it means that your 'kernelfile' loaded and started up correctly, but it does not give you any useful diagnostic about where things went wrong.
+
+The boot process is described in more detail (but without multicomp6809 specifics) here: https://nitros9.sourceforge.io/wiki/index.php/The_NitrOS-9_Boot_Process_Explained
