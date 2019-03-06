@@ -1,4 +1,4 @@
-I have made a number of hardware and software modifications to a 6809 version of Grant Searle's FPGA-based multicomp design. I refer to this modified system as Multicomp09. The modifications are described here in the hope that they may be of use or interest. All of the associated files are either referenced or are part of the repository here.
+I have made a number of hardware and software modifications to a 6809 version of Grant Searle's FPGA-based multicomp design. I refer to this modified system as Multicomp6809. The modifications are described here in the hope that they may be of use or interest. All of the associated files are either referenced or are part of the repository here.
 
 * [[Why Bother]]
 * [[Operating system]]
