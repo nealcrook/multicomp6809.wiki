@@ -2,6 +2,8 @@ CamelForth was written by Brad Rodriguez back in 1995, and was the basis for a s
 
 I modified CamelForth to run on a 6809 multicomp. It acts as the boot ROM and can provide some of the capability of a debug aid as well as being a full programming environment in its own right.
 
+CamelForth is programmed into the ROM. With the additions I have made, it only just squeezes in to 8Kbytes. It starts automatically at reset.
+
 == Learning FORTH ==
 
 Historically, there have been many dialects of Forth, with subtle differences between them. CamelForth aims to comply with the 1994 ANS standard, also known as dpANS99a. The proper standards document is expensive, but the final draft is freely available online, for example [[here|http://lars.nocrew.org/dpans/dpans.htm]].
