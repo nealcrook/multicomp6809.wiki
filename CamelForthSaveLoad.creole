@@ -4,7 +4,7 @@ This discusses various CamelForth internals and works up to a description of a s
 
 When you write new definitions in CamelForth they are stored in a data-structure called the Dictionary. All the "baked in" definitions are in ROM and new definitions that you write are stored in RAM, starting at address 0. The dictionary in RAM contains header information, code and read/write data. The dictionary in ROM necessarily does not contain read/write data; instead it contains references to locations in RAM.
 
-In order to run correctly on even the smallest Multicomp09 system, CamelForth is built to use 2KBytes of RAM, in the region 0x0000 - 0x07FF. The dictionary grows up from 0. At the top of memory is a small region for data storage (variables declared in the ROM dictionary), a region reserved for the structure stack and a region reserved for the return stack. Below that is the data stack pointer; the data stack (aka "the parameter stack" or simply "the stack") grows downwards from that point. If  the Dictionary or the Stack grow too big, they will meet and corrupt one another (there is no protection or detection of this condition).
+In order to run correctly on even the smallest Multicomp6809 system, CamelForth is built to use 2KBytes of RAM, in the region 0x0000 - 0x07FF. The dictionary grows up from 0. At the top of memory is a small region for data storage (variables declared in the ROM dictionary), a region reserved for the structure stack and a region reserved for the return stack. Below that is the data stack pointer; the data stack (aka "the parameter stack" or simply "the stack") grows downwards from that point. If  the Dictionary or the Stack grow too big, they will meet and corrupt one another (there is no protection or detection of this condition).
 
 Most Multicomp6809 systems (once debugged) have loads of memory. There's a very simple trick to avoid the memory restriction just described. After reset, simply go:
 
@@ -22,7 +22,7 @@ Another convention is to use blocks in pairs with one block of the pair holding 
 
 == Using Block Files with CamelForth ==
 
-CamelForth on the multicomp6809 is set up to use 4 block files, numbered 0-3. Each of them is 256 blocks in size and therefore the set occupies 1MByte on the SDcard. It is trivial to assign more block files or to make them bigger (in fact, there is nothing here to check the size of a block file -- no check to stop you from running off the end of a block file). The SD offsets for these block files are as follows:
+CamelForth on Multicomp6809 is set up to use 4 block files, numbered 0-3. Each of them is 256 blocks in size and therefore the set occupies 1MByte on the SDcard. It is trivial to assign more block files or to make them bigger (in fact, there is nothing here to check the size of a block file -- no check to stop you from running off the end of a block file). The SD offsets for these block files are as follows:
 
 * 0x2.0800 - block file 0
 * 0x2.0A00 - block file 1
@@ -44,7 +44,7 @@ SDFORTH
 
 This can, for example, allow you to try out a new version of CamelForth without the need to reprogram the FPGA. There is one restriction to running CamelForth from RAM in this way: you cannot, from this image, swap to another image (for example, boot to FLEX or CUBIX). If you try to do so, the system will hang. There are ways that this restriction could be overcome, but there seems little benefit to be had from adopting them.
 
-The Multicomp version of CamelForth provides 2 sets of words for working with block files. Both sets of words are layered on a set of words used to read and write the SDcard. The two sets are:
+The Multicomp6809 version of CamelForth provides 2 sets of words for working with block files. Both sets of words are layered on a set of words used to read and write the SDcard. The two sets are:
 
 * The ANS Standard set of BLOCK and BLOCK EXT words (with the exception of REFILL). These are used for listing blocks, working with buffers and loading/compiling source code from block files
 * A novel and non-standard set of words that I designed and implemented for loading and saving compiled code is block files. This mechanism allows you to save a chunk of the dictionary (representing compiled code and data) to SDcard and to load it again in a future session. The code is stored within a block file and I call the thing that you load and save a "blob".
@@ -109,7 +109,7 @@ So you might do this:
 
 * Ability to save block of compiled code, with linkage rules embedded within it (so that loading it doesn't require gory knowledge about how it was saved).
 
-* Ability to edit source code in block form using a WYSIWYG editor (from Kelly&Spies) on the Multicomp ANSI VDU
+* Ability to edit source code in block form using a WYSIWYG editor (from Kelly&Spies) on the Multicomp6809 ANSI VDU
 
 * Ability to compile code from a blocks file - including LOAD and THRU and nesting thereof.
 
