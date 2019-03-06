@@ -31,7 +31,7 @@ You can also find detailed construction details for a Multicomp PCB, and pre-bui
 * [[CamelForth]] including [[CamelForthSaveLoad]]
 * Lennart Benschop's 6809 debug monitor, [[BUGGY]]
 * [[CUBIX]]
-* FLEX including [[Booting a pre-built FLEX system disk]], [[porting FLEX from first principles]], [[Overview of .dsk files]], [[creating an SDcard for FLEX]], [[manipulating FLEX .dsk files]], [[extracting disk images from an SDcard]], [[run FLEX on exec09]], [[a tour of the FLEX system disk]], [[recompiling Colossal Cave]], [[FLEX internals]] and [[FLEX hints and kinks]]
+* [[FLEX]] including [[porting FLEX from first principles]], [[Overview of .dsk files]], [[creating an SDcard for FLEX]], [[manipulating FLEX .dsk files]], [[extracting disk images from an SDcard]], [[run FLEX on exec09]], [[a tour of the FLEX system disk]], [[recompiling Colossal Cave]], [[FLEX internals]] and [[FLEX hints and kinks]]
 * [[Fuzix]]
 * NITROS9 including [[links]], [[Booting a pre-built NITROS9 system disk]], [[porting NITROS9 L1]], [[porting NITROS9 L2]], [[NITROS9 hints and kinks]], [[mc09 L1 Boot files]], [[mc09 L2 Boot files]]
 
