@@ -14,7 +14,7 @@ There are also a few tutorials on-line, including two in the GNU Forth (gforth) 
 
 == Saving and loading code to SDcard ==
 
-I added some definitions to CamelForth to support save to and load from SDcard. They are described [[here|CamelForthSaveLoad]]
+I wrote low-level words for reading and writing between RAM and the SDcard. They are shown on in [[Program Startup]]. I wrote additional words that implement block files for CamelForth and a novel scheme (I think) for saving and reloading compiled blobs of code. They are described [[here|CamelForthSaveLoad]]
 
 == Editor and utilities for CamelForth ==
 
