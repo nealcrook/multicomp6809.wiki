@@ -1,4 +1,4 @@
-This page describes how to get FLEX working on a 6809 multicomp design. It assumes that:
+This page describes how to get FLEX working on Multicomp6809. It assumes that:
 
 * You are using CamelForth as your boot ROM
 * You have at least 64Kbytes of RAM (ie, external RAM)
