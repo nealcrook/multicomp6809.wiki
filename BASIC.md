@@ -8,7 +8,7 @@ There is a significant limitation to this code: it provides no mechanism for loa
 
 ## Rebuilding from source
 
-The source code is in multicomp/ROMS/6809/basic.asm and the tools and process for building it from source and putting it on the SDcard are [here.](https://github.com/nealcrook/multicomp6809/tree/master/multicomp/ROMS/6809#rebuilding-the-basic-rom)
+The source code is in multicomp/ROMS/6809/basic.asm and the tools and process for building it from source and putting it on the SDcard are documented [here.](https://github.com/nealcrook/multicomp6809/tree/master/multicomp/ROMS/6809#rebuilding-the-basic-rom)
 
 ## Read more about it
 
