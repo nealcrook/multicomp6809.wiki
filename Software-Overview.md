@@ -2,8 +2,8 @@ When the board powers up, the processor starts to execute from ROM. The ROM cont
 
 I have ported a number of other software environments for the board. Each of them can be started by issuing a command from CamelForth. These are the environments:
 
-* Microsoft BASIC
-* Lennart Benschop's 6809 debug monitor with line assembler/disassembler and (custom for Multicomp6809) hardware single-step
+* Microsoft [[BASIC]]
+* Lennart Benschop's 6809 debug monitor, [[BUGGY]], with line assembler/disassembler and (custom for Multicomp6809) hardware single-step
 * TSC's FLEX
 * The open-source OS9 port, NitrOS-9 -- both Level 1 and Level 2
 * Dave Dunfield's CUBIX
