@@ -1,4 +1,4 @@
-BUGGY is Lennart Benschop's 6809 debug monitor. You can find the original source elsewhere on github.
+BUGGY is Lennart Benschop's 6809 debug monitor. 
 
 I have ported BUGGY to Multicomp6809; two versions are available:
 
@@ -62,11 +62,9 @@ Other command tips:
 * Trace uses the hardware [[SingleStep]]
 * Xmodem is untested (and likely to remain that way).
 
-I found about 4 places where buggy would not work because the original assembler was not compatible with the assembler as9. I found one zero-day bug which made the assembler hang on bad syntax.
-
 ## Rebuilding from source
 
-The source code is in multicomp/flex/multicomp09_flex_buggy.asm and you can use as9 to assemble it.
+You can find the original source elsewhere on github. The source code for my port is in multicomp/flex/multicomp09_flex_buggy.asm and you can use as9 to assemble it. I found about 4 places where buggy would not work because the original assembler was not compatible with the assembler as9. I found one zero-day bug which made the assembler hang on bad syntax.
 
 TODO document the process of building it, generating a binary and putting it on the SDcard (contact me if you are in urgent need of this information).
 
