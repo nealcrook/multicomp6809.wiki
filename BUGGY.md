@@ -2,8 +2,8 @@ BUGGY is Lennart Benschop's 6809 debug monitor. You can find the original source
 
 I have ported BUGGY to Multicomp6809; two versions are available:
 
-* From Camel FORTH you can type BUGGY to load and start it.
-* From FLEX you can load BUGGY.CMD -- usage notes below.
+* From CamelForth type BUGGY to load and start it.
+* From FLEX load BUGGY.CMD -- usage notes below.
 
 When you start up FLEX and type MON, it takes you straight back to the (FLEX) prompt.
 
