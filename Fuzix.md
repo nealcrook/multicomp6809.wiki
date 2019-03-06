@@ -4,7 +4,9 @@ https://github.com/EtchedPixels/FUZIX
 
 ## Fuzix on Multicomp6809
 
-The main github repository has all of the code and documentation. FUZIX can be started from Camel FORTH using the word FUZIX. The pre-built SD card image includes a boot-loader image and the root filesystem image. The latest pre-built SD card image can be found here:
+The main github repository has all of the code and documentation. From CamelForth type FUZIX to load and start it. The process for loading and starting it is described [here.](https://github.com/nealcrook/multicomp6809/wiki/Program-Startup#starting-fuzix)
+
+The pre-built SD card image includes a boot-loader image and the root filesystem image. The latest pre-built SD card image can be found here:
 
 https://www.retrobrewcomputers.org/doku.php?id=boards:sbc:multicomp:cycloneii-c:start#downloads
 
