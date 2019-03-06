@@ -5,7 +5,7 @@ I have ported a number of other software environments for the board. Each of the
 * Microsoft [[BASIC]]
 * Lennart Benschop's 6809 debug monitor, [[BUGGY]], with line assembler/disassembler and (custom for Multicomp6809) hardware single-step
 * TSC's [[FLEX]]
-* The open-source OS9 port, [[NitrOS-9]] -- both [[Level 1]] and [[Level 2]]
+* The open-source OS9 port, [[NitrOS9]] -- both [[Level 1]] and [[Level 2]]
 * Dave Dunfield's [[CUBIX]]
 * Alan Cox's [[Fuzix]]
 
@@ -30,11 +30,3 @@ The memory map is straightforward (and is backwards-compatible with Grant's orig
 * The RAM is decoded from $0000 upwards ($0000-$07FFF for the 2Kbyte of internal RAM, if configured).
 
 More details can be found in the [[Programming Guide]]
-
-## SDcard
-
-TODO
-
-## Running other software
-
-TODO
