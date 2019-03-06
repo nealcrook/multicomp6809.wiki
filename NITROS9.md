@@ -5,13 +5,13 @@ This page describes how to get NitrOS-9 working on Multicomp6809. It assumes tha
 * You have a VGA VDU, PS/2 keyboard and SDcard
 * You have my [[mk2 memory mapping unit]] (though strictly speaking this is not needed yet, except to use it to disable the boot ROM)
 
-==== Getting disk images ====
+## Getting disk images
 
 As of April 2017, the Level 1 and Level 2 ports for Multicomp6809 have been accepted into the main repository (sourceforge) so you can download a prebuilt latest-and-greatest .dsk image from there (see the wiki on the NitrOS-9 sourceforge page for links)
 
 Alternatively, you can check out the whole NitrOS-9 repository, examine/modify the source code and build disk images for yourself. When building from source, the makefile target name is mc09 for the Level 1 port and mc09l2 for the Level 2 port. If you have mercurial and toolshed installed the build is like this:
 
-{{{
+````
 $ hg clone http://hg.code.sf.net/p/nitros9/code nitros9-public
 $ cd nitros9-public
 $ # before doing a build make sure you have the latest
@@ -22,27 +22,27 @@ $ make clean
 $ make dskclean
 $ make PORTS=mc09
 $ make PORTS=mc09l2
-}}}
+````
 
 The disk images are:
 
-{{{
+````
 level1/mc09/NOS9_6809_L1_mc09_80d.dsk
 level2/mc09l2/NOS9_6809_L2_80.dsk
-}}}
+````
 
 (if there is a NOS9_6809_L2_80dxl.dsk you MUST use that instead.. the non-dxl version will not work. If there is no dxl version it means I have retired the non-working version and made the non-dxl version work)
 
 
-==== Creating an SD card image ====
+## Creating an SD card image
 Next, you need to create an SDcard image and transfer it to an SDcard, using the instructions in [[creating an SDcard for FLEX]] -- those instructions cover all of the bootable images supported by the multicomp09.
 
-You can use either the Level 1 disk image or the Level 2 disk image, but you cannot have both of them on a single SDcard (for the simple reason that the boot process from CamelForth is coded to look for the image at a particular block offset on the SDcard).   
+You can use either the Level 1 disk image or the Level 2 disk image, but you cannot have both of them on a single SDcard (for the simple reason that the boot process from CamelForth is coded to look for the image at a particular block offset on the SDcard).
 
-==== Boot ====
+## Boot
 Slot the SDcard into your multicomp09 and power-up. You should get the CamelForth start-up banner. Type NITROS9 and press <return>. The screen should look like this:
 
-{{{
+````
 NITROS9 Boot NitrOS-9/6809 Level 1 V3.3.0
 Multicomp09
 (C) 2014 The NitrOS-9 Project
@@ -55,42 +55,42 @@ http://www.nitros9.org
 
        yyyy/mm/dd hh:mm:ss
 Time ? 
-}}}
+````
 
 The **only** thing that you typed was the first "NITROS9". Even though you pressed <return>, the computer did not echo it. You should be able to enter a date, press <return> and get to the NitrOS-9 prompt ("OS9:"):
 
-{{{
+````
 2015/10/03 20:45:00
 October 03, 2015  20:45:00
 
 Shell
 
 OS9:
-}}}
+````
 
-=== It didn't boot ===
+## It didn't boot
 
 If things didn't go so smoothly, here are some tips to inspect the system and fault-find the problem. Even if it did all work, you might want to read on just to learn about the NitrOS-9 boot process.
 
-==== First inspect your system disk ====
+### First inspect your system disk
 
 From CamelForth take a look at the kernelfile (track34). Reset the system and type this:
 
-{{{
+````
 MMUMAP EFTOCD
 HEX
 2 SDLBA2 84C8 2600 12 SDRD256n 0 SDLBA2
-}}}
+````
 
 This should load the kernelfile (track34) into memory at $2600 so take a look:
 
-{{{
+````
 2600 180 DUMP
-}}}
+````
 
 You should see something like this:
 
-{{{
+````
 2600  4F 53 20 13 12 05 87 CD  00 5D 00 0D C1 85 A1 00  OS ......]......
 2610  11 00 00 52 45 CC 05 30  8C 10 B6 FF D0 85 02 27  ...RE..0.......'
 2620  F9 A6 80 27 12 B7 FF D1  20 F0 4E 49 54 52 4F 53  ...'.... .NITROS
@@ -115,37 +115,37 @@ You should see something like this:
 2750  20 0D 6E 9F 00 36 3B 6E  9F 00 38 34 94 C6 14 BE   .n..6;n..84....
 2760  00 4B AE 85 AF 63 35 94  31 8C 19 4F 1F 8B 9E 4B  .K...c5.1..O...K
 2770  DC 42 DD 2E DC 3E DD 38  33 E4 EF 04 A6 0D 8A 80  .B...>.83.......
-}}}
+````
 
 The exact values may be different, but the first two bytes should be $4F $53 ("OS"). If they are not, your SDcard image is incorrect.
 
 Finally, with the kernelfile in memory, this should boot it:
 
-{{{
+````
 0100 DFF2 ! 0103 DFF4 ! 010F DFF6 ! 010C DFF8 ! 0106 DFFA ! 0109 DFFC !
 CDTOCD 2602 PIVOT
-}}}
+````
 
 You should see:
-{{{
+````
 Boot NitrOS-9/6809 Level 1 V3.3.0
 Multicomp09
 ...
-}}}
+````
 
-==== How the boot process works ====
+### How the boot process works
 When you issue the command NITROS9 from CamelForth, it loads "track34" from the system disk (which is part of your SDcard image) into memory at $2600, sets up some vectors in RAM at $100 and then jumps to address $2602. The 'track34' code is the concatenation of a number of NitrOS-9 modules and this concatenation is called the 'kernelfile'.
 
 The first module in the concatenation is REL. REL displays the message 'Boot', using direct access to the UART (ie, it is not using a device driver at this point). Next, REL copies the kernelfile ($2600 to $3800) to address $EE00 -- only the first $1080 bytes of it -- then jumps to code (still in REL) at the new address.
 
 REL then jumps to KRN which sets up system variables, the system memory map, system call tables, IRQ & SWI setup. KRN uses the OS9 F$Link call to locate modules KRNP2 and INIT by name (they must be included as part of the bootfile). INIT names the boot file ('Boot') and the program to fork (to be run as the first process) ('SysGo'). It also names the boot storage and I/O devices ("/DD" and "/Term", respectively). INIT also defines the OS revision name string:
-{{{
+````
 NITROS9 Boot NitrOS-9/6809 Level 1 V3.3.0
-}}}
+````
 and the installation name string:
-{{{
+````
 Multicomp09
-}}}
+````
 both of these are referenced through entries in os9.d (refer to the section 'Configuration Module Entry Offsets').
 
 The next step is to load the bootfile into memory. The bootfile is a concatenation of modules, in this case the minimum set of additional modules needed to get the system to the shell prompt.
@@ -155,17 +155,17 @@ The start sector and size of the bootfile are stored in the first sector (LSN0) 
 Finally, BOOT sets up pointers in low memory to reference the bootfile and then returns to KRN2. JmpBoot walks through the module that make up the bootfile and validates them.
 
 KRNP2 sets up more system calls, links to the CLOCK module, and calls it. CLOCK sets up some more system calls, starts multitasking, and returns to KRNP2. KRNP2 then does F$Chain of SYSGO. SYSGO used the device driver for the console boot device to display the OS revision name string and the installation name string (both of which were defined in INIT) and then displays the startup banner:
-{{{
+````
 (C) 2014 The NitrOS-9 Project
 **   DEVELOPMENT BUILD   **
 ** NOT FOR DISTRIBUTION! **
 Tue Nov 24 22:30:56 2015
 http://www.nitros9.org
-}}}
+````
 Finally, SYSGO runs the 'startup' file through a shell. The (default) 'startup' file (level1/mc09/startup in the source tree) is responsible for displaying the message:
-{{{
+````
 * Welcome to NitrOS-9 Level 1 on the Multicomp09 *
-}}}
+````
 and for invoking the 'setime' command.
 
 In conclusion, if you get the 'Boot' message and nothing more it means that your 'kernelfile' loaded and started up correctly, but it does not give you any useful diagnostic about where things went wrong.
