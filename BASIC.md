@@ -2,7 +2,8 @@ This is Grant's port of Microsoft 6809 BASIC. I fixed one bug associated with in
 
 From CamelForth, type BASIC to load and start it.
 
-BASIC is loaded to memory from the SDcard. The process is described here.
+BASIC is loaded to memory from the SDcard. The process is described [here.](https://github.com/nealcrook/multicomp6809/wiki/Program-Startup#starting-basic)
+
 
 There is a significant limitation to this code: it provides no mechanism for loading or saving programs. If you want to program in BASIC, you could use BASIC from within FLEX or within Nitro-OS9. If you really want to use ROM basic, you could implement a simple mechanism for saving/loading programs to a region on the SDcard. Let me know if you'd like to take on this project...
 
