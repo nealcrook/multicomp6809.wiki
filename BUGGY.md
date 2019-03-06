@@ -52,6 +52,7 @@ Help   {H}
 ````
 
 Other command tips:
+
 * Just use the first letter of the command
 * Commands are a bit fussy about spaces and commas in their arguments
 * For the line assembler, use "." to exit
@@ -62,5 +63,11 @@ Other command tips:
 * Xmodem is untested (and likely to remain that way).
 
 I found about 4 places where buggy would not work because the original assembler was not compatible with the assembler as9. I found one zero-day bug which made the assembler hang on bad syntax.
+
+## Rebuilding from source
+
+The source code is in multicomp/flex/multicomp09_flex_buggy.asm and you can use as9 to assemble it.
+
+TODO document the process of building it, generating a binary and putting it on the SDcard (contact me if you are in urgent need of this information).
 
 Back to [[software overview]].
