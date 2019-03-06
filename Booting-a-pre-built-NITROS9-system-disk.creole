@@ -171,3 +171,5 @@ and for invoking the 'setime' command.
 In conclusion, if you get the 'Boot' message and nothing more it means that your 'kernelfile' loaded and started up correctly, but it does not give you any useful diagnostic about where things went wrong.
 
 The boot process is described in more detail (but without multicomp6809 specifics) here: https://nitros9.sourceforge.io/wiki/index.php/The_NitrOS-9_Boot_Process_Explained
+
+Back to [[software overview]].
