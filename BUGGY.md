@@ -62,3 +62,5 @@ Other command tips:
 * Xmodem is untested (and likely to remain that way).
 
 I found about 4 places where buggy would not work because the original assembler was not compatible with the assembler as9. I found one zero-day bug which made the assembler hang on bad syntax.
+
+Back to [[software overview]].
