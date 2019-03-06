@@ -98,3 +98,6 @@ and press return. If the system hangs, your card is not initialising. Either you
 If you are using the cubix_autoboot.bin image, try regenerating the SD card with the r09sase.bin image instead. With this image, if you get to the ROM MONITOR prompt but cannot start CUBIX (ie, the system hangs after you press 'b'), your SDcard and controller are probably working correctly. You probably have a problem in the way that you generated the image.
 
 If SDINIT completes without hanging but you cannot get to the ROM MONITOR prompt, you may have a problem in the way that you generated the image, or you may have a problem with your wiring or your FPGA image.
+
+
+Back to [[software overview]].
