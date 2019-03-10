@@ -5,7 +5,7 @@ I have ported a number of other software environments for the board. Each of the
 * Microsoft [[BASIC]]
 * Lennart Benschop's 6809 debug monitor, [[BUGGY]], with line assembler/disassembler and (custom for Multicomp6809) hardware single-step
 * TSC's [[FLEX]]
-* The open-source OS9 port, [[NitrOS9]] -- both [[Level 1]] and [[Level 2]]
+* The open-source OS9 port, [[NitrOS9]] -- both [[Level 1]] and [[Level 2]] [[NitrOS-9]]
 * Dave Dunfield's [[CUBIX]]
 * Alan Cox's [[Fuzix]]
 
