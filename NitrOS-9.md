@@ -40,7 +40,7 @@ Next, you need to create an SDcard image and transfer it to an SDcard, using the
 You can use either the Level 1 disk image or the Level 2 disk image, but you cannot have both of them on a single SDcard (for the simple reason that the boot process from CamelForth is coded to look for the image at a particular block offset on the SDcard).
 
 ## Boot
-Slot the SDcard into your multicomp09 and power-up. You should get the CamelForth start-up banner. Type NITROS9 and press <return>. The screen should look like this:
+Slot the SDcard into your multicomp09 and power-up. You should get the CamelForth start-up banner. Type NITROS9 and press "return". The screen should look like this:
 
 ````
 NITROS9 Boot NitrOS-9/6809 Level 1 V3.3.0
@@ -57,7 +57,7 @@ http://www.nitros9.org
 Time ? 
 ````
 
-The **only** thing that you typed was the first "NITROS9". Even though you pressed <return>, the computer did not echo it. You should be able to enter a date, press <return> and get to the NitrOS-9 prompt ("OS9:"):
+The **only** thing that you typed was the first "NITROS9". Even though you pressed "return", the computer did not echo it. You should be able to enter a date, press "return" and get to the NitrOS-9 prompt ("OS9:"):
 
 ````
 2015/10/03 20:45:00
