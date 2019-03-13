@@ -8,7 +8,7 @@ http://www.classiccmp.org/dunfield/d6809/index.htm
 
 "AG5AT" at the http://n8vem-sbc.pbworks.com  project ported CUBIX to Grant's 6809 Multicomp design. My CamelForth can boot into the AG5AT monitor and then to CUBIX.
 
-Here are step-by-step instructions. These instructions assume that you are running CamelForth as your boot ROM, and that you have my [[mk2 memory mapping unit]] so that the boot ROM can be disabled (leaving 64KByets of RAM).
+Here are step-by-step instructions. These instructions assume that you are running CamelForth as your boot ROM, and that you have my [[mk2 memory mapping unit]] so that the boot ROM can be disabled (leaving 64KBytes of RAM).
 
 ==== Get the files ====
 First, you need to download some files from [[the n8vem archive|http://retrobrewcomputers.org/n8vem-pbwiki-archive/0/38291117/82425577/82645504/index.htm]]:
@@ -22,7 +22,7 @@ From the multicomp6809/cubix area of this github repository use the build_all_bi
 
 ==== Creating an SD card image ====
 
-I use a single SD card on which co-exist boot images/virtual drives for "ROM BASIC", "CUBIX", "FLEX", "NITROS9" and "BUGGY". The key is to use a fixed offset for each image and to code the driver routines to calculate blocks relative to that offset. I did not write the CUBIX drivers so I have put its files at offset 0. I use a script to build an image file and then I copy the image to the SD card. The image file can also be used by the virtual SD interface of the exec09 emulator.
+I use a single SD card on which co-exist boot images/virtual drives for "ROM BASIC", "CUBIX", "FLEX", "NITROS9" "FUZIX" and "BUGGY". The key is to use a fixed offset for each image and to code the driver routines to calculate blocks relative to that offset. I did not write the CUBIX drivers so I have put its files at offset 0. I use a script to build an image file and then I copy the image to the SD card. The image file can also be used by the virtual SD interface of the exec09 emulator.
 
 If you only want CUBIX the script to build the image file looks like this:
 
@@ -43,10 +43,10 @@ dd if=cubix_autoboot.bin of=multicomp09_sd.img obs=1M seek=64
 }}}
 
 ==== Transfer the image to an SDcard ====
-Remember, the Multicomp SD controller only supports standard density cards (cards upto 2GByte in size). Use dd (Linux) or RAWWRITE (Windows) to transfer the multicomp09_sd.img file to the SDcard.
+Remember, the Multicomp SD controller only supports standard density cards (2GByte and smaller) and SDHC cards. Use dd (Linux) or RAWWRITE (Windows) to transfer the multicomp09_sd.img file to the SDcard.
 
 ==== And go! ====
-Insert the SDcard and power-cycle your Multicomp. You should get the CamelForth banner. Remember that CamelForth is case-sensitive. Type CUBIX and press return. Now press b (no return needed). You should see the CUBIX prompt, an asterisk. It should all look something like this:
+Insert the SDcard and power-cycle your Multicomp. You should get the CamelForth banner. Remember that CamelForth is case-sensitive. Type CUBIX and press return. After a few moments you should see the CUBIX prompt, an asterisk. It should all look something like this:
 
 {{{
 6809 CamelForth v1.0  25 Apr 95
@@ -97,7 +97,7 @@ and press return. If the system hangs, your card is not initialising. Either you
 
 If you are using the cubix_autoboot.bin image, try regenerating the SD card with the r09sase.bin image instead. With this image, if you get to the ROM MONITOR prompt but cannot start CUBIX (ie, the system hangs after you press 'b'), your SDcard and controller are probably working correctly. You probably have a problem in the way that you generated the image.
 
-If SDINIT completes without hanging but you cannot get to the ROM MONITOR prompt, you may have a problem in the way that you generated the image, or you may have a problem with your wiring or your FPGA image.
+If you cannot get to the ROM MONITOR prompt, you may have a problem in the way that you generated the image, or you may have a problem with your wiring or your FPGA image.
 
 
 Back to [[software overview]].

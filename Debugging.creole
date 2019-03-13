@@ -38,12 +38,12 @@ HEX
 
 ==== SDcard ====
 
-It seems that not every SDcard works correctly with the multicomp SDcard controller (even if the card seems to work perfectly on your PC). First, remember that the multicomp does not support SDHC cards, just the older style - if it's bigger than 2GBytes, it won't work. Here is a simple test from Camelforth. It will overwrite data on the card so //don't do it on a card that contains data you want to keep.//
+It seems that not every SDcard works correctly with the multicomp SDcard controller (even if the card seems to work perfectly on your PC). Grant's original sd_controller.vhd design only supported small (2Gbytes or less) cards. The current sd_controller.vhd in my design also supports SDHC cards. None of the designs support SDXC cards. Here is a simple test from Camelforth. It will overwrite data on the card so //don't do it on a card that contains data you want to keep.//
 
 Power-cycle so you get the Camelforth start-up banner. The SDcard needs to be inserted //before// you power-up (there is no hot-swap). There is no need to type the comments -- which start "\".
 
 {{{
-HEX SDINIT
+HEX
 2 SDLBA2
 1900 E000 SDWR \ FIRST WRITE TO BLOCK FROM ROM AT E000
 1900 3000 SDRD \ READ BACK THE DATA WE WROTE, TO 3000
@@ -71,5 +71,5 @@ Locate the .pin file (in your altara project's output_files/ directory) and chec
 If you are having trouble getting CUBIX or FLEX up and running there are some step-by-step debug tips at the end of these pages:
 
 * [[CUBIX]]
+* [[FLEX]]
 * [[porting FLEX from first principles]]
-* [[booting a pre-built FLEX system disk]]
