@@ -159,6 +159,6 @@ The command to start FLEX from CamelForth is coded in FORTH and looks like this:
           C100 PIVOT ;                  ( entry point of loader)
 }}}
 
-If something went wrong, re-read the instructions carefully to see if you missed a step. Also, check the debugging notes [[here|Booting-a-pre-built-FLEX-system-disk#it-didnt-boot]]
+If something went wrong, re-read the instructions carefully to see if you missed a step. Also, check the debugging notes [[here|FLEX#it-didnt-boot]]
 
 If you have included Grant's BASIC ROM image in your SDcard image you can start it up from CamelForth by typing BASIC. Likewise, you can type CUBIX or NITROS9 or BUGGY to load and start up those images from the SDcard.
