@@ -74,18 +74,21 @@ Now we will follow the boot process in detail. Here is the FORTH definition of F
           C100 PIVOT ;                  ( entry point of loader)
 ````
 
-We can execute it step by step from within CamelForth. Remember, this FORTH is case-sensitive. If you make a mistake you almost certainly can just retype that particular line, no need to reset and start again. The stuff in bold is what you should type.
+We can execute it step by step from within CamelForth. Remember, this FORTH is case-sensitive. If you make a mistake you almost certainly can just retype that particular line, no need to reset and start again.
 
-\\\ this is a comment that you do not need to type
+````
+\\ this is a comment that you do not need to type
 
-\\**HEX MMUMAP **  \ set up the paging unit
-\\**2 SDLBA2 ** \ high byte of the SDcard block address
-\\**2000 C100 1 SDRDn ** \ load 1 block from sdcard at block 02.2000 to memory at C100
+HEX MMUMAP         \\ set up the paging unit
+2 SDLBA2           \\ high byte of the SDcard block address
+2000 C100 1 SDRDn  \\ load 1 block from sdcard at block 02.2000 to memory at C100
+````
 
 That read the boot sector off the disk image and into memory. Let's take a look:
 
-\\**C100 200 DUMP **\ dump 512 ($200) bytes starting at address $c100
 ````
+C100 200 DUMP      \\ dump 512 ($200) bytes starting at address $c100
+
 C100  20 0A 02 20 00 27 20 00  C1 00 00 00 10 CE C0 7F   .. .'9.........
 C110  86 46 8D 4D 86 4C 8D 49  86 45 8D 45 86 58 8D 41  .F.M.L.I.E.E.X.A
 C120  FC C1 05 FD C3 00 10 8E  C4 00 8D 44 81 02 27 10  ...........D..'.
@@ -130,9 +133,10 @@ Observe:
 
 Take a look a few blocks on, where the directory starts:
 
-\\**2004 1000 1 SDRDn** \ load 1 block from SDcard at block 02.2004 to memory at 1000
-\\**1000 200 DUMP** \ and dump it
 ````
+2004 1000 1 SDRDn  \\ load 1 block from SDcard at block 02.2004 to memory at 1000
+1000 200 DUMP      \\ and dump it
+
 1000  00 06 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................
 1010  46 4C 45 58 00 00 00 00  43 4F 52 00 00 25 41 26  FLEX....COR..%A&
 1020  0E 00 16 00 00 06 1B 61  53 44 00 00 00 00 00 00  .......aSD......
@@ -173,7 +177,9 @@ Observe:
 
 If all that looks good it should be possible to execute the loader that is still in memory at $C100:
 
-\\**C100 PIVOT** \ pivot goes there via a bit of code in RAM that disables the ROM
+````
+C100 PIVOT      \\ pivot goes there via a bit of code in RAM that disables the ROM
+````
 
 You should see:
 ````
