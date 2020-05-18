@@ -5,7 +5,7 @@ I decided to port FLEX using the original porting guide provided by the manufact
 * You have a VGA VDU, PS/2 keyboard and SDcard
 * You have my [[mk2 memory mapping unit]] - though strictly speaking, none of its capabilities are needed
 
-If your system **does** match mine, you might want to try [[booting a pre-built FLEX system disk]] before trying the steps here.
+If your system **does** match mine, you might want to try [[creating an SDcard for FLEX]] before trying the steps here.
 
 If you want to play along but without hardware you can [[run FLEX on exec09]]
 
