@@ -12,24 +12,24 @@ Create a directory named F83. Unpack the F83 code into that directory and copy c
 
 Set up DOSBOX so that drive A maps to the parent of F83. For example, your dosbox.conf [autoexec] section might contain a line like this:
 
-{{{
+````
 mount a /home/me/mc6809_stuff
-}}}
+````
 
 Start up DOSBOX and from within DOSBOX type this sequence of commands
 
-{{{
+````
 a:
 cd F83
 F83 chromium.scr
 45 load
 dir 6809*
 exit
-}}}
+````
 
 The whole session should look like this:
 
-{{{
+````
 Z:\>a:
 A:\>cd F83
 A:\F83>F83 chromium.scr
@@ -167,7 +167,7 @@ Directory of A:\F83\.
     1 File(s)         23,053 Bytes.
     0 Dir(s)     262,111,744 Bytes free.
 A:\F83>exit
-}}}
+````
 
 The source code is arranged in a set of "screens" each of which is 1Kbytes. Before typing "45 LOAD" you can type "45 LIST" to see the load screen (the screen that pulls in all the other screens). The message eg "16 Empty" is a diagnostic message to indicate that the stack is empty (as it should be) at the end of -- in this case -- loading screen 16.
 
@@ -183,8 +183,6 @@ The final result is a memory image (for the target system) that gets written out
 
 You can use the ROM-based commands to inspect source code (stored on the SD Card) or to compile a bunch of utilities -- including an editor -- which are stored on the SD card. See [[camelforth#editor-and-utilities-for-camelfortheditor-and-utilities-for-camelforth]]
 
-=== Do I need to do this? ===
+### Do I need to do this?
 
 There should be no need to rebuild the code from source. Because there is very little free space in the ROM (as mentioned above) it's best to make extensions through files stored on SD Card in source or binary (precompiled) form.
-
-
