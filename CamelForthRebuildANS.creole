@@ -460,7 +460,7 @@ The "meta" part of all of this is that a lot of the FORTH definitions are in ter
 
 The final result is a memory image (for the target system) that gets written out as a HEX file designed to execute from ROM. The target system does *not* include the assembler. One of my early goals was to add it in, but I soon realised that there was not enough free space in the ROM to hold it. I made other enhancements instead, focussed on using the SD card to load and store FORTH source and precompiled blobs of FORTH code. As a result, the current ROM for multicomp09 has ~16 bytes of free space.
 
-You can use the ROM-based commands to inspect source code (stored on the SD Card) or to compile a bunch of utilities -- including an editor -- which are stored on the SD card. See [[CamelForth#editor-and-utilities-for-camelfortheditor-and-utilities-for-camelforth]]
+You can use the ROM-based commands to inspect source code (stored on the SD Card) or to compile a bunch of utilities -- including an editor -- which are stored on the SD card. See [[CamelForth#editor-and-utilities-for-camelforth]]
 
 === Do I need to do this? ===
 
