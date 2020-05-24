@@ -173,9 +173,9 @@ The source code is arranged in a set of "screens" each of which is 1Kbytes. Befo
 
 The source file "chromium.scr" (run it through multicomp6809/bin/forth_block2ascii to inspect it/print it more easily) contains FORTH code that runs on F83 (the host system). This code has 3 separate elements:
 
-# a metacompiler (called "chromium") which has the ability to create a memory image of a new FORTH (CamelFORTH) for a target system
-# a 6809 assembler, allowing definitions for the target system to be written in assembler (needed for some of the very low-level components of the target FORTH system
-# camelforth itself, written in a combination of 6809 assembler and FORTH
+1. a metacompiler (called "chromium") which has the ability to create a memory image of a new FORTH (CamelFORTH) for a target system
+2. a 6809 assembler, allowing definitions for the target system to be written in assembler (needed for some of the very low-level components of the target FORTH system
+3. camelforth itself, written in a combination of 6809 assembler and FORTH
 
 The "meta" part of all of this is that a lot of the FORTH definitions are in terms of other previously-defined definitions. Each definition that is created has to have some kind of presence both in the host system and in the target system.
 
