@@ -6,22 +6,29 @@ You will need:
 
 * The DOS emulator DOSBOX. Install from your package manager or download from the web.
 * The chromium source, chromium.scr, from multicomp6809/camelforth/chromium.scr
-* Laxen and Perry Forth 83 (F83) for the 8086 - I used Version 2.1.0. Download from the web (eg: https://github.com/ForthHub/F83 though I haven't tried this version; I think I used http://www.forth.org/library/eforth_SOC/eforth_SOC_source/f83/f83v2-ms.lzh)
+* Laxen and Perry Forth 83 (F83) for the 8086 - I used Version 2.1.0. Download from https://github.com/ForthHub/F83 or from http://www.forth.org/library/eforth_SOC/eforth_SOC_source/f83/f83v2-ms.lzh
 
-Create a directory named F83. Unpack the F83 code into that directory and copy chromium.scr there, too.
+Create a directory named F83. Unpack the F83 code into that directory.
 
-Set up DOSBOX so that drive A maps to the parent of F83. For example, your dosbox.conf [autoexec] section might contain a line like this:
+Set up DOSBOX so that drive A maps to the parent directory of F83, and drive B maps to the directory containing chromium.scr. For example, your dosbox.conf might contain lines like this:
 
 ````
-mount a /home/me/mc6809_stuff
+[autoexec]
+# Lines in this section will be run at startup.
+# You can put your MOUNT lines here.
+
+# Parent directory of F83
+mount a: /home/me/retro
+# Directory containing chromium.scr
+mount b: /home/me/retro/multicomp6809/camelforth
 ````
 
-Start up DOSBOX and from within DOSBOX type this sequence of commands
+Start up DOSBOX ("dosbox -conf dosbox_f83.conf" if you have a special config file) and from within DOSBOX type this sequence of commands:
 
 ````
 a:
 cd F83
-F83 chromium.scr
+F83 b:chromium.scr
 45 load
 dir 6809*
 exit
@@ -32,7 +39,7 @@ The whole session should look like this:
 ````
 Z:\>a:
 A:\>cd F83
-A:\F83>F83 chromium.scr
+A:\F83>F83 b:chromium.scr
 
 8086 Forth 83 Model
 Version 2.1.0 Modified 01Jun84
@@ -169,7 +176,9 @@ Directory of A:\F83\.
 A:\F83>exit
 ````
 
-The source code is arranged in a set of "screens" each of which is 1Kbytes. Before typing "45 LOAD" you can type "45 LIST" to see the load screen (the screen that pulls in all the other screens). The message eg "16 Empty" is a diagnostic message to indicate that the stack is empty (as it should be) at the end of -- in this case -- loading screen 16.
+The result of running these commands is that a new executable image is built within chromium.scr (so that chromium.scr might be altered in content though not in size) and is then exported as 6809M.HEX.
+
+chromium.scr also contains the source code, which is arranged in a set of "screens" each of which is 1Kbytes. Before typing "45 LOAD" you can type "45 LIST" to see the load screen (the screen that pulls in all the other screens). The message eg "16 Empty" is a diagnostic message to indicate that the stack is empty (as it should be) at the end of -- in this case -- loading screen 16.
 
 The source file "chromium.scr" (run it through multicomp6809/bin/forth_block2ascii to inspect it/print it more easily) contains FORTH code that runs on F83 (the host system). This code has 3 separate elements:
 
