@@ -11,15 +11,15 @@ Change directory to the multicomp6809/camelforth directory. You should have the 
 
 Type this sequence of commands:
 
-{{{
+````
 gforth gforth_shim.fs
 bye
 ls -al 6809M.HEX
-}}}
+````
 
 The whole session should look like this:
 
-{{{
+````
 $ gforth gforth_shim.fs 
 redefined cell with CELL  redefined offset with OFFSET  redefined thru with THRU  redefined defined with DEFINED  
 24 <0> 
@@ -440,21 +440,21 @@ bye
 $ ls -al 6809M.HEX
 -rw-rw-r-- 1 me    me    23053 Jan  4 19:33 6809M.HEX
 $
-}}}
+````
 
 The source code is arranged in a set of "screens" each of which is 1Kbytes. Before typing "bye" you can type "DECIMAL 45 LIST" to see the load screen (the screen that pulls in all the other screens). The message eg "6F <0>" is a diagnostic message to indicate that the stack is empty (as it should be) at the end of -- in this case -- loading screen 111. The subsequent output is a diagnostic symbol table (a dump of the mirror words), enabled by setting the flag EVERYONE to 1 in screen 23.
 
 The source file gforth_shim.fs performs a set of fix-ups that make the environment look a little more F83-like to the chromium_ans.scr source file.
 
-** There are still a couple of bugs in my ANSification of the Chromium meta-compiler. However, the features that do not work are not used in the creation of this binary, so the bugs remain latent: the HEX/binary produced by chromium_ans.scr and gforth is identical to the HEX/binary produced by chromium.scr and F83.
+* There are still a couple of bugs in my ANSification of the Chromium meta-compiler. However, the features that do not work are not used in the creation of this binary, so the bugs remain latent: the HEX/binary produced by chromium_ans.scr and gforth is identical to the HEX/binary produced by chromium.scr and F83.
 
 The source file "chromium_ans.scr" (run it through multicomp6809/bin/forth_block2ascii to inspect it/print it more easily) contains FORTH code that runs on F83 (the host system). It is sufficiently similar to chromium.scr that you can perform a diff on the (ascii extracted) two files (29 differences).
 
 The code (both chromium_ans.scr and chromium.scr) has 3 separate elements:
 
-# a metacompiler (called "chromium") which has the ability to create a memory image of a new FORTH (CamelForth) for a target system
-# a 6809 assembler, allowing definitions for the target system to be written in assembler (needed for some of the very low-level components of the target FORTH system
-# CamelForth itself, written in a combination of 6809 assembler and FORTH
+1. a metacompiler (called "chromium") which has the ability to create a memory image of a new FORTH (CamelForth) for a target system
+2. a 6809 assembler, allowing definitions for the target system to be written in assembler (needed for some of the very low-level components of the target FORTH system
+3. CamelForth itself, written in a combination of 6809 assembler and FORTH
 
 The "meta" part of all of this is that a lot of the FORTH definitions are in terms of other previously-defined definitions. Each definition that is created has to have some kind of presence both in the host system and in the target system.
 
@@ -462,6 +462,6 @@ The final result is a memory image (for the target system) that gets written out
 
 You can use the ROM-based commands to inspect source code (stored on the SD Card) or to compile a bunch of utilities -- including an editor -- which are stored on the SD card. See [[CamelForth#editor-and-utilities-for-camelfortheditor-and-utilities-for-camelforth]]
 
-=== Do I need to do this? ===
+### Do I need to do this?
 
 There should be no need to rebuild the code from source. Because there is very little free space in the ROM (as mentioned above) it's best to make extensions through files stored on SD Card in source or binary (precompiled) form.
