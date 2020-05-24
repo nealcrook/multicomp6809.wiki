@@ -195,3 +195,16 @@ You can use the ROM-based commands to inspect source code (stored on the SD Card
 ### Do I need to do this?
 
 There should be no need to rebuild the code from source. Because there is very little free space in the ROM (as mentioned above) it's best to make extensions through files stored on SD Card in source or binary (precompiled) form.
+
+### Rebuild CamelForth at a different origin
+
+For debug purposes, I wanted a version of CamelForth that loaded and executed at a different address: 2000H instead of E000H. I kept the format of the image identical - so that it still has a "hole" for I/O at FFExH and still contains vectors at 2FFxH, even though neither of those are applicable for an image at 2000H.
+
+These changes are needed:
+1. On screen 45, line 14: ````HEX 2000 2000 HEXFILE 6809M.HEX```` (the first 2000 is the new origin)
+2. On screen 46, line 1: ````HEX 2000 3FFF DICTIONARY ROM  ROM````
+3. On screen 49, line 12: ````HERE  03FF0 ORG    \ 6809 hardware vectors````
+4. On screen 116, line 3: ````." 6809 CamelForth v1.1  24 May 20"  CR```` (change it in some way so you can distinguish it from the ROM version, but don't change the length of the string!)
+5. On screen 5, line 7/8 comment out the code in ?FULL because it gives false errors (that seems to be a bug)
+
+after building with the new code, the image will be exported as 6809M.HEX and will also be in the .scr file -- but its location in the .scr file moves depending upon its origin. The .scr file will still contain a pre-existing binary for the previous build done at E000. If you want to get the image out of the .scr file, make sure that you get the correct image (the script create_sd_image has an example of extracting the correct image from the .scr file).
