@@ -148,7 +148,7 @@ In order to make the random access file usable, you need to rebuild the file sec
 +++COPYR CLIB.LIB CLIB2.LIB
 +++DELETE CLIB.LIB
 +++RENAME CLIB2.LIB CLIB.LIB
-```
+````
 This is rather annoying. The format of the file sector map is described in some detail but these files are not common enough for it to be worth coding up the rebuild algorithm within flex_vfs (if you disagree, feel free to send me the code!).
 
 ### import/export commands
