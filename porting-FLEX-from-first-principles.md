@@ -122,7 +122,7 @@ Here we go:
 
 The third argument to each SAVE command is the end address of the driver. You can find this by inspecting the listing files multicomp09_flex_sd.lst and multicomp09_io.lst respectively. The fourth argument to the second SAVE is the entry address for the final image file. This is always CD00 (the entry point for FLEX). Don't omit it!!
 
-Now we will used FIX to patch the FLEX.SYS file to fix the backspace and indent problem (the details are described [[here|FLEX-hints-and-kinks]]). Finally, we need to LINK the patched image:
+Next we will used FIX to patch the FLEX.SYS file to fix the backspace and indent problem (the details are described [[here|FLEX-hints-and-kinks]]). Finally, we need to LINK the patched image:
 
 ````
 +++FIX FLEX.SYS <return>
@@ -135,7 +135,7 @@ E <return>
 * You need to type both digits of the data values (00 and 08) - if you simply type 0 and 8 the values get ignored.
 * If you omit the LINK step, you will end up booting your system from the deleted sectors of the old FLEX.SYS - in case it's not obvious, that would be bad (and I mean bad in a bad way!)
 
-That's it! Now you should be able to reboot the system (which will return you to CamelForth). Now, to start FLEX we simply need to load the primary boot loader from the disk and execute it. We can do that directly from CamelForth using the command FLEX:
+That's it! Reboot the system (which will return you to CamelForth). To start FLEX we need to load the primary boot loader from the disk and execute it. We can do that directly from CamelForth using the command FLEX:
 
 ````
 FLEX
