@@ -101,11 +101,11 @@ So you might do this:
 ````
 
 
-## The blob load/save mechanism
+## The blob save/load mechanism
 
 ### Design goals for the blob save/load mechanism
 
-* Ability to load and then link in a block of pre-compiled code (no requirement for this to be relocated, and it's OK to require the system to be in a clean state when this is done. It would be nice, however if this lump of code could be linked to successive ROM versions.
+* Ability to load and then link in a block of pre-compiled code (no requirement for this to be relocated, and it's OK to require the system to be in a clean state when this is done. It would be nice, however if this lump of code could be linked to successive ROM versions).
 
 * Ability to save block of compiled code, with linkage rules embedded within it (so that loading it doesn't require gory knowledge about how it was saved).
 
@@ -115,11 +115,11 @@ So you might do this:
 
 * Support block-based VM system based on a blocks file stored on SDcard.
 
-* Best if block file contained 3 sections: source code, shadow screens, compiled code (any combination of these)
+* Best if block file contained 3 sections: source code, shadow screens, compiled code (any combination of these).
 
 * Want all of this to be boot-strappable from ROM. Therefore, need the minimum word-set needed to support all of this to be stored in the ROM. The source file currently has 3 spare blocks so it would be GREAT if it could fit in that size. And it needs to fit into the spare ROM space, too.
 
-* Want the ability to discard compiled code (in the same way as "marker" but explicit)
+* Want the ability to discard compiled code (in the same way as "marker" but explicit).
 
 ### Tutorial introduction
 
@@ -178,7 +178,7 @@ MARKER ( "BAR" --) Not needed for this but handy to add now.
 
 ### Restrictions
 
-* There is no relocation going on. The blob must always be loaded to the same address it was saved from. Typically, by doing a 1000 ALLOT first
+* There is no relocation going on. The blob must always be loaded to the same address it was saved from. Typically, by doing a 1000 ALLOT first.
 
 * The DOES> effect baked in to FRED references an address in the definition of BLOB. If that location has changed (eg, because BLOB is in ROM and the ROM has been modified and rebuilt), executing FRED will cause undefined behaviour. That is the purpose of FIXBLOB. FIXBLOB finds the current DOES> address of BLOB and patches FRED. FIXBLOB is not itself portable but provided it is defined alongside BLOB it will work correctly.
 
