@@ -1,6 +1,6 @@
 Obviously there are lots of ways of constructing this design.. you could build it on perf board:
 
-{{https://github.com/nealcrook/multicomp6809/blob/master/photos/re_20150429_multicomp.jpg|perf board construction}}
+[photo](https://github.com/nealcrook/multicomp6809/blob/master/photos/re_20150429_multicomp.jpg)
 
 or you could design a PCB, or you could buy a PCB that someone has already designed.
 
