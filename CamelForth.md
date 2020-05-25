@@ -4,7 +4,7 @@ I modified CamelForth to run on a 6809 multicomp. It acts as the boot ROM and ca
 
 CamelForth is programmed into the ROM. With the additions I have made, it only just squeezes in to 8Kbytes. It starts automatically at reset.
 
-== Learning FORTH ==
+## Learning FORTH
 
 Historically, there have been many dialects of Forth, with subtle differences between them. CamelForth aims to comply with the 1994 ANS standard, also known as dpANS99a. The proper standards document is expensive, but the final draft is freely available online, for example [[here|http://lars.nocrew.org/dpans/dpans.htm]].
 
@@ -12,37 +12,37 @@ The ANS standard is a good reference but is not a good place to learn Forth. The
 
 There are also a few tutorials on-line, including two in the GNU Forth (gforth) documentation [[here|https://www.complang.tuwien.ac.at/forth/gforth/Docs-html/]]
 
-== Saving and loading code to SDcard ==
+## Saving and loading code to SDcard
 
-I wrote low-level words for reading and writing between RAM and the SDcard. They are shown on in [[Program Startup]]. I wrote additional words that implement block files for CamelForth and a novel scheme (I think) for saving and reloading compiled blobs of code. They are described [[here|CamelForthSaveLoad]]
+I wrote low-level words for reading and writing between RAM and the SDcard. They are shown in [[Program Startup]]. I wrote additional words that implement block files for CamelForth and a novel (I think) scheme for saving and reloading compiled blobs of code. They are described [[here|CamelForthSaveLoad]]
 
-== Editor and utilities for CamelForth ==
+## Editor and utilities for CamelForth
 
 The file cameforth/forthblk0.blk is a block file containing source for a screen editor and other utilities. Put in on your SD card and you will be able to type:
 
-{{{
+````
 0 LIST
 1 LIST
-}}}
+````
 
 To learn about it and then type:
 
-{{{
+````
 1 LOAD
-}}}
+````
 
 To load it and add its capabilities to your system. Then type:
 
-{{{
+````
 15 LIST
 15 EDIT
-}}}
+````
 
 To learn about the editor and then start it up.
 
 To add it to your SDcard change your SD build script to include some lines like this:
 
-{{{
+````
 # FORTH block files (optional)
 # 4 files each of up to 256Kbytes, starting at offset 65MByte
 # Block offset 256*1024 * 260/512 = 0x2.0800 (260 = 4*65)
@@ -54,11 +54,11 @@ dd if=forthblk2.blk of=multicomp09_sd.img obs=256K seek=262
 # Copy of CamelForth Chromium source (just to give some text to look at!)
 # Block offset 256*1024 * 263/512 = 0x2.0E00
 dd if=chromium.scr  of=multicomp09_sd.img obs=256K seek=263
-}}}
+````
 
 You can touch empty files to create forthblk1.blk and forthblk2.blk, or take copies of forthblk0.blk
 
-== Inspecting the source code ==
+## Inspecting the source code
 
 CamelForth is built through a near-magical process called meta-compilation, in which a Forth program running on one Forth compiler is used to generate a binary image -- maybe of a different Forth compiler, maybe of a different variant of the same Forth compiler. Maybe for the same architecture as the original, maybe not.
 
@@ -68,15 +68,15 @@ The file containing the source code/meta-compiler is named chromium.scr. This is
 
 The PERL script bin/forth_block2ascii will format a block file for inspection or printing. Usage:
 
-{{{
+````
 forth_block2ascii chromium.scr > chromium.lst
-}}}
+````
 
 There is another PERL script  bin/forth_ascii2block to go in the other direction. Usage:
 
-{{{
+````
 forth_ascii2block chromium.lst > chromium.scr
-}}}
+````
 
 These two scripts make it easy to perform edits (even complex edits and code movement) on a block file using a normal editor. The input to forth_ascii2block does not care about the block or line number fields; it only cares that there are exactly 64 characters between the line start and end markers (|). It will chunk lines up into groups of 16 and use each group as a screen. If in doubt (eg, after a significant edit) run the file back through forth_block2ascii to ensure that everything lines up properly. forth_block2ascii prints a checksum at the end of each line and a checksum at the end of each block. This is intended to make it simple to identify where blocks have changed -- for example, when you are looking at the screen and looking at a (possible old) printout. Sample output is shown below.
 
@@ -84,10 +84,10 @@ In order to build CamelForth for the original target, follow the code from scree
 
 The CamelForth code for starting the other environments ([[BASIC]], [[FLEX]] etc.) is described in [[Program Startup]].
 
-== Interfacing to code and interrupts from CamelForth ==
+## Interfacing to code and interrupts from CamelForth
 CamelForth implements FORTH on a virtual machine (VM). You can interface between the VM and raw machine code and you can run interrupt service routines (written in machine code) without interfering with the VM. A simple example is shown here: [[interrupts in camelforth]].
 
-== More on CamelForth ==
+## More on CamelForth
 
 https://launchpad.net/camelforth
 http://www.camelforth.com/

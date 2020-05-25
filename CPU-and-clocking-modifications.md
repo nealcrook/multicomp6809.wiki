@@ -19,7 +19,7 @@ The final changes I made in this area of the design were to create control signa
 
 Here are code snippets to show how this all goes together. First, modified declarations:
 
-{{{
+````
     signal n_WR                   : std_logic;
     signal n_RD                   : std_logic;
     signal n_cpuWr                : std_logic;
@@ -39,13 +39,13 @@ Here are code snippets to show how this all goes together. First, modified decla
 
     signal romInhib               : std_logic := '0'; -- from the memmapper
     signal ramWrInhib             : std_logic := '0'; -- from the memmapper
-}}}
+````
 
 (I might have missed a couple but it should be obvious when you try to compile)
 
 The modified CPU entity looks like this:
 
-{{{
+````
     cpu1 : entity work.cpu09p
     port map(
                         clk => clk,
@@ -60,11 +60,11 @@ The modified CPU entity looks like this:
                         irq => '0',
                         firq => '0',
                         nmi => '0');
-}}}
+````
 
 And the clocking control looks like this:
 
-{{{
+````
 process (clk) begin
     if rising_edge(clk) then
         -- Enable for baud rate generator
@@ -74,7 +74,7 @@ process (clk) begin
         else
             serialClkEn <= '0';
         end if;
-                
+
         -- state control - counter influenced by VMA
         if state = 0 and vma = '0' then
             state <= "100";
@@ -114,28 +114,37 @@ process (clk) begin
         serialClkCount <= serialClkCount + 2416;
     end if;
 end process;
-}}}
+````
 
 Each of the on-chip peripherals is connected up like this:
 
-{{{
+````
     n_WR_uart <= n_interface2CS or n_WR;
     n_RD_uart <= n_interface2CS or n_RD;
-}}}
+````
 
-== Operation of the clock control==
-The CPU input clock is 50MHz and the HOLD input acts
-as a clock enable. When the CPU is executing internal cycles (indicated by VMA=0), HOLD asserts on alternate cycles so that the effective clock rate is 25MHz. When the CPU is performing memory accesses (VMA=1), HOLD asserts
-for 4 cycles in 5 so that the effective clock rate is 10MHz. The slower cycle time is calculated to meet the access time for the external RAM.
+## Operation of the clock control
 
-The n_WR, n_RD signals (and the SRAM WE/OE signals) are asserted for the last 4 cycles of the 5-cycle access; these are not the critical path for the access: the critical path is the addresss and chip select, which are nominally valid for all 5 cycles.
+The CPU input clock is 50MHz and the HOLD input acts as a clock enable. When the
+CPU is executing internal cycles (indicated by VMA=0), HOLD asserts on alternate
+cycles so that the effective clock rate is 25MHz. When the CPU is performing
+memory accesses (VMA=1), HOLD asserts for 4 cycles in 5 so that the effective
+clock rate is 10MHz. The slower cycle time is calculated to meet the access time
+for the external RAM.
 
-The clock control is implemented by a counter, which tracks VMA. The HOLD and n_WR, n_RD controls are a synchronous decode from the counter:
+The n_WR, n_RD signals (and the SRAM WE/OE signals) are asserted for the last 4
+cycles of the 5-cycle access; these are not the critical path for the access:
+the critical path is the addresss and chip select, which are nominally valid for
+all 5 cycles.
+
+The clock control is implemented by a counter, which tracks VMA. The HOLD and
+n_WR, n_RD controls are a synchronous decode from the counter:
 
 * When VMA=0, state transitions 0,4,0,4,0,4... 
 * When VMA=1, state transitions 0,1,2,3,4,0,1,2,3,4...
 
-In both cases, HOLD is negated (clock runs) when state=4 and so the CPU address (and VMA) transitions when state goes 4->0.
+In both cases, HOLD is negated (clock runs) when state=4 and so the CPU address
+(and VMA) transitions when state goes 4->0.
 
 Here is a simulation waveform showing the operation of the clock control logic:
 
@@ -144,13 +153,14 @@ Here is a simulation waveform showing the operation of the clock control logic:
 You can also browse to the image directly at https://github.com/nealcrook/multicomp6809/blob/master/photos/clk_ctl.png (since the WIKI does not allow the image to be zoomed).
 
 
-== Clock speed-up options (if your RAM can take it) ==
+## Clock speed-up options (if your RAM can take it)
 
 You can easily take 1 or 2 cycles out of this timing (eg to remove 1 cycle change 3 to 2 and 4 to 3 in the state logic).
 
-Theoretically, since the 6809 timing-closes at 50MHz, you can eliminate the wait state from the VMA=0 cycles. However, that would mean generating HOLD combinatorially from VMA which might introduce a timing loop. I have not tried it.
-		  
+Theoretically, since the 6809 timing-closes at 50MHz, you can eliminate the wait
+state from the VMA=0 cycles. However, that would mean generating HOLD
+combinatorially from VMA which might introduce a timing loop. I have not tried
+it.
 
-
-
-(If you try and fail to get it all compiling based on these instructions, use the "issues" (!) button on the right-hand side to contact me for help).
+(If you try and fail to get it all compiling based on these instructions, use
+the "issues" (!) button on the right-hand side to contact me for help).

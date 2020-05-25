@@ -2,7 +2,7 @@ I use a single SD card on which co-exist "ROM" BASIC, "BUGGY", "CUBIX", "FLEX", 
 
 The script to build the image file is in the repository as bin/create_sd_image and looks like this:
 
-{{{
+````
 # Create image file for multicomp
 # SDcard is 2GByte so everything must fit within that footprint.
 #
@@ -172,7 +172,7 @@ dd if=fuzixfs.dsk of=multicomp09_sd.img obs=1M seek=98
 # The root file system is in FUZIX format .. TODO? 512 or 256?
 #dd if=fuzixfs_blank.dsk of=multicomp09_sd.img obs=1M seek=130
 
-}}}
+````
 
 Each group of images is independent, you can omit any that you are not interested in, and the others should still work. If you only want to run the disk image that I already created you only need to include the multicomp09_flex.dsk image.
 
@@ -180,7 +180,7 @@ The step involving "flex_disk_manip" is worth special mention. The SD card uses 
 
 Similarly, NITROS9 floppy disk driver uses a block size of 512 bytes (unless you use the superdriver) so "nitros_disk_manip" performs the same function for NITROS9 disk images.
 
-=== Copying the SD card image onto an SD card ===
+## Copying the SD card image onto an SD card
 
 You can't just mount the card and copy the .img file - that would subsume the .img file within the file system on the SD card. Instead, you need the SD card to hold a literal binary copy of the .img. The traditional way to do this in Linux is to use dd. On Windows, "RAWRITE32" is probably the thing to use. Grant's original multicomp SD controller only supported standard density cards (cards of 2GByte capacity or less). The latest RTL im my repository supports both SDSC and SDHC cards so that restriction no longer applies.
 

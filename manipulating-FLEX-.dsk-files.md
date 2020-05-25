@@ -1,10 +1,10 @@
-==== Resources ====
+## Resources
 * The PERL script flex_vfs in the bin/ area of this repository
 * Read this http://www.waveguide.se/?article=reading-flex-disk-images (you could download/compile the two programs that the author wrote, but my flex_vfs tool can now do all of that and much more)
 * The PERL script sd_image2flex_dsk in the bin/ area of this repository
 * The PERL script flex_disk_manip in the flex/ area of this repository
 
-==== Introduction to flex_vfs ====
+## Introduction to flex_vfs
 The script flex_vfs provides a command-line environment within which you can manipulate FLEX .dsk files of arbitrary geometries; it should superceed all of the functionality of the other tools mentioned here. It is currently in "beta" (not so well-tested) as the others. More on this tool below.
 
 If you have an SDcard image that contains the image of a FLEX disk, you can extract it using the sd_image2flex_dsk script. This script performs the reverse of the process that was used to insert the file into the SDcard image: first, it extracts an .img file then it processes the file with flex_disk_manip to bisect each 512-byte block into a 256-byte sector, creating a .dsk file.
@@ -13,10 +13,11 @@ Use flex_disk_manip -help to see what it can do. For example, use -dir -info to 
 
 Compile the cmd2bin.c and flextract.c programs. Use -h on each of them to get help. Refer to the author's article for more detailed examples.
 
-==== Example flex_vfs session ====
+## Example flex_vfs session
 
 From within flex_vfs, you can move files between disks of any geometry, copy, delete, etc. This means (eg)  that you can copy files from any disk image to the 1474560-byte images expected by my 6809 multicomp FLEX port. Here is an example session. Note the extensive build-in help text.
-{{{
+
+````
 ./flex_vfs
 flex_vfs: mount 1 sys.dsk
 flex_vfs: mount 2 ADVENT.DSK dsk
@@ -65,13 +66,13 @@ Other help topics: comments formats scripts conversions
 
 Type help <command name> or help <topic> for more help.
 flex_vfs: exit
-}}}
+```
 
-=== Cookbook: use flex_vfs to create a new system disk ===
+## Cookbook: use flex_vfs to create a new system disk
 
-This recipe creates a new disk image named 'mydisk.dsk' and copies the minimum set of files from the multicomp09_flex.dsk image necessary to make the new disk into a bootable system disk. 
+This recipe creates a new disk image named 'mydisk.dsk' and copies the minimum set of files from the multicomp09_flex.dsk image necessary to make the new disk into a bootable system disk.
 
-{{{
+````
 flex_vfs: mount 0 multicomp09_flex.dsk
 flex_vfs: new mydisk.dsk
 flex_vfs: mount 1 mydisk.dsk
@@ -80,15 +81,15 @@ flex_vfs: rdboot 0
 flex_vfs: wrboot 1
 flex_vfs: link 1.FLEX.SYS
 flex_vfs: exit
-}}}
+````
 
 If you want to do anything useful with the new disk you may want to copy files like DIR.CMD etc. to the new disk as well.
 
-=== Cookbook: use flex_vfs to make an existing disk image bootable on Multicomp6809 ===
+## Cookbook: use flex_vfs to make an existing disk image bootable on Multicomp6809
 
 This recipe makes an existing disk image (named 'mydisk.dsk') into a system disk that will boot on Multicomp6809.
 
-{{{
+````
 flex_vfs: mount 0 multicomp09_flex.dsk
 flex_vfs: mount 1 mydisk.dsk
 flex_vfs: copy 0.FLEX.SYS 1
@@ -96,18 +97,18 @@ flex_vfs: rdboot 0
 flex_vfs: wrboot 1
 flex_vfs: link 1.FLEX.SYS
 flex_vfs: exit
-}}}
+````
 
 Caveats:  I did not make the disk driver cope with different disk geometries so the only disks you can do this to are 80-track 72-sector disks. For any other geometry, use the next recipe
 
-=== Cookbook: use flex_vfs to make a copy of an existing disk image and make it bootable on Multicomp6809 ===
+## Cookbook: use flex_vfs to make a copy of an existing disk image and make it bootable on Multicomp6809
 
-This recipe starts with an existing disk image (named 'existing.dsk') and makes a version of it that is bootable on Multicomp6809, even if the existing disk image uses a different geomety. The final image is named 'mydisk.dsk' and 
-this recipe also uses the multicomp09_flex.dsk - as the source of the system/boot files. 
+This recipe starts with an existing disk image (named 'existing.dsk') and makes a version of it that is bootable on Multicomp6809, even if the existing disk image uses a different geomety. The final image is named 'mydisk.dsk' and
+this recipe also uses the multicomp09_flex.dsk - as the source of the system/boot files.
 
 (text that starts '--' is a comment - do not type it)
 
-{{{
+````
 flex_vfs: mount 0 multicomp09_flex.dsk
 flex_vfs: mount 1 DISK10.DSK
 flex_vfs: new mydisk.dsk          -- defaults result in the correct geometry
@@ -118,9 +119,9 @@ flex_vfs: rdboot 0
 flex_vfs: wrboot 2                -- copy the boot sector
 flex_vfs: link 2.FLEX.SYS         -- patch boot sector to reference FLEX.SYS start track/sector
 flex_vfs: exit
-}}}
+````
 
-=== Copying Random Access Files ===
+## Copying Random Access Files
 
 Files that are shown in directory listings with the R attribute are Random Access Files. The most common example is ERRORS.SYS - an optional but useful file that turns FLEX error codes into textual messages.
 
@@ -135,17 +136,17 @@ In order to make the random access file usable, you need to rebuild the file sec
 ```
 This is rather annoying. The format of the file sector map is described in some detail but these files are not common enough for it to be worth coding up the rebuild algorithm within flex_vfs (if you disagree, feel free to send me the code!).
 
-=== New 'import' command ===
+### New 'import' command
 
 The latest version of flex_vfs (10 Nov 2016) in github has an import command:
 
-{{{
+````
 flex_vfs: mount 0 test.dsk
 flex_vfs: import 0 ../*.C xxx=compress
-}}}
+````
 
 etc.
 
 see "help import" for details.
 
-I //strongly// recommend that you take a backup of any .dsk file before you mess with it!! flex_vfs is in beta-test. Let me know if you find any errors, or if you have requests for additional functionality.
+I //strongly// recommend that you take a backup of any .dsk file before you mess with it!! Let me know if you find any bugs in flex_vfs, or if you have requests for additional functionality.
