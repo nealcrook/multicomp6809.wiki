@@ -153,16 +153,14 @@ This is rather annoying. The format of the file sector map is described in some 
 
 ### import/export commands
 
-flex_vfs and import files from the host filesystem to the FLEX disk image, or export files from the FLEX disk image to the host filesystem. It can perform various format conversions on the way, supporting the FLEX text compression and binary record formats. For example:
+As well as transferring files between FLEX disk images, flex_vfs can also transfer files between the host filessystem and FLEX disk image, performing format conversions on the way. For example, it supports the FLEX text compression and binary record formats. These transfers are achieved using the 'import' and 'export' commands. For example:
 
 ````
 flex_vfs: mount 0 test.dsk
 flex_vfs: import 0 ../*.C xxx=compress
 ````
 
-etc.
-
-see "help conversions" for details.
+See "help conversions" for details.
 
 ### Other flex_vfs delighters
 
