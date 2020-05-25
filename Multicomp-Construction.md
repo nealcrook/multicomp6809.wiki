@@ -2,9 +2,7 @@ Obviously there are lots of ways of constructing this design.. you could build i
 
 or you could design a PCB, or you could buy a PCB that someone has already designed.
 
-User Dr Acula on http://www.retrobrewcomputers.org has designed several PCBs, described [[here|http://www.retrobrewcomputers.org/doku.php?id=boards:sbc:multicomp:start]]. The cheapest of these is the "Multicomp Cyclone II-C" board, (v1.10) which measures 100mm x 100mm, costs less than £3.00 and looks like this:
-
-[pcb photo](https://github.com/nealcrook/multicomp6809/blob/master/photos/20160106_cyclone_ii_c_built.jpg)
+User Dr Acula on http://www.retrobrewcomputers.org has designed several PCBs, described [[here|http://www.retrobrewcomputers.org/doku.php?id=boards:sbc:multicomp:start]]. The cheapest of these is the "Multicomp Cyclone II-C" board, (v1.10) which measures 100mm x 100mm, costs less than £3.00 and produces a much neater result [(pcb photo)](https://github.com/nealcrook/multicomp6809/blob/master/photos/20160106_cyclone_ii_c_built.jpg)
 
 Here is the board schematic: https://www.retrobrewcomputers.org/lib/exe/fetch.php?media=boards:sbc:multicomp:cycloneii-c:cyclone2v110.pdf
 
