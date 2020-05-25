@@ -72,13 +72,34 @@ The PERL script bin/forth_block2ascii will format a block file for inspection or
 forth_block2ascii chromium.scr > chromium.lst
 ````
 
-There is another PERL script  bin/forth_ascii2block to go in the other direction. Usage:
+The companion PERL script  bin/forth_ascii2block will go in the other direction. Usage:
 
 ````
 forth_ascii2block chromium.lst > chromium.scr
 ````
 
-These two scripts make it easy to perform edits (even complex edits and code movement) on a block file using a normal editor. The input to forth_ascii2block does not care about the block or line number fields; it only cares that there are exactly 64 characters between the line start and end markers (|). It will chunk lines up into groups of 16 and use each group as a screen. If in doubt (eg, after a significant edit) run the file back through forth_block2ascii to ensure that everything lines up properly. forth_block2ascii prints a checksum at the end of each line and a checksum at the end of each block. This is intended to make it simple to identify where blocks have changed -- for example, when you are looking at the screen and looking at a (possible old) printout. Sample output is shown below.
+These two scripts make it easy to perform edits (even complex edits and code movement) on a block file using a normal editor. The input to forth_ascii2block does not care about the block or line number fields; it only cares that there are exactly 64 characters between the line start and end markers (|). It will chunk lines up into groups of 16 and use each group as a screen. If in doubt (eg, after a significant edit) run the file back through forth_block2ascii to ensure that everything lines up properly. forth_block2ascii prints a checksum at the end of each line and a checksum at the end of each block. This is intended to make it simple to identify where blocks have changed -- for example, when you are looking at the screen and looking at a (possible old) printout. One screen of sample output is shown below.
+
+````
+                  +----------------------------------------------------------------+
+          045:00  |\ Load screen for Multicomp port                      29apr15nac|  11C8
+          045:01  |DECIMAL     2 LOAD   ( metacompiler vocabularies)               |  10D4
+          045:02  |DECIMAL     3 LOAD   ( image to disk, bin endian)               |  0F98
+          045:03  |DECIMAL 24 26 THRU   ( DUMP AND IBM PC Intel hex file output)   |  1177
+          045:04  |DECIMAL  4  7 THRU   ( target model - needed for assembler)     |  127D
+          045:05  |DECIMAL 30 44 THRU   ( 6809 assembler)                          |  0D23
+          045:06  |DECIMAL  8 23 THRU   ( rest of metacompiler)                    |  0F75
+          045:07  |                                                                |  0800
+          045:08  |ONLY FORTH META TARGET DEFINITIONS                              |  0D2F
+          045:09  |DECIMAL 46 48   THRU ( MULTICOMP VER. OF 61-63)                 |  0D20
+          045:10  |DECIMAL 64 118  THRU ( 6809 SOURCE CODE)                        |  0C4A
+          045:11  |DECIMAL 50 59   THRU DECIMAL 121 127 THRU ( MULTICOMP EXTRAS)   |  0F27
+          045:12  |DECIMAL 49      LOAD ( MULTICOMP VER. OF 119) DECIMAL 120 LOAD  |  0E94
+          045:13  |ONLY FORTH ALSO META                                            |  0AFB
+          045:14  |HEX E000 2000 HEXFILE 6809M.HEX  ( make hex file, IBM PC only)  |  10A5
+          045:15  |.MIRRORS BYE                     ( print undef'd references )   |  1019
+                  +----------------------------------------------------------------+  EACD
+````
 
 In order to build CamelForth for the original target, follow the code from screen 1. In order to build CamelForth for multicomp, follow the code from screen 45.
 
