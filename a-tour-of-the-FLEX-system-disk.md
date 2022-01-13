@@ -209,7 +209,7 @@ This is version 27.0:0. The final 3 .C files are just examples; useful for check
            VED2.DOC       t53,s26 - t57,s34   18 sectors 11-16-16
         VED2CHG.DOC       t57,s35 - t57,s38    4 sectors 11-16-16
 
-- See [[ved2 editor]] for more details and a pointer to the source code.
+- See [[VED2 editor]] for more details and a pointer to the source code.
 
 ## HELP and .HLP files
 
