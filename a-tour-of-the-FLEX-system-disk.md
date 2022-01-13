@@ -209,6 +209,8 @@ This is version 27.0:0. The final 3 .C files are just examples; useful for check
            VED2.DOC       t53,s26 - t57,s34   18 sectors 11-16-16
         VED2CHG.DOC       t57,s35 - t57,s38    4 sectors 11-16-16
 
+- See [[ved2 editor]] for more details and a pointer to the source code.
+
 ## HELP and .HLP files
 
            HELP.CMD       t66,s54 - t66,s56    3 sectors 11-16-16 **
@@ -243,6 +245,8 @@ This is version 27.0:0. The final 3 .C files are just examples; useful for check
             ZAP.HLP       t79,s03 - t79,s03    1 sectors 11-16-16
               O.HLP       t79,s04 - t79,s08    5 sectors 11-16-16
            SAVE.HLP       t79,s09 - t79,s18   10 sectors 11-16-16
+
+- When you run "HELP.CMD" as "HELP FRED" it looks for a file FRED.HLP. The supplied .HLP files are for the standard set of TSC FLEX commands, and the test was extracted from the PDF'd manauls.
 
 ## Miscellaneous of various/unknown origin:
 
