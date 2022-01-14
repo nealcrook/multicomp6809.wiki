@@ -28,14 +28,14 @@ The multicomp FLEX system disk (see [[a tour of the FLEX system disk]]) contains
 
 # VED2 source code
 
-The source code is in [[https://github.com/nealcrook/multicomp6809/blob/master/flex/ved.zip]] -- this could benefit from a tidy-up and re-organisation.
+The source code is in [[https://github.com/nealcrook/multicomp6809/blob/master/flex/ved.zip]]
 
 # VED2.DOC
 
-Here is the contents of VED2.DOC. Due to the passage of time, I don't know why this refers to "V2.2". Perhaps that's the version number of VED that was the starting point for this work.
+Here is the contents of VED2.DOC. This is the same as the version in ved.zip, but has some updates compared to the version on the multicomp FLEX system disk.
 
 ```
-VED2 Screen Editor V2.2
+VED2 Screen Editor V1.06
 
 VED2 [-tn] [file]
 
@@ -140,25 +140,33 @@ let you exit or edit another file if the current file has been modified. The
 
 VED2 will only edit text files. Binary files will not be edited.
 
+BUILDING VED2 ON LINUX
 
-Building VED2 :
----------------
-How to move these files to FLEX and build from source
+$ cd linux
+$ make
 
-Use flex_vfs to move these files to a FLEX virtual disk image:
+BUILDING VED2 ON FLEX
+
+The source files are on the FLEX virtual disk image  "makeved.dsk".
+The build uses the McCosh C compiler. If the compiler is on drive 0
+and makeved.dsk is disk 2 then rebuild from within FLEX like this:
+
++++ASN W=2
++++EXEC MAKEVED
+
+An alternative script "MAKEVEDS" performs a stack-checked build.
+
+If you modify the source code outside of FLEX then you can use
+flex_vfs to move the source code onto the makeved.dsk virtual
+disk image like this:
 
 flex_vfs: mount 0  makeved.dsk
 flex_vfs: delete 0.*.*
 INFO 14 files match 0.*.*
-flex_vfs: uppercase                            
+flex_vfs: uppercase
 FLEX file specifiers will be forced to upper-case
-flex_vfs: import 0 1-ved-src-flex-linux/flex/*.* xxx=compress
-INFO 16 files imported (0 skipped)
+flex_vfs: import 0 flex/*.* xxx=compress
+INFO 14 files imported (0 skipped)
 flex_vfs: exit
-
-From within FLEX, assuming the sources are on disk 2:
-
-+++ASN W=2
-+++EXEC MAKEVED
-````
+```
 
